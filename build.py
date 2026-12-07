@@ -123,6 +123,7 @@ def layout(name: str, body: str) -> str:
 </dialog>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/showcase.js"></script>
 </body>
 </html>
 """

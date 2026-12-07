@@ -107,7 +107,8 @@
     const to = Number(en ? el.dataset.countEn : el.dataset.count), d = Number((en ? el.dataset.decEn : el.dataset.dec) || 0)
     tween(1400, (p) => { el.textContent = fmt(to * p, d) })
   }
-  const SEL = '.reveal, .img-reveal, .flow, .shot'
+  window.LGXU = { $, $$, L, isEn, esc, fmt, tween, reduce, renderers, themers }
+  const SEL = '.reveal, .img-reveal, .shot'
   let io = null
   if ('IntersectionObserver' in window) {
     io = new IntersectionObserver((ents) => {
@@ -285,82 +286,6 @@
     themers.push(() => { readCol(); if (!run) frame(0, true) })
     renderers.push(() => { fill(); requestAnimationFrame(layout) })
     readCol(); layout(); pts[0].el.classList.add('on')
-  }
-
-  // ---------- 首頁：互動展示（ERP 儀表板、AI 助理） ----------
-  const demo = $('#demo')
-  if (demo) {
-    const MODS = {
-      order: {
-        kpi: [['本月訂單', 'Orders this month', 128, 0, '', '+12%'], ['準時交貨率', 'On-time delivery', 96.4, 1, '%', '+1.8'], ['待出貨', 'Awaiting shipment', 17, 0, '', ['筆', '']]],
-        bars: ['近七週訂單量', 'Orders, last 7 weeks', ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'], [58, 70, 54, 78, 88, 74, 100]],
-        rows: ['最新訂單', 'Latest orders', [['客戶 A｜精密零件 600 件', 'Client A · 600 precision parts', '已排程', 'Scheduled'], ['客戶 C｜外殼 1,200 件', 'Client C · 1,200 housings', '待確認', 'Check', 1], ['客戶 D｜組裝件 300 件', 'Client D · 300 assemblies', '已出貨', 'Shipped'], ['客戶 F｜密封圈 5,000 件', 'Client F · 5,000 seals', '生產中', 'In production']]],
-        hint: ['客戶 C 的交期與機台保養排程重疊，建議提前一天開工。', 'Client C\'s due date overlaps machine maintenance. Start one day earlier.'],
-      },
-      stock: {
-        kpi: [['庫存品項', 'Stock items', 342, 0, '', ''], ['低於安全量', 'Below safety level', 6, 0, '', ['需留意', 'watch'], 1], ['平均週轉', 'Average turnover', 38, 0, [' 天', ' d'], '-4']],
-        bars: ['各類別庫存水位', 'Stock level by category', ['A', 'B', 'C', 'D', 'E', 'F', 'G'], [82, 34, 61, 92, 48, 27, 70]],
-        rows: ['補貨提醒', 'Replenishment alerts', [['B-204 軸承座', 'B-204 bearing seat', '9 天後缺貨', '9 days left', 1], ['C-118 密封圈', 'C-118 seal ring', '12 天後缺貨', '12 days left', 1], ['A-077 外殼', 'A-077 housing', '14 天後缺貨', '14 days left', 1], ['D-310 螺絲組', 'D-310 screw set', '庫存充足', 'Sufficient']]],
-        hint: ['依近 12 週出貨量，B-204 建議本週下單 800 件。請購單草稿已備妥。', 'Based on 12 weeks of shipments, order 800 units of B-204 this week. A draft requisition is ready.'],
-      },
-      ar: {
-        kpi: [['應收帳款', 'Receivables', 3.86, 2, 'M', 'NT$'], ['逾期帳款', 'Overdue', 2, 0, '', ['筆', 'items'], 1], ['平均收款天數', 'Days to collect', 41, 0, '', '-3']],
-        bars: ['近七個月收款', 'Collections, last 7 months', ['5', '6', '7', '8', '9', '10', '11'], [64, 72, 58, 80, 76, 91, 85]],
-        rows: ['帳款追蹤', 'Receivables follow-up', [['客戶 B｜NT$ 420,000', 'Client B · NT$ 420,000', '逾期 12 天', '12 days overdue', 1], ['客戶 E｜NT$ 186,000', 'Client E · NT$ 186,000', '逾期 5 天', '5 days overdue', 1], ['客戶 A｜NT$ 760,000', 'Client A · NT$ 760,000', '本週到期', 'Due this week'], ['客戶 D｜NT$ 255,000', 'Client D · NT$ 255,000', '已入帳', 'Received']]],
-        hint: ['已依往來紀錄擬好兩封語氣合宜的提醒信，等您確認後寄出。', 'Two suitably worded reminders are drafted from the account history, awaiting your approval.'],
-      },
-    }
-    let mod = 'order'
-    const main = $('#demo-main')
-    const drawMod = () => {
-      const m = MODS[mod], k = isEn() ? 1 : 0, v = (a) => (Array.isArray(a) ? a[k] : a)
-      main.innerHTML = `<div class="kpis">${m.kpi.map((x) => `<div class="kpi"><span>${x[k]}</span><b><span data-n="${x[2]}" data-d="${x[3]}">0</span>${v(x[4])}</b><em class="${x[6] ? 'warn' : ''}">${v(x[5])}</em></div>`).join('')}</div>
-        <div class="panel2"><div class="box"><h6>${m.bars[k]}<small>${L('範例資料', 'SAMPLE DATA')}</small></h6><div class="bars">${m.bars[3].map((v, i) => `<div><b>${v}</b><i style="--h:${v};--i:${i}"></i><span>${m.bars[2][i]}</span></div>`).join('')}</div></div>
-        <div class="box"><h6>${m.rows[k]}</h6><ul class="rows">${m.rows[2].map((r, i) => `<li style="--i:${i}"><span>${r[k]}</span><small class="${r[4] ? 'warn' : ''}">${r[2 + k]}</small></li>`).join('')}</ul></div></div>
-        <div class="ai-hint">${ic('sparkles')}<span><b>${L('AI 提醒', 'AI insight')}</b>　${m.hint[k]}</span></div>`
-      $$('[data-n]', main).forEach((el) => { const to = Number(el.dataset.n), d = Number(el.dataset.d); tween(900, (p) => { el.textContent = fmt(to * p, d) }) })
-    }
-    const QA = [
-      ['這個月哪些料快缺貨？', 'Which items will run short this month?', '依近 12 週的出貨紀錄，有 3 個料號可能在兩週內低於安全庫存：\n・B-204 軸承座：預估 9 天後\n・C-118 密封圈：預估 12 天後\n・A-077 外殼：預估 14 天後\n建議本週先下 B-204 的採購單。需要我先擬好請購單草稿嗎？', 'From 12 weeks of shipments, 3 items may fall below safety stock within two weeks:\n· B-204 bearing seat: about 9 days\n· C-118 seal ring: about 12 days\n· A-077 housing: about 14 days\nI suggest ordering B-204 this week. Shall I draft the requisition?'],
-      ['整理上週的客訴重點', 'Summarise last week\'s complaints', '上週共 14 件客訴，重點有三項：\n1. 交期延遲 6 件，集中在同一條產線\n2. 包裝破損 5 件，都是同一家貨運\n3. 規格不符 3 件，已轉品保確認\n建議先與貨運商檢討包裝方式。', 'There were 14 complaints last week, in three groups:\n1. Late delivery: 6, mostly one production line\n2. Damaged packaging: 5, all one carrier\n3. Spec mismatch: 3, passed to quality assurance\nI suggest reviewing packaging with the carrier first.'],
-      ['下週有交期風險的訂單？', 'Orders at risk next week?', '下週出貨的 23 張訂單中，有 2 張需要留意：\n・客戶 C：關鍵料尚未到廠，預估延遲 2 天\n・客戶 F：與機台保養排程重疊\n其餘 21 張進度正常。要我通知業務先與客戶溝通嗎？', 'Of 23 orders shipping next week, 2 need attention:\n· Client C: a key material has not arrived, about 2 days late\n· Client F: overlaps machine maintenance\nThe other 21 are on track. Shall I ask sales to contact the customers?'],
-    ]
-    const log = $('#chat-log'), asks = $('#asks')
-    let busy = false, greeted = false
-    const say = (cls, text, typed) => new Promise((res) => {
-      const m = document.createElement('div'); m.className = 'msg ' + cls; log.append(m)
-      const end = () => { m.textContent = text; log.scrollTop = log.scrollHeight; res() }
-      if (!typed || reduce) return end()
-      const caret = document.createElement('span'); caret.className = 'caret'
-      let i = 0
-      const step = () => { i += 2; m.textContent = text.slice(0, i); m.append(caret); log.scrollTop = log.scrollHeight; if (i < text.length) setTimeout(step, 22); else end() }
-      setTimeout(step, 350)
-    })
-    const drawAsks = () => { asks.innerHTML = QA.map((q, i) => `<button type="button" data-q="${i}" ${busy ? 'disabled' : ''}>${esc(q[isEn() ? 1 : 0])}</button>`).join('') }
-    const greet = () => { log.innerHTML = ''; say('ai', L('您好，這是示意用的營運助理。請點選下方的問題，看看 AI 接上營運資料之後可以回答什麼。', 'Hello, I am a sample operations assistant. Pick a question below to see what AI can answer once it is connected to your operating data.')); greeted = true }
-    asks.addEventListener('click', async (e) => {
-      const b = e.target.closest('[data-q]'); if (!b || busy) return
-      const q = QA[Number(b.dataset.q)], k = isEn() ? 1 : 0
-      busy = true; drawAsks()
-      await say('me', q[k]); await say('ai', q[2 + k], true)
-      busy = false; drawAsks()
-    })
-    demo.addEventListener('click', (e) => {
-      const t = e.target.closest('[data-tab]'), m = e.target.closest('[data-mod]')
-      if (t) {
-        $$('[data-tab]', demo).forEach((x) => x.setAttribute('aria-selected', String(x === t)))
-        $('#demo-erp').hidden = t.dataset.tab !== 'erp'; $('#demo-ai').hidden = t.dataset.tab !== 'ai'
-        if (t.dataset.tab === 'ai' && !greeted) greet(); if (t.dataset.tab === 'erp') drawMod()
-      }
-      if (m) { auto = false; pickMod(m.dataset.mod) }
-      if (t) auto = false
-    })
-    const pickMod = (k) => { mod = k; $$('[data-mod]', demo).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.mod === k))); drawMod() }
-    let auto = !reduce, demoSeen = false
-    new IntersectionObserver((es) => { demoSeen = es[0].isIntersecting }, { threshold: 0.4 }).observe(demo)
-    demo.addEventListener('pointerenter', () => { auto = false })
-    setInterval(() => { if (auto && demoSeen && !document.hidden && !$('#demo-erp').hidden) { const ks = Object.keys(MODS); pickMod(ks[(ks.indexOf(mod) + 1) % ks.length]) } }, 5200)
-    renderers.push(() => { drawMod(); drawAsks(); if (greeted && !busy) greet() })
   }
 
   // ---------- 流程頁：時間軸 ----------
