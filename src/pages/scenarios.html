@@ -1,44 +1,45 @@
 <section class="page-hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow">[[應用情境||USE CASES]]</span>
-    <h1>[[AI 可以先幫上忙的地方||Where AI can help first]]</h1>
-    <p class="lead">[[依產業與部門篩選，看看中小企業常見的應用情境，以及需要先準備哪些資料。||Filter by industry and team to see common SME use cases and the data each one needs.]]</p>
+    <div class="crumb"><a href="index.html">HOME</a><span>/</span><span>USE CASES</span></div>
+    <h1>[[找到離您最近的<br>那一個起點||Find the starting point<br>closest to you]]</h1>
+    <p class="lead">[[依產業與部門篩選，看看哪些工作適合先交給 AI 協助。每個情境都列出需要準備的資料。||Filter by industry and team to see which tasks suit AI assistance first. Each use case lists the data you need to prepare.]]</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="filters">
-      <div class="filter-row"><b>[[產業||Industry]]</b><span id="f-ind" class="chips"></span></div>
-      <div class="filter-row"><b>[[部門||Team]]</b><span id="f-dep" class="chips"></span></div>
+    <div class="filters reveal">
+      <div class="filter-row"><b>[[產業||INDUSTRY]]</b><div class="chipset" id="f-ind"></div></div>
+      <div class="filter-row"><b>[[部門||TEAM]]</b><div class="chipset" id="f-dep"></div></div>
     </div>
-    <p class="source" id="case-count" style="margin:0 0 16px" aria-live="polite"></p>
-    <div class="grid g3" id="cases"></div>
-    <p class="source">[[以上為常見的應用方向，實際可行性需依貴公司的流程與資料狀況評估。標示「進階」的情境通常需要較完整的資料或系統配合。||These are common directions. Feasibility depends on your processes and data. Cases marked Advanced usually need more complete data or system support.]]</p>
+    <p class="note" id="case-count" aria-live="polite" style="margin:0 0 18px"></p>
+    <div class="cases" id="cases"></div>
+    <p class="note">[[以上為常見的應用方向說明，並非特定客戶的實績。實際做法與成效依各企業的流程與資料狀況而定。||These describe common directions, not results for specific clients. Actual approach and outcomes depend on each company's processes and data.]]</p>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap split">
+    <div class="shot img-reveal"><img src="assets/img/scen-net.jpg" alt="交織的抽象光線" loading="lazy"></div>
     <div class="reveal">
-      <span class="eyebrow">[[怎麼挑第一個題目||CHOOSING THE FIRST USE CASE]]</span>
-      <h2>[[好的起點，通常有這四個特徵||A good starting point usually has four traits]]</h2>
-      <ul class="check">
-        <li>[[每天或每週都在重複發生||It recurs daily or weekly]]</li>
-        <li>[[做法有規則可循，不必每次重新判斷||It follows rules and does not need fresh judgement every time]]</li>
-        <li>[[需要的資料已經存在，而且拿得到||The data already exists and is accessible]]</li>
-        <li>[[出錯時有人可以覆核，影響可控||Errors can be caught by a reviewer and the impact is limited]]</li>
-      </ul>
+      <span class="eyebrow"><b>B</b>[[共同的前提||THE COMMON GROUND]]</span>
+      <h2>[[每一個情境，都從資料開始||Every use case starts with data]]</h2>
+      <p>[[AI 做得好不好，取決於它拿得到什麼資料。如果訂單、庫存與客戶資料散在不同的地方，再好的工具也只能做到一半。||How well AI performs depends on the data it can reach. If orders, stock and customer records are scattered, even the best tool does half the job.]]</p>
+      <p>[[因此我們通常會先看 ERP 與現有系統的狀況，把資料整理到可以使用的程度，再談應用。||So we usually look at your ERP and existing systems first, bring the data to a usable state, and then talk about applications.]]</p>
+      <p style="margin-top:22px"><a class="link" href="services.html#s3">[[了解 ERP 與系統整合||About ERP & integration]]{{i:arrow-up-right}}</a></p>
     </div>
-    <div class="pic reveal"><img src="assets/img/data-desk.jpg" width="1200" height="800" loading="lazy" alt="筆電上的分析圖表與咖啡"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="band reveal">
-      <div><h2>[[找不到符合貴公司的情境？||Cannot find a case that fits?]]</h2><p>[[告訴我們最花時間的那件事，我們一起看它適不適合交給 AI 協助。||Tell us the task that takes the most time and we will assess whether AI can assist.]]</p></div>
-      <a class="btn" href="contact.html">[[聯絡洽詢||Contact us]]</a>
+      <span class="bg"><img src="assets/img/cta-tunnel.jpg" alt="" loading="lazy"></span>
+      <div><h2>[[沒有看到貴公司的情況？||Do not see your situation?]]</h2><p>[[告訴我們最花時間的三件事，我們一起找出適合的起點。||Tell us the three tasks that take most time and we will find a starting point together.]]</p></div>
+      <a class="btn" href="contact.html">[[聯絡洽詢||Contact us]]{{i:arrow-up-right}}</a>
     </div>
   </div>
 </section>
+<div id="ico" hidden><span data-ic="megaphone">{{i:megaphone}}</span><span data-ic="headset">{{i:headset}}</span><span data-ic="cog">{{i:cog}}</span><span data-ic="wallet">{{i:wallet}}</span><span data-ic="users">{{i:users}}</span></div>

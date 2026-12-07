@@ -1,25 +1,27 @@
 <section class="page-hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow">[[聯絡洽詢||CONTACT]]</span>
-    <h1>[[AI 轉型洽詢需求單||AI transformation enquiry sheet]]</h1>
-    <p class="lead">[[填寫後會整理成一頁摘要，您可以複製或列印，交給理高緒的顧問窗口。本頁不會傳送或儲存您填寫的任何資料。||Your answers are turned into a one-page summary to copy or print and hand to your Ligaoxu consultant. This page does not send or store anything you enter.]]</p>
+    <div class="crumb"><a href="index.html">HOME</a><span>/</span><span>CONTACT</span></div>
+    <h1>[[把需求說清楚，<br>討論才有效率||A clear brief makes<br>a better conversation]]</h1>
+    <p class="lead">[[填寫時會即時整理成一頁摘要，您可以複製或列印，交給理高緒的顧問窗口。本頁不會傳送或儲存您填寫的任何資料。||As you type, a one-page summary builds alongside. Copy or print it and hand it to your Ligaoxu consultant. This page does not send or store anything you enter.]]</p>
   </div>
 </section>
 
 <section>
   <div class="wrap contact">
-    <form class="form" id="inquiry" novalidate>
+    <form class="form reveal" id="inquiry" novalidate>
       <div class="field">
         <span class="lab">[[想洽詢的項目||What would you like to discuss?]]</span>
         <div class="kinds">
-          <label><input type="radio" name="kind" value="diag" checked>[[AI 轉型健檢||AI readiness review]]</label>
-          <label><input type="radio" name="kind" value="plan">[[流程盤點與導入||Process mapping & rollout]]</label>
-          <label><input type="radio" name="kind" value="train">[[培訓與工作坊||Training & workshops]]</label>
-          <label><input type="radio" name="kind" value="other">[[其他合作||Other]]</label>
+          <label><input type="radio" name="kind" value="diag" checked>{{i:scan-search}}[[轉型健檢||Readiness review]]</label>
+          <label><input type="radio" name="kind" value="erp">{{i:layout-dashboard}}[[ERP 與系統整合||ERP & integration]]</label>
+          <label><input type="radio" name="kind" value="ai">{{i:brain-circuit}}[[AI 應用導入||AI adoption]]</label>
+          <label><input type="radio" name="kind" value="train">{{i:graduation-cap}}[[培訓與治理||Training & governance]]</label>
         </div>
       </div>
       <div class="row2">
-        <div class="field"><label for="f-company">[[公司名稱||Company]] *</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="f-company">[[公司名稱 *||Company *]]</label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
         <div class="field"><label for="f-industry">[[產業||Industry]]</label>
           <select id="f-industry" name="industry">
             <option value="">[[請選擇||Please select]]</option>
@@ -29,37 +31,35 @@
       <div class="row2">
         <div class="field"><label for="f-size">[[員工人數||Headcount]]</label>
           <select id="f-size" name="size"><option value="">[[請選擇||Please select]]</option><option>[[10 人以下||Under 10]]</option><option>10 – 49</option><option>50 – 199</option><option>[[200 人以上||200 or more]]</option></select></div>
-        <div class="field"><label for="f-person">[[聯絡人||Contact person]] *</label><input id="f-person" name="person" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="f-person">[[聯絡人 *||Contact person *]]</label><input id="f-person" name="person" type="text" autocomplete="name" required></div>
       </div>
       <div class="row2">
         <div class="field"><label for="f-phone">[[電話||Phone]]</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
         <div class="field"><label for="f-email">[[電子郵件||Email]]</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
       </div>
-      <div class="field"><label for="f-need">[[需求說明||Your needs]] *</label><textarea id="f-need" name="need" rows="5" required></textarea></div>
+      <div class="field"><label for="f-need">[[需求說明 *||Your needs *]]</label><textarea id="f-need" name="need" rows="5" required></textarea></div>
       <label class="agree"><input type="checkbox" name="agree"><span>[[我了解本頁僅在我的瀏覽器內整理摘要，不會傳送資料；我會自行將摘要提供給理高緒。||I understand this page only prepares a summary in my browser and sends nothing; I will share the summary with Ligaoxu myself.]]</span></label>
-      <p class="err" id="f-err" role="alert"></p>
-      <button class="btn" type="submit">[[產生洽詢摘要||Create summary]]</button>
-
-      <div id="done" hidden style="margin-top:24px">
-        <h3>[[洽詢摘要已整理完成||Your summary is ready]]</h3>
-        <div class="summary" id="summary"></div>
-        <div class="cta-row no-print">
-          <button class="btn sm" id="copy" type="button">[[複製摘要||Copy summary]]</button>
-          <button class="btn sm ghost" id="print" type="button">[[列印||Print]]</button>
-        </div>
-      </div>
     </form>
 
     <aside class="side">
-      <div class="card">
-        <h3>[[理高緒管理顧問有限公司||Ligaoxu Management Consulting Co., Ltd.]]</h3>
-        <p>[[統一編號 29042063||Business No. 29042063]]<br>[[臺北市士林區||Shilin District, Taipei]]</p>
+      <div class="sheet reveal" style="--d:1">
+        <h3>[[洽詢摘要||ENQUIRY SUMMARY]]<em>[[即時預覽||LIVE]]</em></h3>
+        <dl id="sheet-dl"></dl>
+        <p class="err" id="f-err" role="alert"></p>
+        <div class="cta-row no-print">
+          <button class="btn sm" id="copy" type="button">{{i:copy}}[[複製摘要||Copy summary]]</button>
+          <button class="btn sm ghost" id="print" type="button">{{i:printer}}[[列印||Print]]</button>
+        </div>
       </div>
-      <div class="card">
+      <div class="card reveal" style="--d:2">
         <h3>[[洽詢之前可以先準備||Useful to prepare]]</h3>
         <ul class="check"><li>[[公司目前最花時間的三件事||The three tasks that take most time]]</li><li>[[正在使用的系統與工具||Systems and tools in use]]</li><li>[[希望在多久內看到改變||How soon you hope to see change]]</li></ul>
       </div>
-      <a class="card" href="assessment.html"><h3>[[還沒做過自評？||Not taken the self-check yet?]]</h3><p>[[帶著自評結果討論，可以更快找到起點。||Bringing the result helps us find your starting point faster.]]</p><span class="more">[[開始自評||Start the self-check]]</span></a>
+      <div class="card reveal" style="--d:3">
+        <h3>[[理高緒管理顧問有限公司||Ligaoxu Management Consulting Co., Ltd.]]</h3>
+        <p>[[統一編號 29042063||Business No. 29042063]]<br>[[臺北市士林區||Shilin District, Taipei]]</p>
+        <a class="link" href="assessment.html">[[還沒自評？先花三分鐘||Take the 3-minute self-check first]]{{i:arrow-up-right}}</a>
+      </div>
     </aside>
   </div>
 </section>

@@ -1,87 +1,93 @@
 <!doctype html>
-<html lang="zh-Hant" data-locale="zh" data-theme="light" data-title-en="How we work | Ligaoxu" class="no-js">
+<html lang="zh-Hant" data-locale="zh" data-theme="dark" data-page="process" data-title-en="How we work | Ligaoxu" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 導入流程｜理高緒管理顧問</title>
-<meta name="description" content="五個階段陪中小企業把 AI 導入日常作業：對齊目標、盤點流程與資料、小規模試行、導入與培訓、治理與持續改善。">
-<meta property="og:title" content="AI 導入流程｜理高緒管理顧問">
-<meta property="og:description" content="五個階段陪中小企業把 AI 導入日常作業：對齊目標、盤點流程與資料、小規模試行、導入與培訓、治理與持續改善。">
-<meta property="og:image" content="assets/img/hero-team.jpg">
-<meta name="theme-color" content="#f7f5f0">
+<title>導入流程｜理高緒管理顧問</title>
+<meta name="description" content="五個階段陪中小企業把系統與 AI 導入日常作業：對齊目標、盤點流程與資料、小規模試行、導入與培訓、治理與持續改善。">
+<meta property="og:title" content="導入流程｜理高緒管理顧問">
+<meta property="og:description" content="五個階段陪中小企業把系統與 AI 導入日常作業：對齊目標、盤點流程與資料、小規模試行、導入與培訓、治理與持續改善。">
+<meta property="og:image" content="assets/img/svc-erp.jpg">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<script>(function(){var r=document.documentElement;r.classList.remove('no-js');try{var q=new URLSearchParams(location.search);if(/^(en|zh)$/.test(q.get('lang')))localStorage.setItem('site-locale',q.get('lang'));if(/^(dark|light)$/.test(q.get('theme')))localStorage.setItem('site-theme',q.get('theme'));var l=localStorage.getItem('site-locale'),t=localStorage.getItem('site-theme');if(l==='en'||l==='zh')r.dataset.locale=l;if(t==='dark'||t==='light')r.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.theme='dark';}catch(e){}})()</script>
+<script>(function(){var r=document.documentElement;r.classList.remove('no-js');try{var q=new URLSearchParams(location.search);if(/^(en|zh)$/.test(q.get('lang')))localStorage.setItem('site-locale',q.get('lang'));if(/^(dark|light)$/.test(q.get('theme')))localStorage.setItem('site-theme',q.get('theme'));var l=localStorage.getItem('site-locale'),t=localStorage.getItem('site-theme');if(l==='en'||l==='zh')r.dataset.locale=l;if(t==='dark'||t==='light')r.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)r.dataset.theme='light';}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content">跳到主要內容</span></a>
+<div class="scroll-bar" aria-hidden="true"><i></i></div>
 <header class="site-head">
-  <div class="wrap head-row">
-    <a class="logo" href="index.html" aria-label="理高緒管理顧問 首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg1)"/><path d="M12 33c6 0 6-7 12-7s6-9 12-9" fill="none" stroke="var(--bg)" stroke-width="3.4" stroke-linecap="round"/><circle cx="36" cy="17" r="4.2" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.6"/><circle cx="12" cy="33" r="2.6" fill="var(--bg)"/></svg><span class="logo-text"><b>理高緒</b><small><span data-en="Management Consulting">管理顧問</span></small></span></a>
+  <div class="head-row">
+    <a class="logo" href="index.html" aria-label="理高緒管理顧問 首頁"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mk-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g1)"/><stop offset=".55" stop-color="var(--g2)"/><stop offset="1" stop-color="var(--g3)"/></linearGradient><linearGradient id="mk-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect class="mk-back" x="4" y="4" width="26" height="26" rx="8" fill="none" stroke="var(--ink)" stroke-width="2.6"/><rect class="mk-front" x="17" y="17" width="27" height="27" rx="8.5" fill="url(#mk-a)"/><rect class="mk-front" x="17" y="17" width="27" height="27" rx="8.5" fill="url(#mk-b)"/><rect class="mk-core" x="17" y="17" width="13" height="13" rx="3.2" fill="var(--bg)" opacity=".92"/><circle class="mk-dot" cx="23.5" cy="23.5" r="2.6" fill="var(--hot)"/></svg><span class="logo-text"><b>理高緒</b><small><span data-en="Consulting">管理顧問</span></small></span></a>
     <nav class="site-nav" aria-label="主選單"><a href="services.html"><span data-en="Services">服務項目</span></a><a href="process.html" aria-current="page"><span data-en="Process">導入流程</span></a><a href="scenarios.html"><span data-en="Use cases">應用情境</span></a><a href="assessment.html"><span data-en="Self-check">準備度自評</span></a><a href="about.html"><span data-en="About">關於我們</span></a></nav>
     <div class="site-actions">
+      <button class="icon-btn kbd-btn hide-phone" data-act="palette" type="button" aria-label="快速導覽 Quick navigation"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><kbd>⌘K</kbd></button>
       <button class="icon-btn hide-phone" data-act="lang" type="button" aria-label="切換語言 Switch language">EN</button>
-      <button class="icon-btn hide-phone" data-act="theme" type="button" aria-pressed="false" aria-label="切換明亮或暗黑 Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <a class="btn sm only-wide" href="contact.html"><span data-en="Contact">聯絡洽詢</span></a>
-      <button class="icon-btn menu-btn" data-act="menu" type="button" aria-expanded="false" aria-label="開啟選單 Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn theme-btn hide-phone" data-act="theme" type="button" aria-pressed="false" aria-label="切換明亮或暗黑 Toggle theme"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      <a class="btn sm only-wide" href="contact.html"><span data-en="Contact">聯絡洽詢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+      <button class="icon-btn menu-btn" data-act="menu" type="button" aria-expanded="false" aria-label="開啟選單 Menu"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
     </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu">
-  <a class="m-link" href="index.html"><span data-en="Home">首頁</span><span aria-hidden="true">→</span></a><a class="m-link" href="services.html"><span data-en="Services">服務項目</span><span aria-hidden="true">→</span></a><a class="m-link" href="process.html" aria-current="page"><span data-en="Process">導入流程</span><span aria-hidden="true">→</span></a><a class="m-link" href="scenarios.html"><span data-en="Use cases">應用情境</span><span aria-hidden="true">→</span></a><a class="m-link" href="assessment.html"><span data-en="Self-check">準備度自評</span><span aria-hidden="true">→</span></a><a class="m-link" href="about.html"><span data-en="About">關於我們</span><span aria-hidden="true">→</span></a><a class="m-link" href="contact.html"><span data-en="Contact">聯絡洽詢</span><span aria-hidden="true">→</span></a>
+  <a class="m-link" href="index.html"><i>00</i><span data-en="Home">首頁</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="services.html"><i>01</i><span data-en="Services">服務項目</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="process.html" aria-current="page"><i>02</i><span data-en="Process">導入流程</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="scenarios.html"><i>03</i><span data-en="Use cases">應用情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="assessment.html"><i>04</i><span data-en="Self-check">準備度自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="about.html"><i>05</i><span data-en="About">關於我們</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="contact.html"><i>06</i><span data-en="Contact">聯絡洽詢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
   <div class="prefs"><h4><span data-en="PREFERENCES">偏好設定</span></h4><div>
     <button class="icon-btn" data-act="lang" type="button">EN</button>
-    <button class="icon-btn" data-act="theme" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>&nbsp;<span data-en="Light / Dark">明亮／暗黑</span></button>
+    <button class="icon-btn theme-btn" data-act="theme" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg><span data-en="Light / Dark">明亮／暗黑</span></button>
+    <button class="icon-btn" data-act="palette" type="button"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span data-en="Quick nav">快速導覽</span></button>
   </div></div>
 </div>
 <main id="main">
 <section class="page-hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow"><span data-en="HOW WE WORK">導入流程</span></span>
-    <h1><span data-en="Five stages to bring AI into everyday work">五個階段，一步一步把 AI 放進日常作業</span></h1>
-    <p class="lead"><span data-en="Every stage ends with a tangible deliverable, and you can pause after any stage before deciding to continue.">每個階段結束都有看得到的產出，也可以在任何一個階段停下來檢視，再決定要不要往下走。</span></p>
+    <div class="crumb"><a href="index.html">HOME</a><span>/</span><span>PROCESS</span></div>
+    <h1><span data-en="Five stages,&lt;br&gt;a visible result at each">五個階段，<br>每一步都看得到成果</span></h1>
+    <p class="lead"><span data-en="Every stage ends with a clear deliverable, and you can pause after any stage before deciding to continue.">每個階段結束都有明確的產出，也可以在任何一個階段停下來檢視，再決定要不要往下走。</span></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="progress" aria-hidden="true"><i id="step-bar"></i></div>
-    <div class="steps" id="steps" role="tablist" aria-label="導入階段"></div>
-    <div class="step-panel" id="step-panel" aria-live="polite"></div>
+    <div class="tl" id="tl">
+      <div class="tl-rail" aria-hidden="true"><i></i></div>
+      <div class="tl-items" id="tl-items"></div>
+    </div>
   </div>
 </section>
 
 <section class="alt">
-  <div class="wrap split">
-    <div class="pic reveal"><img src="assets/img/process-talk.jpg" width="1200" height="800" loading="lazy" alt="兩人在窗邊的圓桌對談"></div>
-    <div class="reveal">
-      <span class="eyebrow"><span data-en="OUR PRINCIPLES">我們的原則</span></span>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><b>B</b><span data-en="OUR PRINCIPLES">我們的原則</span></span>
       <h2><span data-en="Business first, technology second">先談經營，再談技術</span></h2>
-      <ul class="check">
-        <li><span data-en="Start small: prove one visible use case before scaling.">先小後大：先做一個看得到結果的小題目，有效才擴大。</span></li>
-        <li><span data-en="Let numbers decide: agree on the success metric before the pilot.">用數字說話：試行前先約定怎麼判斷有沒有效。</span></li>
-        <li><span data-en="Keep people in charge: AI output is reviewed by the responsible person before use.">人來把關：AI 產出的內容，由負責的同仁覆核後才使用。</span></li>
-        <li><span data-en="No product ties: we do not resell tools and recommend only what fits.">不綁產品：我們不代理特定工具，只推薦適合您的方案。</span></li>
-        <li><span data-en="Leave capability behind: documents, handbooks and champions stay with you.">把能力留下來：文件、手冊與種子人員都留在公司裡。</span></li>
-      </ul>
     </div>
+    <ul class="princ">
+      <li class="reveal"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg><b><span data-en="Start small">先小後大</span></b><span><span data-en="Prove one visible use case before scaling.">先做一個看得到結果的小題目，有效才擴大。</span></span></li>
+      <li class="reveal" style="--d:1"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 17V9" /> <path d="M18 17V5" /> <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M8 17v-3" /> </svg><b><span data-en="Let numbers decide">用數字說話</span></b><span><span data-en="Agree on the success metric before the pilot.">試行前先約定怎麼判斷有沒有效。</span></span></li>
+      <li class="reveal" style="--d:2"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg><b><span data-en="People in charge">由人把關</span></b><span><span data-en="AI output is reviewed by the responsible person before use.">AI 產出的內容，由負責的同仁覆核後才使用。</span></span></li>
+      <li class="reveal" style="--d:3"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg><b><span data-en="No product ties">不綁產品</span></b><span><span data-en="We resell no system or tool and recommend only what fits.">不代理特定系統或工具，只推薦適合您的方案。</span></span></li>
+      <li class="reveal" style="--d:4"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><b><span data-en="Leave capability behind">把能力留下</span></b><span><span data-en="Documents, handbooks and champions stay with you.">文件、手冊與種子人員都留在公司裡。</span></span></li>
+    </ul>
   </div>
 </section>
 
-<section>
+<section id="faq">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow"><span data-en="FAQ">常見問題</span></span>
+      <span class="eyebrow"><b>C</b><span data-en="FAQ">常見問題</span></span>
       <h2><span data-en="Before you start, you may want to know">開始之前，您可能想先知道</span></h2>
     </div>
     <div class="reveal">
-      <details class="faq" open><summary><span data-en="Can we adopt AI without an IT department?">公司沒有資訊部門，也可以導入 AI 嗎？</span></summary><p><span data-en="Yes. Many uses need no in-house development. What matters is choosing the right use case, tidying processes and data, and naming an internal contact. Anything that needs technical staff is spelled out in the roadmap.">可以。許多應用不需要自行開發系統，重點是選對題目、把流程與資料整理好，並指定一位內部窗口。需要技術人員的部分，我們會在藍圖階段明確列出。</span></p></details>
+      <details class="faq" open><summary><span data-en="Can we do this without an IT department?">公司沒有資訊部門，也可以導入嗎？</span></summary><p><span data-en="Yes. Many uses need no in-house development. What matters is choosing the right use case, tidying processes and data, and naming an internal contact. Anything that needs technical staff is spelled out in the roadmap.">可以。許多應用不需要自行開發系統，重點是選對題目、把流程與資料整理好，並指定一位內部窗口。需要技術人員的部分，我們會在藍圖階段明確列出。</span></p></details>
+      <details class="faq"><summary><span data-en="We already have an ERP. Do we need a new one?">已經有 ERP 了，還需要重新導入嗎？</span></summary><p><span data-en="Not necessarily. We first assess how much of the current system is really used and how complete the data is. Usually the answer is to use it better and close the gaps; options are compared only when it clearly cannot meet your needs.">不一定。我們會先評估現有系統實際用了多少功能、資料是否完整。多數情況是先把現有系統用好、把缺口補起來；確定無法滿足需求時，才會進入方案比較。</span></p></details>
       <details class="faq"><summary><span data-en="How soon will we see results?">多久可以看到成果？</span></summary><p><span data-en="It depends on the scope and the state of your data, so there is no single answer. We begin with a small pilot and agree the metric and review date with you beforehand.">依題目的範圍與資料狀況而定，無法一概而論。我們的做法是先選小範圍試行，並在試行前與您約定檢視成效的指標與時間點。</span></p></details>
       <details class="faq"><summary><span data-en="Will our data be exposed?">公司資料會不會外流？</span></summary><p><span data-en="This is a core criterion when choosing tools. We explain how each option handles data by sensitivity level and help you set rules on what must never be entered into external tools.">這是選擇工具時的必要考量。我們會依資料的敏感程度，說明各方案的資料處理方式，並協助訂出哪些資料不可輸入外部工具的規範。</span></p></details>
-      <details class="faq"><summary><span data-en="Do we have to buy an expensive system?">一定要買昂貴的系統嗎？</span></summary><p><span data-en="Not necessarily. We first check what your current tools can do, then compare paid options. Costs and benefits appear side by side in the comparison for you to decide.">不一定。我們會先確認現有工具能做到什麼，再比較需要付費的方案；費用與效益會在方案比較表中一併呈現，由您決定。</span></p></details>
+      <details class="faq"><summary><span data-en="Do we have to buy an expensive system?">一定要買昂貴的系統嗎？</span></summary><p><span data-en="Not necessarily. We first check what your current tools can do, then compare paid options. Costs and benefits appear side by side for you to decide.">不一定。我們會先確認現有工具能做到什麼，再比較需要付費的方案；費用與效益會在方案比較表中一併呈現，由您決定。</span></p></details>
       <details class="faq"><summary><span data-en="What if staff fear being replaced and resist?">同仁擔心被取代、不願意用，怎麼辦？</span></summary><p><span data-en="Start with the repetitive tasks people like least, so they feel the time saved. Training uses real work as material and managers lead by example, which usually raises acceptance considerably.">從同仁最不想做的重複性工作開始，讓大家先感受到省下的時間。培訓以實際工作為教材，並由主管帶頭使用，接受度通常會高得多。</span></p></details>
     </div>
   </div>
@@ -90,8 +96,9 @@
 <section class="alt">
   <div class="wrap">
     <div class="band reveal">
-      <div><h2><span data-en="Which stage should your company start from?">想知道您的公司適合從哪個階段開始？</span></h2><p><span data-en="Complete the self-check and bring the result to our conversation.">完成自評後，帶著結果與我們討論，會更有效率。</span></p></div>
-      <a class="btn" href="assessment.html"><span data-en="Start the self-check">開始自評</span></a>
+      <span class="bg"><img src="assets/img/process-flow.jpg" alt="" loading="lazy"></span>
+      <div><h2><span data-en="Which stage should your company start from?">想知道公司適合從哪個階段開始？</span></h2><p><span data-en="Complete the self-check and bring the result to our conversation.">完成自評後，帶著結果與我們討論，會更有效率。</span></p></div>
+      <a class="btn" href="assessment.html"><span data-en="Start the self-check">開始自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
   </div>
 </section>
@@ -99,6 +106,7 @@
 </main>
 <footer class="site-foot">
   <div class="wrap">
+    <div class="foot-word" aria-hidden="true">LIGAOXU<span>理高緒</span></div>
     <div class="foot-row">
       <div><h4><span data-en="Ligaoxu Management Consulting Co., Ltd.">理高緒管理顧問有限公司</span></h4><p><span data-en="Business No. 29042063 · Shilin District, Taipei">統一編號 29042063　臺北市士林區</span></p></div>
       <nav class="foot-links" aria-label="頁尾選單"><a href="services.html"><span data-en="Services">服務項目</span></a><a href="process.html"><span data-en="Process">導入流程</span></a><a href="scenarios.html"><span data-en="Use cases">應用情境</span></a><a href="assessment.html"><span data-en="Self-check">準備度自評</span></a><a href="about.html"><span data-en="About">關於我們</span></a><a href="contact.html"><span data-en="Contact">聯絡洽詢</span></a></nav>
@@ -106,6 +114,13 @@
     <div class="legal"><span>© 2026 <span data-en="Ligaoxu Management Consulting Co., Ltd.">理高緒管理顧問有限公司</span></span><span><span data-en="This site describes our services. Actual engagements are governed by signed agreements.">本網站為服務說明，實際合作內容以雙方簽訂之文件為準。</span></span></div>
   </div>
 </footer>
+<button class="to-top" data-act="top" type="button" aria-label="回到頁首 Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21"/></svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+<dialog class="palette" id="palette" aria-label="快速導覽">
+  <div class="pal-in"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input id="pal-q" type="text" autocomplete="off" spellcheck="false" placeholder="輸入想找的內容，例如：ERP、自評、流程" data-en-placeholder="Type to search, e.g. ERP, self-check, process"><kbd>Esc</kbd></div>
+  <div class="pal-list" id="pal-list" role="listbox"></div>
+  <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd><span data-en="Select">選擇</span></span><span><kbd>Enter</kbd><span data-en="Go">前往</span></span></div>
+</dialog>
+<script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,103 +1,167 @@
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">[[中小企業 AI 轉型顧問||AI TRANSFORMATION FOR SMEs]]</span>
-      <h1>[[讓 AI 成為中小企業<br><em>做得到</em>的日常||Make AI an <em>achievable</em> everyday tool for your business]]</h1>
-      <p class="lead">[[理高緒管理顧問從經營目標出發，陪您把 AI 用在真正花時間的工作上：先看清流程與資料，再選工具、帶同仁上手，最後訂好使用規範。||Ligaoxu Management Consulting starts from your business goals and puts AI to work where time is really spent: understand processes and data first, then choose tools, train your people and set clear rules.]]</p>
-      <div class="cta-row">
-        <a class="btn" href="assessment.html">[[三分鐘 AI 準備度自評||3-minute readiness self-check]]</a>
-        <a class="btn ghost" href="services.html">[[看服務項目||See our services]]</a>
-      </div>
-      <div class="hero-note"><span>[[2008 年設立於臺北||Founded in Taipei, 2008]]</span><span>[[從經營與財務分析出發||Grounded in business and financial analysis]]</span></div>
-    </div>
-    <div class="hero-art">
-      <div class="photo">
-        <img class="theme-light" src="assets/img/hero-team.jpg" width="1600" height="1066" alt="團隊圍著會議桌討論工作">
-        <img class="theme-dark" src="assets/img/hero-taipei-night.jpg" width="1024" height="683" alt="臺北市夜景與臺北 101">
-      </div>
-      <div class="float-card" aria-hidden="true">
-        <h4>[[AI 轉型五個面向||FIVE DIMENSIONS]]</h4>
-        <div class="mini-bars">
-          <div><span>[[策略||Strategy]]</span><i style="--w:86%"></i></div>
-          <div><span>[[流程||Process]]</span><i style="--w:72%"></i></div>
-          <div><span>[[資料||Data]]</span><i style="--w:58%"></i></div>
-          <div><span>[[人才||People]]</span><i style="--w:66%"></i></div>
-          <div><span>[[治理||Governance]]</span><i style="--w:48%"></i></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="gridbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><b>ERP × AI</b>[[中小企業的轉型顧問||Transformation advisers for SMEs]]</span>
+        <h1>
+          <span class="line">[[讓 ERP 與 AI||Make ERP and AI]]</span>
+          <span class="line">[[成為中小企業的||your company's]]</span>
+          <span class="line"><span class="rot">[[日常戰力||daily strength]][[營運底氣||steady backbone]][[成長引擎||growth engine]]</span></span>
+        </h1>
+        <p class="lead">[[理高緒管理顧問從經營數字出發，協助企業把 ERP 整理好、把 AI 用起來。先看清流程與資料，再選對工具，一步一步做出看得見的成果。||Ligaoxu Management Consulting starts from your business numbers. We help you put ERP in order and put AI to work: understand processes and data first, choose the right tools next, and deliver visible results step by step.]]</p>
+        <div class="cta-row">
+          <a class="btn" href="assessment.html">[[三分鐘自評準備度||3-minute readiness check]]{{i:arrow-up-right}}</a>
+          <a class="btn ghost" href="#demo">{{i:mouse-pointer-click}}[[看互動展示||See the live demo]]</a>
+        </div>
+        <div class="hero-meta">
+          <span>{{i:circle-check}}[[不綁特定產品||No product ties]]</span>
+          <span>{{i:circle-check}}[[先試行，再擴大||Pilot first, then scale]]</span>
+          <span>{{i:circle-check}}[[由人把關每一步||People stay in charge]]</span>
         </div>
       </div>
+
+      <div class="nexus" id="nexus" role="group" aria-label="企業各部門資料與 AI 的連結示意">
+        <canvas aria-hidden="true"></canvas>
+        <div class="nx-core" aria-hidden="true"><b>AI</b><small>CORE</small></div>
+        <button class="nx-node" type="button" data-x=".17" data-y=".13" data-tip="自動讀取訂單信件與報價單，整理成系統可以直接使用的資料。" data-tip-en="Reads order emails and quotations and turns them into data your system can use.">{{i:clipboard-list}}[[訂單||Orders]]</button>
+        <button class="nx-node" type="button" data-x=".5" data-y=".06" data-tip="依歷史出貨量預估安全庫存，快缺貨之前先提醒。" data-tip-en="Estimates safety stock from past shipments and warns before items run short.">{{i:warehouse}}[[庫存||Inventory]]</button>
+        <button class="nx-node" type="button" data-x=".83" data-y=".13" data-tip="把排程、機台與工單資料串起來，交期一有變動就看得到。" data-tip-en="Links schedules, machines and work orders so delivery changes are visible at once.">{{i:factory}}[[生產||Production]]</button>
+        <button class="nx-node" type="button" data-x=".92" data-y=".42" data-tip="比對歷次報價與交期，協助判斷向誰買、何時下單。" data-tip-en="Compares past quotes and lead times to help decide who to buy from and when.">{{i:package}}[[採購||Purchasing]]</button>
+        <button class="nx-node" type="button" data-x=".82" data-y=".71" data-tip="發票與單據自動辨識、對帳，月結不必再逐筆人工核對。" data-tip-en="Recognises and reconciles invoices so month-end no longer means checking line by line.">{{i:wallet}}[[財務||Finance]]</button>
+        <button class="nx-node" type="button" data-x=".5" data-y=".76" data-tip="常見問題由 AI 先擬好回覆，同仁確認後再送出。" data-tip-en="AI drafts replies to common questions; your staff confirm before sending.">{{i:headset}}[[客服||Service]]</button>
+        <button class="nx-node" type="button" data-x=".18" data-y=".71" data-tip="新人查規章、問流程，有內部知識助理可以隨時發問。" data-tip-en="New staff ask an internal knowledge assistant about rules and procedures.">{{i:users}}[[人資||HR]]</button>
+        <button class="nx-node" type="button" data-x=".08" data-y=".42" data-tip="拜訪紀錄自動整理成客戶摘要，該跟進的事不漏接。" data-tip-en="Visit notes become customer summaries so no follow-up is missed.">{{i:megaphone}}[[業務||Sales]]</button>
+        <div class="nx-info" aria-live="polite"><b></b><p></p></div>
+      </div>
+    </div>
+
+    <div class="statbar reveal">
+      <div><b><span data-count="171.6" data-dec="1" data-count-en="1.716" data-dec-en="3">171.6</span><small>[[萬家||million]]</small></b><p>[[臺灣的中小企業家數||SMEs in Taiwan]]</p></div>
+      <div><b><span data-count="98.9" data-dec="1">98.9</span><small>%</small></b><p>[[占全體企業的比率||Share of all enterprises]]</p></div>
+      <div><b><span data-count="919.4" data-dec="1" data-count-en="9.194" data-dec-en="3">919.4</span><small>[[萬人||million]]</small></b><p>[[中小企業的就業人數||People employed by SMEs]]</p></div>
+      <div><span class="src">[[資料來源：經濟部《2025 年中小企業白皮書》，2024 年資料||Source: White Paper on SMEs in Taiwan 2025, Ministry of Economic Affairs (2024 data)]]</span></div>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
+<section class="lined">
+  <div class="wrap pains">
     <div class="sec-head reveal">
-      <span class="eyebrow">[[為什麼是現在||WHY NOW]]</span>
-      <h2>[[中小企業是臺灣經濟的主體，也最需要把人力用在刀口上||SMEs are the backbone of Taiwan's economy and need every hour to count]]</h2>
+      <span class="eyebrow"><b>01</b>[[常見的卡關||WHERE IT STALLS]]</span>
+      <h2>[[想升級，<br>卻不知道卡在哪裡？||Ready to upgrade,<br>but stuck?]]</h2>
+      <p>[[多數中小企業遇到的不是技術問題，而是這六件事。每一件，我們都有對應的做法。||For most SMEs the obstacle is rarely technology. It is one of these six things, and we have an answer for each.]]</p>
     </div>
-    <div class="stats reveal">
-      <div class="stat"><b><span data-count="171.6" data-dec="1" data-count-en="1.716" data-dec-en="3">171.6</span><small>[[萬家||million]]</small></b><p>[[2024 年臺灣中小企業家數||SMEs in Taiwan, 2024]]</p></div>
-      <div class="stat"><b><span data-count="98.9" data-dec="1">98.9</span><small>%</small></b><p>[[占全體企業家數的比率||Share of all enterprises]]</p></div>
-      <div class="stat"><b><span data-count="919.4" data-dec="1" data-count-en="9.194" data-dec-en="3">919.4</span><small>[[萬人||million]]</small></b><p>[[中小企業就業人數||People employed by SMEs]]</p></div>
-    </div>
-    <p class="source">[[資料來源：經濟部《2025 年中小企業白皮書》（2024 年統計）。||Source: Ministry of Economic Affairs, White Paper on SMEs in Taiwan 2025 (2024 data).]]</p>
+    <ul class="pain-list reveal">
+      <li><a href="services.html#s1"><span class="pi">{{i:compass}}</span><div><h3>[[不知道從哪裡開始||No idea where to start]]</h3><p>[[大家都在談 AI，但公司該先做哪一件事，沒有人說得清楚。||Everyone talks about AI, yet no one can say what your company should do first.]]</p></div><span class="go">[[轉型健檢||Readiness review]]{{i:arrow-right}}</span></a></li>
+      <li><a href="services.html#s2"><span class="pi">{{i:folders}}</span><div><h3>[[資料散在各處||Data is scattered]]</h3><p>[[訂單在信箱、庫存在試算表、客戶資料在業務的手機裡。||Orders in inboxes, stock in spreadsheets, customer details on a salesperson's phone.]]</p></div><span class="go">[[流程盤點||Process mapping]]{{i:arrow-right}}</span></a></li>
+      <li><a href="services.html#s3"><span class="pi">{{i:puzzle}}</span><div><h3>[[系統各做各的||Systems do not talk]]</h3><p>[[ERP 買了卻用不起來，同一筆資料要在不同系統重複輸入。||The ERP was bought but never really used, and the same data is typed into several systems.]]</p></div><span class="go">[[ERP 與系統整合||ERP & integration]]{{i:arrow-right}}</span></a></li>
+      <li><a href="services.html#s4"><span class="pi">{{i:user-x}}</span><div><h3>[[經驗都在少數人腦中||Know-how lives in a few heads]]</h3><p>[[老師傅一請假，報價、排程、判斷就跟著停擺。||When a veteran is away, quoting, scheduling and judgement calls stop.]]</p></div><span class="go">[[AI 應用導入||AI adoption]]{{i:arrow-right}}</span></a></li>
+      <li><a href="services.html#s5"><span class="pi">{{i:graduation-cap}}</span><div><h3>[[同仁不敢用、不會用||Staff are unsure how to use it]]</h3><p>[[工具買了，卻只有少數人在用，多數人照舊。||The tools are there, but only a few people use them.]]</p></div><span class="go">[[培訓與工作坊||Training]]{{i:arrow-right}}</span></a></li>
+      <li><a href="services.html#s6"><span class="pi">{{i:lock-keyhole}}</span><div><h3>[[擔心資料外流||Worried about data leaks]]</h3><p>[[不確定哪些資料可以交給 AI，也沒有人負責把關。||No one is sure what may be given to AI, and no one is responsible for checking.]]</p></div><span class="go">[[治理與風險控管||Governance]]{{i:arrow-right}}</span></a></li>
+    </ul>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">[[常見的卡關||COMMON ROADBLOCKS]]</span>
-      <h2>[[想導入 AI，卻不知道從哪裡開始||You want AI, but where do you start?]]</h2>
+    <div class="sec-head row reveal">
+      <div>
+        <span class="eyebrow"><b>02</b>[[服務項目||SERVICES]]</span>
+        <h2>[[從地基到應用，<br>六項服務一次到位||Six services,<br>from foundation to application]]</h2>
+      </div>
+      <a class="link" href="services.html">[[看完整服務內容||See all services]]{{i:arrow-up-right}}</a>
     </div>
-    <div class="grid g3 reveal">
-      <div class="card pain"><h3>[[不知道用在哪||No clear use case]]</h3><p>[[聽過很多工具，卻說不出公司哪一項工作最值得先做。||You have heard of many tools but cannot name the task worth doing first.]]</p></div>
-      <div class="card pain"><h3>[[資料散在各處||Scattered data]]</h3><p>[[訂單、庫存、客戶資料分散在紙本、試算表與不同系統裡。||Orders, stock and customer records live on paper, in spreadsheets and across systems.]]</p></div>
-      <div class="card pain"><h3>[[沒有專責人力||No dedicated staff]]</h3><p>[[沒有資訊部門，同仁手上的工作已經很滿。||There is no IT team and everyone is already at capacity.]]</p></div>
-      <div class="card pain"><h3>[[買了卻沒人用||Tools nobody uses]]</h3><p>[[工具買了、課也上了，回到座位還是照舊。||Tools were bought and courses attended, yet work goes on as before.]]</p></div>
-      <div class="card pain"><h3>[[擔心資料外流||Data leakage worries]]</h3><p>[[不確定哪些資料可以輸入 AI，出錯時由誰負責。||It is unclear what data may be entered into AI tools and who is accountable.]]</p></div>
-      <div class="card pain"><h3>[[看不到成效||No visible results]]</h3><p>[[投入之後，說不出到底省了多少時間或成本。||After investing, nobody can say how much time or cost was saved.]]</p></div>
+    <div class="bento">
+      <a class="b-card spot reveal" href="services.html#s1"><span class="no">01</span><span class="bi">{{i:scan-search}}</span><h3>[[轉型健檢||Readiness review]]</h3><p>[[先看清楚公司現況，找出最值得先做的題目。||See where you stand and what is worth doing first.]]</p><span class="more">[[了解更多||Learn more]]{{i:arrow-up-right}}</span></a>
+      <a class="b-card wide w4 reveal" style="--d:1" href="services.html#s3"><span class="bg"><img src="assets/img/svc-erp.jpg" alt="" loading="lazy"></span><span class="bi">{{i:layout-dashboard}}</span><span class="no">03 ／ [[營運地基||THE FOUNDATION]]</span><h3>[[ERP 與系統整合||ERP & system integration]]</h3><p>[[訂單、庫存、生產、帳務放在同一個地基上，資料才能彼此相通。我們協助評估、選型、導入與驗收。||Orders, stock, production and accounts on one foundation, so data connects. We help you assess, select, implement and accept.]]</p><div class="chips"><span class="tag">[[現況評估||Assessment]]</span><span class="tag">[[方案比較||Selection]]</span><span class="tag">[[資料串接||Integration]]</span></div></a>
+      <a class="b-card wide w4 reveal" href="services.html#s4"><span class="bg"><img src="assets/img/svc-ai.jpg" alt="" loading="lazy"></span><span class="bi">{{i:brain-circuit}}</span><span class="no">04 ／ [[智慧應用||THE INTELLIGENCE]]</span><h3>[[AI 應用導入||AI adoption]]</h3><p>[[挑一個範圍小、看得到結果的題目先試行，用數字確認有效，再擴大到其他部門。||Pilot one small, visible use case, confirm it with numbers, then scale to other teams.]]</p><div class="chips"><span class="tag">[[小規模試行||Pilot]]</span><span class="tag">[[成效指標||Metrics]]</span><span class="tag">[[逐步擴大||Scale]]</span></div></a>
+      <a class="b-card spot reveal" style="--d:1" href="services.html#s2"><span class="no">02</span><span class="bi">{{i:workflow}}</span><h3>[[流程盤點與轉型藍圖||Process mapping & roadmap]]</h3><p>[[把作業流程與資料攤開來看，排出分階段的路線。||Lay out processes and data, then set a phased route.]]</p><span class="more">[[了解更多||Learn more]]{{i:arrow-up-right}}</span></a>
+      <a class="b-card spot w3 reveal" href="services.html#s5"><span class="no">05</span><span class="bi">{{i:graduation-cap}}</span><h3>[[人才培訓與工作坊||Training & workshops]]</h3><p>[[以實際工作為教材，依職務設計實作課程，把能力留在公司裡。||Hands-on courses by role, using real work as material, so capability stays in-house.]]</p><span class="more">[[了解更多||Learn more]]{{i:arrow-up-right}}</span></a>
+      <a class="b-card spot w3 reveal" style="--d:1" href="services.html#s6"><span class="no">06</span><span class="bi">{{i:shield-check}}</span><h3>[[AI 治理與風險控管||AI governance & risk]]</h3><p>[[訂出公司自己的使用規範：哪些資料不能輸入、產出由誰覆核。||Your own usage policy: what must never be entered and who reviews the output.]]</p><span class="more">[[了解更多||Learn more]]{{i:arrow-up-right}}</span></a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="demo">
+  <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">[[我們的服務||WHAT WE DO]]</span>
-      <h2>[[五項服務，可以整套做<br>也可以只做其中一項||Five services, taken together or one at a time]]</h2>
+      <span class="eyebrow"><b>03</b>[[互動展示||LIVE DEMO]]</span>
+      <h2>[[資料接上之後，<br>營運就看得見||Once the data connects,<br>operations become visible]]</h2>
+      <p>[[下方是可以實際操作的示意畫面：切換模組看營運數字，或直接問 AI 助理一個問題。||Below is a working sample: switch modules to see operating figures, or ask the AI assistant a question.]]</p>
     </div>
-    <div class="grid g3 reveal">
-      <a class="card" href="services.html#svc-1"><span class="num">01</span><h3>[[AI 轉型健檢||AI readiness review]]</h3><p>[[訪談經營者與主管，盤點現況，排出最值得先做的題目。||Interviews with owners and managers to assess where you are and rank what to do first.]]</p><span class="more">[[了解內容||Learn more]]</span></a>
-      <a class="card" href="services.html#svc-2"><span class="num">02</span><h3>[[流程盤點與轉型藍圖||Process mapping and roadmap]]</h3><p>[[把流程與資料攤開來看，訂出分階段的導入計畫。||Lay out processes and data, then set a staged adoption plan.]]</p><span class="more">[[了解內容||Learn more]]</span></a>
-      <a class="card" href="services.html#svc-3"><span class="num">03</span><h3>[[工具選型與導入||Tool selection and rollout]]</h3><p>[[依需求與預算比較方案，小規模試行後再擴大。||Compare options against needs and budget, pilot small, then scale.]]</p><span class="more">[[了解內容||Learn more]]</span></a>
-      <a class="card" href="services.html#svc-4"><span class="num">04</span><h3>[[人才培訓與工作坊||Training and workshops]]</h3><p>[[依職務設計實作課程，用公司自己的工作當教材。||Hands-on courses by role, using your own work as the material.]]</p><span class="more">[[了解內容||Learn more]]</span></a>
-      <a class="card" href="services.html#svc-5"><span class="num">05</span><h3>[[AI 治理與風險控管||AI governance and risk]]</h3><p>[[訂出使用規範、資料分級與覆核責任，讓同仁放心用。||Usage policy, data classification and review duties so people can use AI with confidence.]]</p><span class="more">[[了解內容||Learn more]]</span></a>
-      <a class="card" href="process.html"><span class="num">[[流程||HOW]]</span><h3>[[五個階段怎麼走||The five stages]]</h3><p>[[每個階段的產出，以及企業需要準備的事。||What each stage delivers and what we need from you.]]</p><span class="more">[[看導入流程||See the process]]</span></a>
+    <div class="demo reveal">
+      <div class="demo-bar">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="demo-url">[[營運中心｜示意畫面||Operations centre · sample]]</span>
+        <div class="demo-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="erp">{{i:layout-dashboard}}[[ERP 儀表板||ERP dashboard]]</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="ai">{{i:bot}}[[AI 助理||AI assistant]]</button>
+        </div>
+      </div>
+      <div class="demo-body" id="demo-erp">
+        <div class="demo-side">
+          <h5>MODULES</h5>
+          <button type="button" data-mod="order" aria-selected="true">{{i:clipboard-list}}[[訂單管理||Orders]]</button>
+          <button type="button" data-mod="stock" aria-selected="false">{{i:boxes}}[[庫存管理||Inventory]]</button>
+          <button type="button" data-mod="ar" aria-selected="false">{{i:receipt}}[[應收帳款||Receivables]]</button>
+        </div>
+        <div class="demo-main" id="demo-main" aria-live="polite"></div>
+      </div>
+      <div class="demo-body" id="demo-ai" hidden>
+        <div class="chat"><div class="chat-log" id="chat-log" aria-live="polite"></div><div class="asks" id="asks"></div></div>
+      </div>
     </div>
+    <p class="note">[[示意畫面，數字與客戶名稱皆為範例資料，並非任何企業的實際營運數據。實際畫面依貴公司採用的系統而定。||Sample screen. All figures and client names are illustrative and not real operating data. Actual screens depend on the systems you adopt.]]</p>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">[[應用情境||USE CASES]]</span>
-      <h2>[[不同產業，各有最適合先做的地方||Every industry has its own best starting point]]</h2>
+    <div class="sec-head row reveal">
+      <div>
+        <span class="eyebrow"><b>04</b>[[導入流程||HOW WE WORK]]</span>
+        <h2>[[五個階段，每一步都有產出||Five stages, each with a deliverable]]</h2>
+      </div>
+      <a class="link" href="process.html">[[看每個階段的細節||See each stage]]{{i:arrow-up-right}}</a>
     </div>
-    <div class="grid g4 reveal">
-      <a class="card photo-card" href="scenarios.html?ind=mfg"><div class="ph"><img src="assets/img/ind-manufacturing.jpg" width="1024" height="610" loading="lazy" alt="明亮的工廠廠房內部"></div><div class="body"><h3>[[製造業||Manufacturing]]</h3><p>[[生產日報、作業標準書、報價與交期回覆。||Production digests, work instructions, quotes and lead-time replies.]]</p><span class="more">[[看情境||View cases]]</span></div></a>
-      <a class="card photo-card" href="scenarios.html?ind=log"><div class="ph"><img src="assets/img/ind-logistics.jpg" width="1024" height="683" loading="lazy" alt="整齊的倉儲貨架與走道"></div><div class="body"><h3>[[批發與物流||Wholesale & logistics]]</h3><p>[[庫存與補貨提醒、出貨單據核對、帳款追蹤。||Stock alerts, shipping checks and receivables follow-up.]]</p><span class="more">[[看情境||View cases]]</span></div></a>
-      <a class="card photo-card" href="scenarios.html?ind=ret"><div class="ph"><img src="assets/img/ind-retail.jpg" width="1200" height="800" loading="lazy" alt="烘焙門市的櫃檯與商品"></div><div class="body"><h3>[[零售與餐飲||Retail & food]]</h3><p>[[行銷文案、客服回覆、門市營運摘要。||Marketing copy, service replies and store digests.]]</p><span class="more">[[看情境||View cases]]</span></div></a>
-      <a class="card photo-card" href="scenarios.html?ind=pro"><div class="ph"><img src="assets/img/ind-professional.jpg" width="1200" height="800" loading="lazy" alt="明亮的會議室"></div><div class="body"><h3>[[專業服務||Professional services]]</h3><p>[[文件審閱、會議紀錄、內部知識問答。||Document review, meeting notes and an internal knowledge assistant.]]</p><span class="more">[[看情境||View cases]]</span></div></a>
-    </div>
+    <ol class="flow">
+      <li style="--i:0"><h3>[[對齊目標||Align on goals]]</h3><p>[[先談經營目標，再談工具。||Business goals first, tools second.]]</p></li>
+      <li style="--i:1"><h3>[[盤點流程與資料||Map processes & data]]</h3><p>[[看清每一步由誰做、資料在哪裡。||Who does each step and where the data lives.]]</p></li>
+      <li style="--i:2"><h3>[[小規模試行||Pilot]]</h3><p>[[挑一個小題目，用數字驗證。||One small use case, verified with numbers.]]</p></li>
+      <li style="--i:3"><h3>[[導入與培訓||Roll out & train]]</h3><p>[[有效才擴大，同仁真的會用。||Scale only what works, and train people to use it.]]</p></li>
+      <li style="--i:4"><h3>[[治理與改善||Govern & improve]]</h3><p>[[訂好規範，定期回頭檢視。||Set the rules and review regularly.]]</p></li>
+    </ol>
   </div>
 </section>
 
 <section>
+  <div class="wrap">
+    <div class="sec-head row reveal">
+      <div>
+        <span class="eyebrow"><b>05</b>[[產業情境||INDUSTRIES]]</span>
+        <h2>[[不同產業，從不同的地方開始||Different industries start in different places]]</h2>
+      </div>
+      <a class="link" href="scenarios.html">[[看全部應用情境||See all use cases]]{{i:arrow-up-right}}</a>
+    </div>
+    <div class="inds">
+      <a class="ind reveal" href="scenarios.html?ind=mfg"><img src="assets/img/ind-manufacturing.jpg" alt="" loading="lazy"><span class="ii">{{i:factory}}</span><h3>[[製造業||Manufacturing]]</h3><ul><li>[[生產日報與異常摘要||Daily production digest]]</li><li>[[作業標準書整理||Work instructions]]</li><li>[[報價單初稿||Quotation drafts]]</li></ul><span class="more">[[看情境||View]]{{i:arrow-right}}</span></a>
+      <a class="ind reveal" style="--d:1" href="scenarios.html?ind=log"><img src="assets/img/ind-logistics.jpg" alt="" loading="lazy"><span class="ii">{{i:truck}}</span><h3>[[批發與物流||Wholesale & logistics]]</h3><ul><li>[[庫存與補貨提醒||Replenishment alerts]]</li><li>[[出貨單據核對||Shipping checks]]</li><li>[[應收帳款追蹤||Receivables follow-up]]</li></ul><span class="more">[[看情境||View]]{{i:arrow-right}}</span></a>
+      <a class="ind reveal" style="--d:2" href="scenarios.html?ind=ret"><img src="assets/img/ind-retail.jpg" alt="" loading="lazy"><span class="ii">{{i:store}}</span><h3>[[零售與餐飲||Retail & food]]</h3><ul><li>[[常見問題自動回覆||Suggested replies]]</li><li>[[行銷文案與貼文||Marketing copy]]</li><li>[[門市營運摘要||Store digest]]</li></ul><span class="more">[[看情境||View]]{{i:arrow-right}}</span></a>
+      <a class="ind reveal" style="--d:3" href="scenarios.html?ind=pro"><img src="assets/img/ind-professional.jpg" alt="" loading="lazy"><span class="ii">{{i:briefcase-business}}</span><h3>[[專業服務||Professional services]]</h3><ul><li>[[文件審閱與比對||Document review]]</li><li>[[會議紀錄與待辦||Meeting notes]]</li><li>[[提案初稿||Proposal drafts]]</li></ul><span class="more">[[看情境||View]]{{i:arrow-right}}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
   <div class="wrap">
     <div class="band reveal">
-      <div><h2>[[先花三分鐘，看看公司現在站在哪裡||Take three minutes to see where you stand]]</h2><p>[[十題自評涵蓋策略、流程、資料、人才與治理，完成後立即看到結果與建議的第一步。||Ten questions across strategy, process, data, people and governance, with an instant result and a suggested first step.]]</p></div>
-      <a class="btn" href="assessment.html">[[開始自評||Start the self-check]]</a>
+      <span class="bg"><img src="assets/img/cta-tunnel.jpg" alt="" loading="lazy"></span>
+      <div><h2>[[先花三分鐘，看看公司準備到哪裡||Take three minutes to see how ready you are]]</h2><p>[[十個問題，立刻看到五個面向的結果與建議的第一步。作答內容只留在您的瀏覽器。||Ten questions, instant results across five dimensions and a suggested first step. Your answers stay in your browser.]]</p></div>
+      <a class="btn" href="assessment.html">[[開始自評||Start the self-check]]{{i:arrow-up-right}}</a>
     </div>
   </div>
 </section>
+<div id="ico" hidden><span data-ic="sparkles">{{i:sparkles}}</span></div>

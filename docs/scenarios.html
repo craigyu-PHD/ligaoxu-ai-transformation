@@ -1,91 +1,96 @@
 <!doctype html>
-<html lang="zh-Hant" data-locale="zh" data-theme="light" data-title-en="AI use cases | Ligaoxu" class="no-js">
+<html lang="zh-Hant" data-locale="zh" data-theme="dark" data-page="scenarios" data-title-en="Use cases | Ligaoxu" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 應用情境｜理高緒管理顧問</title>
+<title>應用情境｜理高緒管理顧問</title>
 <meta name="description" content="依產業與部門查看中小企業常見的 AI 應用情境與需要準備的資料。">
-<meta property="og:title" content="AI 應用情境｜理高緒管理顧問">
+<meta property="og:title" content="應用情境｜理高緒管理顧問">
 <meta property="og:description" content="依產業與部門查看中小企業常見的 AI 應用情境與需要準備的資料。">
-<meta property="og:image" content="assets/img/hero-team.jpg">
-<meta name="theme-color" content="#f7f5f0">
+<meta property="og:image" content="assets/img/svc-erp.jpg">
+<meta name="color-scheme" content="dark light">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<script>(function(){var r=document.documentElement;r.classList.remove('no-js');try{var q=new URLSearchParams(location.search);if(/^(en|zh)$/.test(q.get('lang')))localStorage.setItem('site-locale',q.get('lang'));if(/^(dark|light)$/.test(q.get('theme')))localStorage.setItem('site-theme',q.get('theme'));var l=localStorage.getItem('site-locale'),t=localStorage.getItem('site-theme');if(l==='en'||l==='zh')r.dataset.locale=l;if(t==='dark'||t==='light')r.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)r.dataset.theme='dark';}catch(e){}})()</script>
+<script>(function(){var r=document.documentElement;r.classList.remove('no-js');try{var q=new URLSearchParams(location.search);if(/^(en|zh)$/.test(q.get('lang')))localStorage.setItem('site-locale',q.get('lang'));if(/^(dark|light)$/.test(q.get('theme')))localStorage.setItem('site-theme',q.get('theme'));var l=localStorage.getItem('site-locale'),t=localStorage.getItem('site-theme');if(l==='en'||l==='zh')r.dataset.locale=l;if(t==='dark'||t==='light')r.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: light)').matches)r.dataset.theme='light';}catch(e){}})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content">跳到主要內容</span></a>
+<div class="scroll-bar" aria-hidden="true"><i></i></div>
 <header class="site-head">
-  <div class="wrap head-row">
-    <a class="logo" href="index.html" aria-label="理高緒管理顧問 首頁"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--accent2)"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="12" fill="url(#lg1)"/><path d="M12 33c6 0 6-7 12-7s6-9 12-9" fill="none" stroke="var(--bg)" stroke-width="3.4" stroke-linecap="round"/><circle cx="36" cy="17" r="4.2" fill="var(--accent)" stroke="var(--bg)" stroke-width="1.6"/><circle cx="12" cy="33" r="2.6" fill="var(--bg)"/></svg><span class="logo-text"><b>理高緒</b><small><span data-en="Management Consulting">管理顧問</span></small></span></a>
+  <div class="head-row">
+    <a class="logo" href="index.html" aria-label="理高緒管理顧問 首頁"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="mk-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g1)"/><stop offset=".55" stop-color="var(--g2)"/><stop offset="1" stop-color="var(--g3)"/></linearGradient><linearGradient id="mk-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect class="mk-back" x="4" y="4" width="26" height="26" rx="8" fill="none" stroke="var(--ink)" stroke-width="2.6"/><rect class="mk-front" x="17" y="17" width="27" height="27" rx="8.5" fill="url(#mk-a)"/><rect class="mk-front" x="17" y="17" width="27" height="27" rx="8.5" fill="url(#mk-b)"/><rect class="mk-core" x="17" y="17" width="13" height="13" rx="3.2" fill="var(--bg)" opacity=".92"/><circle class="mk-dot" cx="23.5" cy="23.5" r="2.6" fill="var(--hot)"/></svg><span class="logo-text"><b>理高緒</b><small><span data-en="Consulting">管理顧問</span></small></span></a>
     <nav class="site-nav" aria-label="主選單"><a href="services.html"><span data-en="Services">服務項目</span></a><a href="process.html"><span data-en="Process">導入流程</span></a><a href="scenarios.html" aria-current="page"><span data-en="Use cases">應用情境</span></a><a href="assessment.html"><span data-en="Self-check">準備度自評</span></a><a href="about.html"><span data-en="About">關於我們</span></a></nav>
     <div class="site-actions">
+      <button class="icon-btn kbd-btn hide-phone" data-act="palette" type="button" aria-label="快速導覽 Quick navigation"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><kbd>⌘K</kbd></button>
       <button class="icon-btn hide-phone" data-act="lang" type="button" aria-label="切換語言 Switch language">EN</button>
-      <button class="icon-btn hide-phone" data-act="theme" type="button" aria-pressed="false" aria-label="切換明亮或暗黑 Toggle theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-      <a class="btn sm only-wide" href="contact.html"><span data-en="Contact">聯絡洽詢</span></a>
-      <button class="icon-btn menu-btn" data-act="menu" type="button" aria-expanded="false" aria-label="開啟選單 Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="icon-btn theme-btn hide-phone" data-act="theme" type="button" aria-pressed="false" aria-label="切換明亮或暗黑 Toggle theme"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg></button>
+      <a class="btn sm only-wide" href="contact.html"><span data-en="Contact">聯絡洽詢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+      <button class="icon-btn menu-btn" data-act="menu" type="button" aria-expanded="false" aria-label="開啟選單 Menu"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button>
     </div>
   </div>
 </header>
 <div class="mobile-menu" id="mobile-menu">
-  <a class="m-link" href="index.html"><span data-en="Home">首頁</span><span aria-hidden="true">→</span></a><a class="m-link" href="services.html"><span data-en="Services">服務項目</span><span aria-hidden="true">→</span></a><a class="m-link" href="process.html"><span data-en="Process">導入流程</span><span aria-hidden="true">→</span></a><a class="m-link" href="scenarios.html" aria-current="page"><span data-en="Use cases">應用情境</span><span aria-hidden="true">→</span></a><a class="m-link" href="assessment.html"><span data-en="Self-check">準備度自評</span><span aria-hidden="true">→</span></a><a class="m-link" href="about.html"><span data-en="About">關於我們</span><span aria-hidden="true">→</span></a><a class="m-link" href="contact.html"><span data-en="Contact">聯絡洽詢</span><span aria-hidden="true">→</span></a>
+  <a class="m-link" href="index.html"><i>00</i><span data-en="Home">首頁</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="services.html"><i>01</i><span data-en="Services">服務項目</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="process.html"><i>02</i><span data-en="Process">導入流程</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="scenarios.html" aria-current="page"><i>03</i><span data-en="Use cases">應用情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="assessment.html"><i>04</i><span data-en="Self-check">準備度自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="about.html"><i>05</i><span data-en="About">關於我們</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a><a class="m-link" href="contact.html"><i>06</i><span data-en="Contact">聯絡洽詢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
   <div class="prefs"><h4><span data-en="PREFERENCES">偏好設定</span></h4><div>
     <button class="icon-btn" data-act="lang" type="button">EN</button>
-    <button class="icon-btn" data-act="theme" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>&nbsp;<span data-en="Light / Dark">明亮／暗黑</span></button>
+    <button class="icon-btn theme-btn" data-act="theme" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /> </svg><span data-en="Light / Dark">明亮／暗黑</span></button>
+    <button class="icon-btn" data-act="palette" type="button"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><span data-en="Quick nav">快速導覽</span></button>
   </div></div>
 </div>
 <main id="main">
 <section class="page-hero">
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
-    <span class="eyebrow"><span data-en="USE CASES">應用情境</span></span>
-    <h1><span data-en="Where AI can help first">AI 可以先幫上忙的地方</span></h1>
-    <p class="lead"><span data-en="Filter by industry and team to see common SME use cases and the data each one needs.">依產業與部門篩選，看看中小企業常見的應用情境，以及需要先準備哪些資料。</span></p>
+    <div class="crumb"><a href="index.html">HOME</a><span>/</span><span>USE CASES</span></div>
+    <h1><span data-en="Find the starting point&lt;br&gt;closest to you">找到離您最近的<br>那一個起點</span></h1>
+    <p class="lead"><span data-en="Filter by industry and team to see which tasks suit AI assistance first. Each use case lists the data you need to prepare.">依產業與部門篩選，看看哪些工作適合先交給 AI 協助。每個情境都列出需要準備的資料。</span></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="filters">
-      <div class="filter-row"><b><span data-en="Industry">產業</span></b><span id="f-ind" class="chips"></span></div>
-      <div class="filter-row"><b><span data-en="Team">部門</span></b><span id="f-dep" class="chips"></span></div>
+    <div class="filters reveal">
+      <div class="filter-row"><b><span data-en="INDUSTRY">產業</span></b><div class="chipset" id="f-ind"></div></div>
+      <div class="filter-row"><b><span data-en="TEAM">部門</span></b><div class="chipset" id="f-dep"></div></div>
     </div>
-    <p class="source" id="case-count" style="margin:0 0 16px" aria-live="polite"></p>
-    <div class="grid g3" id="cases"></div>
-    <p class="source"><span data-en="These are common directions. Feasibility depends on your processes and data. Cases marked Advanced usually need more complete data or system support.">以上為常見的應用方向，實際可行性需依貴公司的流程與資料狀況評估。標示「進階」的情境通常需要較完整的資料或系統配合。</span></p>
+    <p class="note" id="case-count" aria-live="polite" style="margin:0 0 18px"></p>
+    <div class="cases" id="cases"></div>
+    <p class="note"><span data-en="These describe common directions, not results for specific clients. Actual approach and outcomes depend on each company&#x27;s processes and data.">以上為常見的應用方向說明，並非特定客戶的實績。實際做法與成效依各企業的流程與資料狀況而定。</span></p>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap split">
+    <div class="shot img-reveal"><img src="assets/img/scen-net.jpg" alt="交織的抽象光線" loading="lazy"></div>
     <div class="reveal">
-      <span class="eyebrow"><span data-en="CHOOSING THE FIRST USE CASE">怎麼挑第一個題目</span></span>
-      <h2><span data-en="A good starting point usually has four traits">好的起點，通常有這四個特徵</span></h2>
-      <ul class="check">
-        <li><span data-en="It recurs daily or weekly">每天或每週都在重複發生</span></li>
-        <li><span data-en="It follows rules and does not need fresh judgement every time">做法有規則可循，不必每次重新判斷</span></li>
-        <li><span data-en="The data already exists and is accessible">需要的資料已經存在，而且拿得到</span></li>
-        <li><span data-en="Errors can be caught by a reviewer and the impact is limited">出錯時有人可以覆核，影響可控</span></li>
-      </ul>
+      <span class="eyebrow"><b>B</b><span data-en="THE COMMON GROUND">共同的前提</span></span>
+      <h2><span data-en="Every use case starts with data">每一個情境，都從資料開始</span></h2>
+      <p><span data-en="How well AI performs depends on the data it can reach. If orders, stock and customer records are scattered, even the best tool does half the job.">AI 做得好不好，取決於它拿得到什麼資料。如果訂單、庫存與客戶資料散在不同的地方，再好的工具也只能做到一半。</span></p>
+      <p><span data-en="So we usually look at your ERP and existing systems first, bring the data to a usable state, and then talk about applications.">因此我們通常會先看 ERP 與現有系統的狀況，把資料整理到可以使用的程度，再談應用。</span></p>
+      <p style="margin-top:22px"><a class="link" href="services.html#s3"><span data-en="About ERP &amp; integration">了解 ERP 與系統整合</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></p>
     </div>
-    <div class="pic reveal"><img src="assets/img/data-desk.jpg" width="1200" height="800" loading="lazy" alt="筆電上的分析圖表與咖啡"></div>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="band reveal">
-      <div><h2><span data-en="Cannot find a case that fits?">找不到符合貴公司的情境？</span></h2><p><span data-en="Tell us the task that takes the most time and we will assess whether AI can assist.">告訴我們最花時間的那件事，我們一起看它適不適合交給 AI 協助。</span></p></div>
-      <a class="btn" href="contact.html"><span data-en="Contact us">聯絡洽詢</span></a>
+      <span class="bg"><img src="assets/img/cta-tunnel.jpg" alt="" loading="lazy"></span>
+      <div><h2><span data-en="Do not see your situation?">沒有看到貴公司的情況？</span></h2><p><span data-en="Tell us the three tasks that take most time and we will find a starting point together.">告訴我們最花時間的三件事，我們一起找出適合的起點。</span></p></div>
+      <a class="btn" href="contact.html"><span data-en="Contact us">聯絡洽詢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
   </div>
 </section>
+<div id="ico" hidden><span data-ic="megaphone"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </svg></span><span data-ic="headset"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /> </svg></span><span data-ic="cog"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" /> <path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /> <path d="M12 2v2" /> <path d="M12 22v-2" /> <path d="m17 20.66-1-1.73" /> <path d="M11 10.27 7 3.34" /> <path d="m20.66 17-1.73-1" /> <path d="m3.34 7 1.73 1" /> <path d="M14 12h8" /> <path d="M2 12h2" /> <path d="m20.66 7-1.73 1" /> <path d="m3.34 17 1.73-1" /> <path d="m17 3.34-1 1.73" /> <path d="m11 13.73-4 6.93" /> </svg></span><span data-ic="wallet"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg></span><span data-ic="users"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg></span></div>
 
 </main>
 <footer class="site-foot">
   <div class="wrap">
+    <div class="foot-word" aria-hidden="true">LIGAOXU<span>理高緒</span></div>
     <div class="foot-row">
       <div><h4><span data-en="Ligaoxu Management Consulting Co., Ltd.">理高緒管理顧問有限公司</span></h4><p><span data-en="Business No. 29042063 · Shilin District, Taipei">統一編號 29042063　臺北市士林區</span></p></div>
       <nav class="foot-links" aria-label="頁尾選單"><a href="services.html"><span data-en="Services">服務項目</span></a><a href="process.html"><span data-en="Process">導入流程</span></a><a href="scenarios.html"><span data-en="Use cases">應用情境</span></a><a href="assessment.html"><span data-en="Self-check">準備度自評</span></a><a href="about.html"><span data-en="About">關於我們</span></a><a href="contact.html"><span data-en="Contact">聯絡洽詢</span></a></nav>
@@ -93,6 +98,13 @@
     <div class="legal"><span>© 2026 <span data-en="Ligaoxu Management Consulting Co., Ltd.">理高緒管理顧問有限公司</span></span><span><span data-en="This site describes our services. Actual engagements are governed by signed agreements.">本網站為服務說明，實際合作內容以雙方簽訂之文件為準。</span></span></div>
   </div>
 </footer>
+<button class="to-top" data-act="top" type="button" aria-label="回到頁首 Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21"/></svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg></button>
+<dialog class="palette" id="palette" aria-label="快速導覽">
+  <div class="pal-in"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /> </svg><input id="pal-q" type="text" autocomplete="off" spellcheck="false" placeholder="輸入想找的內容，例如：ERP、自評、流程" data-en-placeholder="Type to search, e.g. ERP, self-check, process"><kbd>Esc</kbd></div>
+  <div class="pal-list" id="pal-list" role="listbox"></div>
+  <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd><span data-en="Select">選擇</span></span><span><kbd>Enter</kbd><span data-en="Go">前往</span></span></div>
+</dialog>
+<script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

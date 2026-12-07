@@ -1,15 +1,21 @@
-// 理高緒管理顧問｜AI 轉型官網：語言、主題、選單與各頁互動。不使用任何外部套件，也不傳送任何資料。
+// 理高緒管理顧問｜官網互動。不使用外部套件，也不傳送任何資料。
 (() => {
   const root = document.documentElement
   const $ = (s, el = document) => el.querySelector(s)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)]
   const store = { get: (k) => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
   const locale = () => root.dataset.locale || 'zh'
-  const L = (zh, en) => (locale() === 'en' ? en : zh)
+  const isEn = () => locale() === 'en'
+  const L = (zh, en) => (isEn() ? en : zh)
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-  const renderers = []
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+  const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const ic = (n) => $(`#ico [data-ic="${n}"]`)?.innerHTML || ''
+  const D = window.LGX || {}
+  const renderers = [], themers = []
 
-  // ---------- 語言 ----------
+  // ---------- 語言與主題 ----------
   function applyLocale(loc) {
     root.dataset.locale = loc
     root.lang = loc === 'en' ? 'en' : 'zh-Hant'
@@ -36,13 +42,19 @@
   function applyTheme(t) {
     root.dataset.theme = t
     for (const b of $$('[data-act="theme"]')) b.setAttribute('aria-pressed', String(t === 'dark'))
+    themers.forEach((fn) => fn())
   }
+  const toggleLang = () => { const n = isEn() ? 'zh' : 'en'; store.set('site-locale', n); applyLocale(n) }
+  const toggleTheme = () => { const n = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('site-theme', n); applyTheme(n) }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-act]')
     if (!b) return
-    if (b.dataset.act === 'lang') { const n = locale() === 'en' ? 'zh' : 'en'; store.set('site-locale', n); applyLocale(n) }
-    if (b.dataset.act === 'theme') { const n = root.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('site-theme', n); applyTheme(n) }
-    if (b.dataset.act === 'menu') toggleMenu()
+    const a = b.dataset.act
+    if (a === 'lang') toggleLang()
+    if (a === 'theme') toggleTheme()
+    if (a === 'menu') toggleMenu()
+    if (a === 'palette') { toggleMenu(false); openPal() }
+    if (a === 'top') scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
   })
 
   // ---------- 手機選單 ----------
@@ -56,154 +68,341 @@
     document.body.style.overflow = open ? 'hidden' : ''
   }
   if (menu) menu.inert = true
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false) })
-  matchMedia('(min-width: 1021px)').addEventListener('change', (m) => { if (m.matches) toggleMenu(false) })
+  matchMedia('(min-width: 1081px)').addEventListener('change', (m) => { if (m.matches) toggleMenu(false) })
+
+  // ---------- 捲動：進度、頁首、回頂、時間軸、側邊索引 ----------
+  const head = $('.site-head'), toTop = $('.to-top'), tl = $('#tl'), spyLinks = $$('.svc-index a')
+  const spyTargets = spyLinks.map((a) => $(a.getAttribute('href')))
+  let ticking = false
+  function onScroll() {
+    ticking = false
+    const y = scrollY, max = Math.max(1, root.scrollHeight - innerHeight)
+    root.style.setProperty('--p', clamp(y / max, 0, 1).toFixed(4))
+    head?.classList.toggle('stuck', y > 30)
+    toTop?.classList.toggle('show', y > 700)
+    if (tl) {
+      const r = tl.getBoundingClientRect(), mid = innerHeight * 0.55
+      tl.style.setProperty('--tp', clamp((mid - r.top) / r.height, 0, 1).toFixed(4))
+      for (const it of $$('.tl-item', tl)) it.classList.toggle('on', it.getBoundingClientRect().top < mid)
+    }
+    if (spyLinks.length) {
+      let cur = 0
+      spyTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < innerHeight * 0.4) cur = i })
+      spyLinks.forEach((a, i) => a.classList.toggle('on', i === cur))
+    }
+  }
+  const reqScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll) } }
+  addEventListener('scroll', reqScroll, { passive: true })
+  addEventListener('resize', reqScroll)
 
   // ---------- 進場與數字跑動 ----------
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
-  function countUp(el) {
-    const en = locale() === 'en' && el.dataset.countEn
-    const to = Number(en ? el.dataset.countEn : el.dataset.count), d = Number((en ? el.dataset.decEn : el.dataset.dec) || 0)
-    if (reduce) { el.textContent = fmt(to, d); return }
-    const t0 = performance.now(), dur = 1300
-    const tick = (t) => { const p = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - p, 3)), d); if (p < 1) requestAnimationFrame(tick) }
+  function tween(dur, fn, done) {
+    if (reduce) { fn(1); done?.(); return }
+    const t0 = performance.now()
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur); fn(1 - Math.pow(1 - p, 3)); if (p < 1) requestAnimationFrame(tick); else done?.() }
     requestAnimationFrame(tick)
   }
+  function countUp(el) {
+    const en = isEn() && el.dataset.countEn
+    const to = Number(en ? el.dataset.countEn : el.dataset.count), d = Number((en ? el.dataset.decEn : el.dataset.dec) || 0)
+    tween(1400, (p) => { el.textContent = fmt(to * p, d) })
+  }
+  const SEL = '.reveal, .img-reveal, .flow, .shot'
+  let io = null
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((ents) => {
+    io = new IntersectionObserver((ents) => {
       for (const en of ents) if (en.isIntersecting) { en.target.classList.add('in'); $$('[data-count]', en.target).forEach(countUp); io.unobserve(en.target) }
     }, { rootMargin: '0px 0px -8% 0px' })
-    $$('.reveal').forEach((el) => io.observe(el))
-  } else $$('.reveal').forEach((el) => el.classList.add('in'))
+    $$(SEL).forEach((el) => io.observe(el))
+  } else $$(SEL).forEach((el) => el.classList.add('in'))
 
-  // ---------- 流程頁：五階段 ----------
-  const STAGES = [
-    { zh: ['對齊目標', '先談經營目標，再談 AI。由經營者與主管一起確認：這一年最想改善的是成本、交期、營收，還是人力吃緊。', ['經營者與部門主管訪談', 'AI 轉型健檢報告', '優先改善的三個題目'], ['一位能做決定的窗口', '近一年的營運概況', '各部門最花時間的工作']],
-      en: ['Align on goals', 'Business goals first, AI second. Owners and managers agree on what matters most this year: cost, lead time, revenue or staffing pressure.', ['Interviews with owners and managers', 'AI readiness report', 'Top three priorities'], ['One contact who can make decisions', 'An overview of the past year', 'The most time-consuming tasks per team']] },
-    { zh: ['盤點流程與資料', '把選定的題目拆成一步一步的作業，看清楚每一步由誰做、花多久、資料放在哪裡，找出最適合交給 AI 協助的環節。', ['現行作業流程圖', '資料盤點表', '可交給 AI 的環節清單'], ['實際作業的同仁參與', '目前使用的表單與報表', '系統帳號的唯讀權限']],
-      en: ['Map processes and data', 'We break each priority into steps: who does it, how long it takes and where the data lives, then mark the steps AI can assist.', ['Current process maps', 'Data inventory', 'List of AI-suitable steps'], ['Time from the people who do the work', 'Forms and reports in use', 'Read-only access to systems']] },
-    { zh: ['選題與小規模試行', '挑一個範圍小、看得到結果的題目先做。試行前先約定用什麼數字判斷有沒有效，試行後一起檢視。', ['試行計畫與成效指標', '可操作的試行版本', '試行檢討報告'], ['一個願意先試的部門', '試行期間的固定討論時間', '願意照實回報使用狀況']],
-      en: ['Pick and pilot', 'Start with one small, visible use case. We agree on the success metric before the pilot and review the numbers together afterwards.', ['Pilot plan and success metrics', 'A working pilot', 'Pilot review report'], ['One team willing to go first', 'A fixed weekly check-in', 'Honest feedback on usage']] },
-    { zh: ['導入與培訓', '試行有效的做法才擴大到其他部門。同步寫成作業手冊，並依職務安排實作訓練，讓同仁真的會用。', ['正式作業流程與手冊', '依職務設計的實作課程', '內部種子人員名單'], ['各部門安排受訓時間', '主管帶頭使用', '指定內部種子人員']],
-      en: ['Roll out and train', 'Only what worked in the pilot is scaled. We document it as standard procedure and run hands-on training by role.', ['Standard procedures and handbook', 'Role-based hands-on training', 'Internal champions'], ['Training time for each team', 'Managers leading by example', 'Named internal champions']] },
-    { zh: ['治理與持續改善', '訂出公司自己的 AI 使用規範，明確哪些資料不能輸入、產出由誰覆核，並定期回頭檢視成效與新的機會。', ['AI 使用規範', '資料與權限管理原則', '定期檢視機制'], ['管理階層核定規範', '指定規範的負責人', '固定的檢視會議']],
-      en: ['Govern and improve', 'We set your own AI usage policy: what data must never be entered, who reviews outputs, and a regular review of results and new opportunities.', ['AI usage policy', 'Data and access principles', 'Regular review routine'], ['Management sign-off', 'A policy owner', 'A recurring review meeting']] },
-  ]
-  const stepWrap = $('#steps')
-  if (stepWrap) {
-    let cur = 0
-    const draw = () => {
-      stepWrap.innerHTML = STAGES.map((s, i) => `<button class="step-btn" role="tab" aria-selected="${i === cur}" data-i="${i}"><span>${L('階段', 'STAGE')} ${String(i + 1).padStart(2, '0')}</span><b>${esc(s[locale() === 'en' ? 'en' : 'zh'][0])}</b></button>`).join('')
-      const [t, d, out, need] = STAGES[cur][locale() === 'en' ? 'en' : 'zh']
-      $('#step-bar').style.width = ((cur + 1) / STAGES.length) * 100 + '%'
-      $('#step-panel').innerHTML = `<div><span class="tag">${L('階段', 'Stage')} ${cur + 1} / ${STAGES.length}</span><h3 style="margin-top:10px">${esc(t)}</h3><p>${esc(d)}</p></div>
-        <div><h4>${L('這個階段的產出', 'WHAT YOU GET')}</h4><ul class="check">${out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div><h4>${L('企業需要準備', 'WHAT WE NEED FROM YOU')}</h4><ul class="check">${need.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`
-    }
-    stepWrap.addEventListener('click', (e) => { const b = e.target.closest('.step-btn'); if (b) { cur = Number(b.dataset.i); draw() } })
-    stepWrap.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
-      cur = (cur + (e.key === 'ArrowRight' ? 1 : -1) + STAGES.length) % STAGES.length; draw(); $$('.step-btn', stepWrap)[cur].focus()
+  // ---------- 游標光暈與立體傾斜 ----------
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('pointermove', (e) => {
+      const s = e.target.closest?.('.spot')
+      if (s) { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', e.clientX - r.left + 'px'); s.style.setProperty('--my', e.clientY - r.top + 'px') }
+      if (reduce) return
+      const t = e.target.closest?.('.tilt')
+      if (t) { const r = t.getBoundingClientRect(); t.style.setProperty('--ry', ((e.clientX - r.left) / r.width - 0.5) * 5 + 'deg'); t.style.setProperty('--rx', (0.5 - (e.clientY - r.top) / r.height) * 5 + 'deg') }
+    }, { passive: true })
+    document.addEventListener('pointerout', (e) => {
+      const t = e.target.closest?.('.tilt')
+      if (t && !t.contains(e.relatedTarget)) { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg') }
     })
-    renderers.push(draw); draw()
+  }
+
+  // ---------- 首頁：輪替標語 ----------
+  const rot = $$('.rot > span')
+  if (rot.length) {
+    let i = 0
+    rot[0].classList.add('on')
+    if (!reduce) setInterval(() => {
+      if (document.hidden) return
+      const a = rot[i]; i = (i + 1) % rot.length; const b = rot[i]
+      a.classList.remove('on'); a.classList.add('off'); b.classList.remove('off'); b.classList.add('on')
+      setTimeout(() => a.classList.remove('off'), 800)
+    }, 2800)
+  }
+
+  // ---------- 首頁：企業神經網路 ----------
+  const nx = $('#nexus')
+  if (nx) {
+    const cv = $('canvas', nx), ctx = cv.getContext('2d'), core = $('.nx-core', nx), info = $('.nx-info', nx), infoB = $('b', info), infoP = $('p', info)
+    const pts = $$('.nx-node', nx).map((el, i) => ({ el, fx: Number(el.dataset.x), fy: Number(el.dataset.y), bx: 0, by: 0, x: 0, y: 0, w: 0, h: 0, ph: i * 1.3 }))
+    const dots = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.4, s: Math.random() * 0.012 + 0.004 }))
+    let W = 0, H = 0, cx = 0, cy = 0, cr = 56, col = {}, act = 0, hold = false, run = false, seen = false, swapAt = 0
+    const readCol = () => { const cs = getComputedStyle(root); col = { g1: cs.getPropertyValue('--g1').trim(), g2: cs.getPropertyValue('--g2').trim(), g3: cs.getPropertyValue('--g3').trim(), ln: cs.getPropertyValue('--line2').trim() } }
+    const layout = () => {
+      const r = nx.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1)
+      W = r.width; H = r.height; cx = W * 0.5; cy = H * 0.46; cr = core.offsetWidth / 2
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      for (const p of pts) { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; p.bx = clamp(p.fx * W, p.w / 2 + 2, W - p.w / 2 - 2); p.by = p.fy * H }
+      if (!run) frame(0, true)
+    }
+    const quad = (p, c, t) => { const u = 1 - t; return [u * u * cx + 2 * u * t * c[0] + t * t * p.x, u * u * cy + 2 * u * t * c[1] + t * t * p.y] }
+    function frame(t, once) {
+      if (!once && !run) return
+      ctx.clearRect(0, 0, W, H)
+      ctx.fillStyle = col.ln
+      for (const d of dots) { const yy = ((d.y - (t / 1000) * d.s) % 1 + 1) % 1; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(d.x * W, yy * H, d.r, 0, 7); ctx.fill() }
+      pts.forEach((p) => {
+        p.x = p.bx + (reduce ? 0 : Math.sin(t / 1900 + p.ph) * 5); p.y = p.by + (reduce ? 0 : Math.cos(t / 2300 + p.ph * 1.7) * 5)
+        p.el.style.transform = `translate(${(p.x - p.w / 2).toFixed(1)}px, ${(p.y - p.h / 2).toFixed(1)}px)`
+      })
+      ctx.globalAlpha = 0.16; ctx.strokeStyle = col.g2; ctx.lineWidth = 1; ctx.setLineDash([3, 7]); ctx.beginPath()
+      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([])
+      pts.forEach((p, i) => {
+        const on = i === act, dx = p.x - cx, dy = p.y - cy, s = (i % 2 ? 1 : -1) * 0.16
+        const c = [cx + dx / 2 - dy * s, cy + dy / 2 + dx * s]
+        const g = ctx.createLinearGradient(cx, cy, p.x, p.y); g.addColorStop(0, col.g1); g.addColorStop(1, col.g3)
+        ctx.strokeStyle = g; ctx.globalAlpha = on ? 0.95 : 0.3; ctx.lineWidth = on ? 2 : 1
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(c[0], c[1], p.x, p.y); ctx.stroke()
+        const n = on ? 3 : 1
+        for (let k = 0; k < n; k++) {
+          let tt = ((t / (on ? 1500 : 2600) + i * 0.37 + k / n) % 1 + 1) % 1
+          if (i % 2 === 0) tt = 1 - tt
+          const [px, py] = quad(p, c, tt)
+          ctx.globalAlpha = on ? 1 : 0.75; ctx.fillStyle = on ? col.g1 : col.g2; ctx.shadowColor = col.g1; ctx.shadowBlur = on ? 16 : 8
+          ctx.beginPath(); ctx.arc(px, py, on ? 3.2 : 2.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0
+        }
+      })
+      ctx.lineWidth = 1.5; ctx.lineCap = 'round'
+      ;[[cr + 30, 1, col.g1], [cr + 50, -0.7, col.g3]].forEach(([r, d, c]) => {
+        const a = (t / 2600) * d
+        ctx.strokeStyle = c; ctx.globalAlpha = 0.6
+        ctx.beginPath(); ctx.arc(cx, cy, r, a, a + 1.3); ctx.stroke()
+        ctx.beginPath(); ctx.arc(cx, cy, r, a + Math.PI, a + Math.PI + 0.7); ctx.stroke()
+      })
+      ctx.globalAlpha = 1
+      if (!once) {
+        if (!hold && t - swapAt > 3200) { swapAt = t; setAct((act + 1) % pts.length) }
+        requestAnimationFrame(frame)
+      }
+    }
+    const fill = () => { const el = pts[act].el; infoB.textContent = el.textContent.trim(); infoP.textContent = isEn() ? el.dataset.tipEn : el.dataset.tip }
+    function setAct(i) {
+      if (i === act && infoP.textContent) return
+      act = i
+      pts.forEach((p, k) => p.el.classList.toggle('on', k === i))
+      info.classList.add('swap')
+      setTimeout(() => { fill(); info.classList.remove('swap') }, reduce ? 0 : 200)
+      if (!run) frame(0, true)
+    }
+    const start = () => { const want = seen && !document.hidden && !reduce; if (want && !run) { run = true; requestAnimationFrame(frame) } else if (!want) run = false }
+    pts.forEach((p, i) => {
+      p.el.addEventListener('pointerenter', () => { hold = true; setAct(i) })
+      p.el.addEventListener('focus', () => { hold = true; setAct(i) })
+      p.el.addEventListener('click', () => { hold = true; setAct(i) })
+    })
+    nx.addEventListener('pointerleave', () => { hold = false; swapAt = performance.now() })
+    nx.addEventListener('focusout', (e) => { if (!nx.contains(e.relatedTarget)) hold = false })
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; start() }).observe(nx)
+    document.addEventListener('visibilitychange', start)
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(nx); else addEventListener('resize', layout)
+    document.fonts?.ready.then(layout)
+    themers.push(() => { readCol(); if (!run) frame(0, true) })
+    renderers.push(() => { fill(); requestAnimationFrame(layout) })
+    readCol(); layout(); pts[0].el.classList.add('on')
+  }
+
+  // ---------- 首頁：互動展示（ERP 儀表板、AI 助理） ----------
+  const demo = $('#demo')
+  if (demo) {
+    const MODS = {
+      order: {
+        kpi: [['本月訂單', 'Orders this month', 128, 0, '', '+12%'], ['準時交貨率', 'On-time delivery', 96.4, 1, '%', '+1.8'], ['待出貨', 'Awaiting shipment', 17, 0, '', ['筆', '']]],
+        bars: ['近七週訂單量', 'Orders, last 7 weeks', ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7'], [58, 70, 54, 78, 88, 74, 100]],
+        rows: ['最新訂單', 'Latest orders', [['客戶 A｜精密零件 600 件', 'Client A · 600 precision parts', '已排程', 'Scheduled'], ['客戶 C｜外殼 1,200 件', 'Client C · 1,200 housings', '待確認', 'Check', 1], ['客戶 D｜組裝件 300 件', 'Client D · 300 assemblies', '已出貨', 'Shipped'], ['客戶 F｜密封圈 5,000 件', 'Client F · 5,000 seals', '生產中', 'In production']]],
+        hint: ['客戶 C 的交期與機台保養排程重疊，建議提前一天開工。', 'Client C\'s due date overlaps machine maintenance. Start one day earlier.'],
+      },
+      stock: {
+        kpi: [['庫存品項', 'Stock items', 342, 0, '', ''], ['低於安全量', 'Below safety level', 6, 0, '', ['需留意', 'watch'], 1], ['平均週轉', 'Average turnover', 38, 0, [' 天', ' d'], '-4']],
+        bars: ['各類別庫存水位', 'Stock level by category', ['A', 'B', 'C', 'D', 'E', 'F', 'G'], [82, 34, 61, 92, 48, 27, 70]],
+        rows: ['補貨提醒', 'Replenishment alerts', [['B-204 軸承座', 'B-204 bearing seat', '9 天後缺貨', '9 days left', 1], ['C-118 密封圈', 'C-118 seal ring', '12 天後缺貨', '12 days left', 1], ['A-077 外殼', 'A-077 housing', '14 天後缺貨', '14 days left', 1], ['D-310 螺絲組', 'D-310 screw set', '庫存充足', 'Sufficient']]],
+        hint: ['依近 12 週出貨量，B-204 建議本週下單 800 件。請購單草稿已備妥。', 'Based on 12 weeks of shipments, order 800 units of B-204 this week. A draft requisition is ready.'],
+      },
+      ar: {
+        kpi: [['應收帳款', 'Receivables', 3.86, 2, 'M', 'NT$'], ['逾期帳款', 'Overdue', 2, 0, '', ['筆', 'items'], 1], ['平均收款天數', 'Days to collect', 41, 0, '', '-3']],
+        bars: ['近七個月收款', 'Collections, last 7 months', ['5', '6', '7', '8', '9', '10', '11'], [64, 72, 58, 80, 76, 91, 85]],
+        rows: ['帳款追蹤', 'Receivables follow-up', [['客戶 B｜NT$ 420,000', 'Client B · NT$ 420,000', '逾期 12 天', '12 days overdue', 1], ['客戶 E｜NT$ 186,000', 'Client E · NT$ 186,000', '逾期 5 天', '5 days overdue', 1], ['客戶 A｜NT$ 760,000', 'Client A · NT$ 760,000', '本週到期', 'Due this week'], ['客戶 D｜NT$ 255,000', 'Client D · NT$ 255,000', '已入帳', 'Received']]],
+        hint: ['已依往來紀錄擬好兩封語氣合宜的提醒信，等您確認後寄出。', 'Two suitably worded reminders are drafted from the account history, awaiting your approval.'],
+      },
+    }
+    let mod = 'order'
+    const main = $('#demo-main')
+    const drawMod = () => {
+      const m = MODS[mod], k = isEn() ? 1 : 0, v = (a) => (Array.isArray(a) ? a[k] : a)
+      main.innerHTML = `<div class="kpis">${m.kpi.map((x) => `<div class="kpi"><span>${x[k]}</span><b><span data-n="${x[2]}" data-d="${x[3]}">0</span>${v(x[4])}</b><em class="${x[6] ? 'warn' : ''}">${v(x[5])}</em></div>`).join('')}</div>
+        <div class="panel2"><div class="box"><h6>${m.bars[k]}<small>${L('範例資料', 'SAMPLE DATA')}</small></h6><div class="bars">${m.bars[3].map((v, i) => `<div><i style="--h:${v};--i:${i}"></i><span>${m.bars[2][i]}</span></div>`).join('')}</div></div>
+        <div class="box"><h6>${m.rows[k]}</h6><ul class="rows">${m.rows[2].map((r, i) => `<li style="--i:${i}"><span>${r[k]}</span><small class="${r[4] ? 'warn' : ''}">${r[2 + k]}</small></li>`).join('')}</ul></div></div>
+        <div class="ai-hint">${ic('sparkles')}<span><b>${L('AI 提醒', 'AI insight')}</b>　${m.hint[k]}</span></div>`
+      $$('[data-n]', main).forEach((el) => { const to = Number(el.dataset.n), d = Number(el.dataset.d); tween(900, (p) => { el.textContent = fmt(to * p, d) }) })
+    }
+    const QA = [
+      ['這個月哪些料快缺貨？', 'Which items will run short this month?', '依近 12 週的出貨紀錄，有 3 個料號可能在兩週內低於安全庫存：\n・B-204 軸承座：預估 9 天後\n・C-118 密封圈：預估 12 天後\n・A-077 外殼：預估 14 天後\n建議本週先下 B-204 的採購單。需要我先擬好請購單草稿嗎？', 'From 12 weeks of shipments, 3 items may fall below safety stock within two weeks:\n· B-204 bearing seat: about 9 days\n· C-118 seal ring: about 12 days\n· A-077 housing: about 14 days\nI suggest ordering B-204 this week. Shall I draft the requisition?'],
+      ['整理上週的客訴重點', 'Summarise last week\'s complaints', '上週共 14 件客訴，重點有三項：\n1. 交期延遲 6 件，集中在同一條產線\n2. 包裝破損 5 件，都是同一家貨運\n3. 規格不符 3 件，已轉品保確認\n建議先與貨運商檢討包裝方式。', 'There were 14 complaints last week, in three groups:\n1. Late delivery: 6, mostly one production line\n2. Damaged packaging: 5, all one carrier\n3. Spec mismatch: 3, passed to quality assurance\nI suggest reviewing packaging with the carrier first.'],
+      ['下週有交期風險的訂單？', 'Orders at risk next week?', '下週出貨的 23 張訂單中，有 2 張需要留意：\n・客戶 C：關鍵料尚未到廠，預估延遲 2 天\n・客戶 F：與機台保養排程重疊\n其餘 21 張進度正常。要我通知業務先與客戶溝通嗎？', 'Of 23 orders shipping next week, 2 need attention:\n· Client C: a key material has not arrived, about 2 days late\n· Client F: overlaps machine maintenance\nThe other 21 are on track. Shall I ask sales to contact the customers?'],
+    ]
+    const log = $('#chat-log'), asks = $('#asks')
+    let busy = false, greeted = false
+    const say = (cls, text, typed) => new Promise((res) => {
+      const m = document.createElement('div'); m.className = 'msg ' + cls; log.append(m)
+      const end = () => { m.textContent = text; log.scrollTop = log.scrollHeight; res() }
+      if (!typed || reduce) return end()
+      const caret = document.createElement('span'); caret.className = 'caret'
+      let i = 0
+      const step = () => { i += 2; m.textContent = text.slice(0, i); m.append(caret); log.scrollTop = log.scrollHeight; if (i < text.length) setTimeout(step, 22); else end() }
+      setTimeout(step, 350)
+    })
+    const drawAsks = () => { asks.innerHTML = QA.map((q, i) => `<button type="button" data-q="${i}" ${busy ? 'disabled' : ''}>${esc(q[isEn() ? 1 : 0])}</button>`).join('') }
+    const greet = () => { log.innerHTML = ''; say('ai', L('您好，這是示意用的營運助理。請點選下方的問題，看看 AI 接上營運資料之後可以回答什麼。', 'Hello, I am a sample operations assistant. Pick a question below to see what AI can answer once it is connected to your operating data.')); greeted = true }
+    asks.addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-q]'); if (!b || busy) return
+      const q = QA[Number(b.dataset.q)], k = isEn() ? 1 : 0
+      busy = true; drawAsks()
+      await say('me', q[k]); await say('ai', q[2 + k], true)
+      busy = false; drawAsks()
+    })
+    demo.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-tab]'), m = e.target.closest('[data-mod]')
+      if (t) {
+        $$('[data-tab]', demo).forEach((x) => x.setAttribute('aria-selected', String(x === t)))
+        $('#demo-erp').hidden = t.dataset.tab !== 'erp'; $('#demo-ai').hidden = t.dataset.tab !== 'ai'
+        if (t.dataset.tab === 'ai' && !greeted) greet(); if (t.dataset.tab === 'erp') drawMod()
+      }
+      if (m) { mod = m.dataset.mod; $$('[data-mod]', demo).forEach((x) => x.setAttribute('aria-selected', String(x === m))); drawMod() }
+    })
+    renderers.push(() => { drawMod(); drawAsks(); if (greeted && !busy) greet() })
+  }
+
+  // ---------- 流程頁：時間軸 ----------
+  const tlItems = $('#tl-items')
+  if (tlItems && D.STAGES) {
+    renderers.push(() => {
+      tlItems.innerHTML = D.STAGES.map((s, i) => {
+        const [t, d, out, need] = s[isEn() ? 'en' : 'zh']
+        return `<article class="tl-item" data-n="${String(i + 1).padStart(2, '0')}"><div><span class="tag hot">${L('階段', 'Stage')} ${i + 1} / ${D.STAGES.length}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>
+          <div><h4>${L('這個階段的產出', 'WHAT YOU GET')}</h4><ul class="check">${out.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div><h4>${L('企業需要準備', 'WHAT WE NEED')}</h4><ul class="check">${need.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></article>`
+      }).join('')
+      reqScroll()
+    })
   }
 
   // ---------- 應用情境 ----------
-  const IND = { all: ['全部產業', 'All industries'], mfg: ['製造業', 'Manufacturing'], log: ['批發與物流', 'Wholesale & logistics'], ret: ['零售與餐飲', 'Retail & food'], pro: ['專業服務', 'Professional services'] }
-  const DEP = { all: ['全部部門', 'All teams'], sales: ['業務行銷', 'Sales & marketing'], cs: ['客服', 'Customer service'], ops: ['營運生產', 'Operations'], fin: ['財務會計', 'Finance'], hr: ['人資行政', 'HR & admin'] }
-  const LV = { 1: ['入門', 'Starter'], 2: ['進階', 'Advanced'] }
-  const CASES = [
-    { ind: ['mfg', 'log', 'ret', 'pro'], dep: 'sales', lv: 1, zh: ['報價單與提案初稿', '依客戶需求與過往報價，先產生報價說明與提案初稿，業務再調整與確認。', '過往報價單、產品規格與價格表'], en: ['Quotation and proposal drafts', 'Draft quotations and proposals from the customer brief and past quotes; sales staff review and finalise.', 'Past quotations, product specs and price lists'] },
-    { ind: ['ret', 'pro', 'log'], dep: 'sales', lv: 1, zh: ['行銷文案與社群貼文', '依品牌語氣產生多個版本的文案，節省發想與改寫時間；發布前由人審稿。', '品牌語氣範例、產品資料、過往貼文'], en: ['Marketing copy and social posts', 'Generate several on-brand versions to cut drafting time; a person approves before publishing.', 'Tone-of-voice samples, product facts, past posts'] },
-    { ind: ['mfg', 'log'], dep: 'sales', lv: 2, zh: ['客戶往來紀錄整理', '把信件、訊息與拜訪紀錄整理成每位客戶的重點摘要與待辦，交接不漏事。', '信件與通訊紀錄、客戶名單'], en: ['Customer history summaries', 'Turn emails, messages and visit notes into a per-customer summary and to-do list so handovers lose nothing.', 'Emails and message logs, customer list'] },
-    { ind: ['ret', 'log', 'pro', 'mfg'], dep: 'cs', lv: 1, zh: ['常見問題自動回覆', '把產品說明、退換貨與出貨規則整理成問答，客服人員一鍵取得建議回覆。', '常見問題、產品手冊、服務規則'], en: ['Suggested replies for common questions', 'Product, return and shipping rules become a Q&A base that gives agents a suggested reply in one click.', 'FAQs, product manuals, service rules'] },
-    { ind: ['ret', 'pro'], dep: 'cs', lv: 2, zh: ['客訴分類與回覆草稿', '自動判斷來信類別與急迫程度，附上回覆草稿與需要轉交的部門。', '歷史客訴紀錄、處理原則'], en: ['Complaint triage and reply drafts', 'Classify incoming messages by type and urgency, with a draft reply and the team to route to.', 'Past complaints, handling guidelines'] },
-    { ind: ['mfg'], dep: 'ops', lv: 2, zh: ['生產日報與異常摘要', '把各站回報與機台紀錄彙整成每日摘要，標出與平常不同的數字，讓主管先看重點。', '生產回報表、機台或品檢紀錄'], en: ['Daily production and exception digest', 'Combine station reports and machine logs into a daily digest that flags unusual figures first.', 'Production reports, machine or inspection logs'] },
-    { ind: ['mfg'], dep: 'ops', lv: 1, zh: ['作業標準書與教材整理', '把老師傅的口述與零散文件整理成有步驟、有圖說的作業標準書與新人教材。', '現有文件、作業照片或錄音'], en: ['Work instructions and training material', 'Turn veteran know-how and scattered documents into step-by-step instructions and onboarding material.', 'Existing documents, photos or recordings'] },
-    { ind: ['log', 'ret'], dep: 'ops', lv: 2, zh: ['庫存與補貨提醒', '依銷售與進貨紀錄，提醒可能缺貨或滯銷的品項，並附上判斷依據供採購參考。', '進銷存紀錄、交期資料'], en: ['Stock and replenishment alerts', 'Flag items likely to run short or sit unsold based on sales and purchase records, with the reasoning shown.', 'Sales, purchase and stock records, lead times'] },
-    { ind: ['log'], dep: 'ops', lv: 1, zh: ['出貨單據核對', '比對訂單、揀貨單與出貨單的品項與數量，先找出不一致的地方再由人確認。', '訂單、揀貨單、出貨單'], en: ['Shipping document checks', 'Compare orders, picking lists and delivery notes and surface mismatches for a person to confirm.', 'Orders, picking lists, delivery notes'] },
-    { ind: ['mfg', 'log', 'ret', 'pro'], dep: 'fin', lv: 1, zh: ['單據資料擷取與登打', '從發票、收據與對帳單擷取欄位，減少人工登打；金額與科目由會計人員覆核。', '發票、收據、對帳單影像'], en: ['Document data capture', 'Extract fields from invoices, receipts and statements to reduce typing; accountants review amounts and accounts.', 'Images of invoices, receipts and statements'] },
-    { ind: ['mfg', 'log', 'ret', 'pro'], dep: 'fin', lv: 2, zh: ['財務報表解讀與經營摘要', '把每月報表轉成白話的經營摘要：哪些數字變了、可能的原因、需要注意的風險。', '月報表、預算、應收應付明細'], en: ['Plain-language management summary', 'Translate monthly statements into a management summary: what changed, likely reasons and risks to watch.', 'Monthly statements, budget, receivables and payables'] },
-    { ind: ['mfg', 'log', 'pro'], dep: 'fin', lv: 2, zh: ['應收帳款追蹤提醒', '依帳齡與往來狀況排出催收優先順序，並產生語氣合宜的提醒信草稿。', '應收帳款明細、客戶往來紀錄'], en: ['Receivables follow-up', 'Prioritise collection by ageing and history, with a suitably worded reminder draft.', 'Receivables ledger, customer history'] },
-    { ind: ['mfg', 'log', 'ret', 'pro'], dep: 'hr', lv: 1, zh: ['會議紀錄與待辦整理', '會議錄音轉成重點紀錄、決議與負責人，會後即可發送。', '會議錄音或逐字稿'], en: ['Meeting notes and action items', 'Turn recordings into key points, decisions and owners, ready to send after the meeting.', 'Meeting recordings or transcripts'] },
-    { ind: ['mfg', 'log', 'ret', 'pro'], dep: 'hr', lv: 1, zh: ['公司規章與內部問答', '把規章、請假與報帳規則整理成同仁可以直接發問的內部助理，減少重複詢問。', '公司規章、表單與流程說明'], en: ['Internal policy assistant', 'Staff ask questions about rules, leave and expenses directly, reducing repeated enquiries.', 'Company policies, forms and procedures'] },
-    { ind: ['pro'], dep: 'ops', lv: 2, zh: ['文件審閱與重點比對', '針對合約、標案或報告，先標出重點條款與版本差異，專業人員再做判斷。', '合約或文件範本、審閱重點清單'], en: ['Document review and comparison', 'Highlight key clauses and version differences in contracts, tenders or reports before a professional decides.', 'Document templates, review checklist'] },
-    { ind: ['ret'], dep: 'ops', lv: 1, zh: ['門市排班與營運摘要', '依來客與銷售紀錄整理每週營運摘要，作為排班與備料的參考。', '銷售紀錄、排班表'], en: ['Store rota and weekly digest', 'Summarise weekly traffic and sales as a reference for staffing and preparation.', 'Sales records, rota'] },
-  ]
   const caseWrap = $('#cases')
-  if (caseWrap) {
+  if (caseWrap && D.CASES) {
+    const { IND, DEP, LV, CASES } = D
+    const DIC = { sales: 'megaphone', cs: 'headset', ops: 'cog', fin: 'wallet', hr: 'users' }
     const q = new URLSearchParams(location.search)
     let ind = IND[q.get('ind')] ? q.get('ind') : 'all', dep = 'all'
     const match = (c, i, d) => (i === 'all' || c.ind.includes(i)) && (d === 'all' || c.dep === d)
     const draw = () => {
-      const k = locale() === 'en' ? 1 : 0, lk = locale() === 'en' ? 'en' : 'zh'
-      $('#f-ind').innerHTML = Object.keys(IND).map((i) => `<button class="chip" aria-pressed="${i === ind}" data-ind="${i}">${IND[i][k]}<small>${CASES.filter((c) => match(c, i, dep)).length}</small></button>`).join('')
-      $('#f-dep').innerHTML = Object.keys(DEP).map((d) => `<button class="chip" aria-pressed="${d === dep}" data-dep="${d}">${DEP[d][k]}<small>${CASES.filter((c) => match(c, ind, d)).length}</small></button>`).join('')
+      const k = isEn() ? 1 : 0, lk = isEn() ? 'en' : 'zh'
+      $('#f-ind').innerHTML = Object.keys(IND).map((i) => `<button class="chip" type="button" aria-pressed="${i === ind}" data-ind="${i}">${IND[i][k]}<small>${CASES.filter((c) => match(c, i, dep)).length}</small></button>`).join('')
+      $('#f-dep').innerHTML = Object.keys(DEP).map((d) => `<button class="chip" type="button" aria-pressed="${d === dep}" data-dep="${d}">${DEP[d][k]}<small>${CASES.filter((c) => match(c, ind, d)).length}</small></button>`).join('')
       const list = CASES.filter((c) => match(c, ind, dep))
       $('#case-count').textContent = L(`符合條件的情境：${list.length} 項`, `${list.length} matching use case${list.length === 1 ? '' : 's'}`)
-      caseWrap.innerHTML = list.length ? list.map((c) => `<article class="card case hover"><div class="tags"><span class="tag">${DEP[c.dep][k]}</span><span class="tag">${LV[c.lv][k]}</span></div><h3>${esc(c[lk][0])}</h3><p>${esc(c[lk][1])}</p><dl><dt>${L('需要的資料', 'DATA NEEDED')}</dt><dd>${esc(c[lk][2])}</dd><dt>${L('適用產業', 'INDUSTRIES')}</dt><dd>${c.ind.map((i) => IND[i][k]).join(L('、', ', '))}</dd></dl></article>`).join('')
-        : `<div class="empty" style="grid-column:1/-1">${L('這個組合目前沒有整理好的情境，請換一個條件，或直接與我們討論。', 'No prepared use case for this combination yet. Try another filter or talk to us.')}</div>`
+      caseWrap.innerHTML = list.length ? list.map((c, i) => `<article class="case spot" style="--i:${i}"><div class="case-top"><span class="bi">${ic(DIC[c.dep])}</span><div class="chips"><span class="tag">${DEP[c.dep][k]}</span><span class="tag ${c.lv === 2 ? 'hot' : ''}">${LV[c.lv][k]}</span></div></div><h3>${esc(c[lk][0])}</h3><p>${esc(c[lk][1])}</p><dl><dt>${L('需要的資料', 'DATA NEEDED')}</dt><dd>${esc(c[lk][2])}</dd><dt>${L('適用產業', 'INDUSTRIES')}</dt><dd>${c.ind.map((i) => IND[i][k]).join(L('、', ', '))}</dd></dl></article>`).join('')
+        : `<div class="empty">${L('這個組合目前沒有整理好的情境，請換一個條件，或直接與我們討論。', 'No prepared use case for this combination yet. Try another filter or talk to us.')}</div>`
     }
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ind],[data-dep]'); if (!b || !b.classList.contains('chip')) return
+      const b = e.target.closest('.chip[data-ind], .chip[data-dep]'); if (!b) return
       if (b.dataset.ind) ind = b.dataset.ind; else dep = b.dataset.dep
       draw()
     })
-    renderers.push(draw); draw()
+    renderers.push(draw)
   }
 
-  // ---------- AI 準備度自評 ----------
-  const DIMS = [['策略', 'Strategy'], ['流程', 'Process'], ['資料', 'Data'], ['人才', 'People'], ['治理', 'Governance']]
-  const QS = [
-    [0, '經營者對導入 AI 想解決的問題有多明確？', 'How clear is leadership about the problem AI should solve?', ['還沒有想法', '有方向但說不清楚', '已有一兩個明確題目', '已排出優先順序與目標數字'], ['No idea yet', 'A direction, but vague', 'One or two clear use cases', 'Prioritised with target numbers']],
-    [0, '公司是否有人負責推動數位或 AI 相關事務？', 'Is someone responsible for digital or AI initiatives?', ['沒有', '有人兼著做，沒有授權', '有指定負責人', '有負責人、預算與定期檢視'], ['No one', 'Someone part-time, no mandate', 'A named owner', 'Owner, budget and regular reviews']],
-    [1, '主要作業流程是否已寫成文件？', 'Are core processes documented?', ['都靠口頭與經驗', '少數流程有文件', '多數流程有文件', '有文件且定期更新'], ['Word of mouth only', 'A few are documented', 'Most are documented', 'Documented and kept current']],
-    [1, '是否清楚哪些工作最重複、最花時間？', 'Do you know which tasks are most repetitive and time-consuming?', ['不清楚', '大概知道', '列得出清單', '有清單且量過時間'], ['Not really', 'Roughly', 'We have a list', 'Listed and timed']],
-    [2, '營運資料（訂單、庫存、客戶）主要放在哪裡？', 'Where does operating data (orders, stock, customers) live?', ['紙本或個人電腦', '各自的試算表', '系統內但彼此不通', '集中管理且可匯出'], ['Paper or personal PCs', 'Separate spreadsheets', 'In systems that do not connect', 'Centralised and exportable']],
-    [2, '資料的正確性與完整性如何？', 'How accurate and complete is your data?', ['常常對不起來', '需要人工大量整理', '大致可用', '有固定的檢查與修正方式'], ['Often inconsistent', 'Needs heavy manual clean-up', 'Mostly usable', 'Checked and corrected routinely']],
-    [3, '同仁目前使用 AI 工具的情況？', 'How do staff use AI tools today?', ['幾乎沒有人用', '少數人自己摸索', '部分部門固定使用', '多數人會用且互相分享做法'], ['Hardly anyone', 'A few experimenting alone', 'Some teams use it regularly', 'Most use it and share practices']],
-    [3, '公司是否提供 AI 相關訓練？', 'Does the company provide AI training?', ['沒有', '偶爾分享文章或影片', '辦過課程', '依職務有持續的實作訓練'], ['None', 'Occasional articles or videos', 'We have run courses', 'Ongoing hands-on training by role']],
-    [4, '是否規定哪些資料不能輸入外部 AI 工具？', 'Are there rules on what data must not go into external AI tools?', ['沒有討論過', '口頭提醒', '有書面規定', '有規定、宣導且定期檢視'], ['Never discussed', 'Verbal reminders', 'Written rules', 'Rules, briefings and regular reviews']],
-    [4, 'AI 產出的內容在對外使用前是否有人覆核？', 'Is AI output reviewed by a person before external use?', ['沒有', '看個人習慣', '重要文件會覆核', '有明確的覆核責任與紀錄'], ['No', 'Depends on the individual', 'Important documents are reviewed', 'Clear review duty and records']],
-  ]
-  const ADVICE = [
-    ['先從「AI 轉型健檢」開始，把想解決的經營問題與優先順序定下來。', 'Start with the AI readiness review to settle the business problem and priorities.', 'services.html#svc-1'],
-    ['建議先做「流程盤點與轉型藍圖」，找出最值得交給 AI 協助的環節。', 'Begin with process mapping and a roadmap to find the steps most worth assisting with AI.', 'services.html#svc-2'],
-    ['資料是基礎。建議在藍圖階段先做資料盤點，再選擇工具。', 'Data comes first. Take stock of your data in the roadmap stage before choosing tools.', 'services.html#svc-2'],
-    ['建議安排「人才培訓與工作坊」，依職務讓同仁實際操作。', 'Plan role-based, hands-on training and workshops for your teams.', 'services.html#svc-4'],
-    ['建議優先建立「AI 使用規範」，先顧好資料與覆核責任。', 'Set an AI usage policy first to protect data and define review duties.', 'services.html#svc-5'],
-  ]
-  const quiz = $('#quiz')
-  if (quiz) {
+  // ---------- 準備度自評：一次一題，雷達圖 ----------
+  const wiz = $('#wiz')
+  if (wiz && D.QS) {
+    const { QS, DIMS } = D
+    const ADVICE = [
+      ['先從「轉型健檢」開始，把想解決的經營問題與優先順序定下來。', 'Start with the readiness review to settle the business problem and priorities.', 'services.html#s1'],
+      ['建議先做「流程盤點與轉型藍圖」，找出最值得改善的環節。', 'Begin with process mapping and a roadmap to find the steps most worth improving.', 'services.html#s2'],
+      ['資料是基礎。建議先評估「ERP 與系統整合」，讓資料集中、彼此相通。', 'Data comes first. Look at ERP and system integration so data is centralised and connected.', 'services.html#s3'],
+      ['建議安排「人才培訓與工作坊」，依職務讓同仁實際操作。', 'Plan role-based, hands-on training and workshops for your teams.', 'services.html#s5'],
+      ['建議優先建立「AI 使用規範」，先顧好資料與覆核責任。', 'Set an AI usage policy first to protect data and define review duties.', 'services.html#s6'],
+    ]
     const ans = {}
-    const C = 2 * Math.PI * 82
+    let cur = 0, shown = [0, 0, 0, 0, 0]
+    const CX = 150, CY = 140, R = 96
+    const pt = (i, v) => { const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5; return [CX + Math.cos(a) * R * v, CY + Math.sin(a) * R * v] }
+    const poly = (vs) => vs.map((v, i) => pt(i, v).map((n) => n.toFixed(1)).join(',')).join(' ')
+    const drawRadar = (vs) => {
+      const k = isEn() ? 1 : 0
+      $('#radar').innerHTML = [1 / 3, 2 / 3, 1].map((s) => `<polygon class="web" points="${poly([s, s, s, s, s])}"/>`).join('') + DIMS.map((_, i) => { const [x, y] = pt(i, 1); return `<line class="axis" x1="${CX}" y1="${CY}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>` }).join('')
+        + `<polygon class="area" points="${poly(vs.map((v) => Math.max(0.04, v)))}"/>` + vs.map((v, i) => { const [x, y] = pt(i, Math.max(0.04, v)); return `<circle class="pt" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4"/>` }).join('')
+        + DIMS.map((d, i) => { const [x, y] = pt(i, 1.2); return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}">${d[k]}</text>` }).join('')
+    }
+    const sums = () => DIMS.map((_, d) => QS.reduce((s, q, i) => s + (q[0] === d && ans[i] !== undefined ? ans[i] : 0), 0))
+    const level = (pct) => pct < 34 ? ['起步期', 'Getting started', '先把目標與流程看清楚，再談工具，會走得比較穩。', 'Clarify goals and processes before tools. It is the steadier path.'] : pct < 67 ? ['試行期', 'Piloting', '已有基礎，適合挑一個小題目試行，用數字驗證成效。', 'The basics are in place. Pick one small use case and verify it with numbers.'] : ['擴散期', 'Scaling', '條件成熟，可以把有效的做法擴大，並把治理制度補齊。', 'Conditions are mature. Scale what works and complete your governance.']
+    const drawRes = (animate) => {
+      const en = isEn(), s = sums(), done = Object.keys(ans).length, full = done === QS.length
+      const pct = Math.round((s.reduce((a, b) => a + b, 0) / 30) * 100), lv = level(pct), target = s.map((v) => v / 6), from = shown.slice()
+      if (animate) tween(700, (p) => { shown = from.map((v, i) => v + (target[i] - v) * p); drawRadar(shown) }); else { shown = target; drawRadar(shown) }
+      $('#r-num').textContent = done ? pct : '–'
+      $('#r-done').textContent = L(`已回答 ${done} / ${QS.length} 題`, `${done} of ${QS.length} answered`)
+      $('#r-title').textContent = full ? L(`目前階段：${lv[0]}`, `Current stage: ${lv[1]}`) : L('作答時，圖形會即時更新', 'The chart updates as you answer')
+      $('#r-desc').textContent = full ? (en ? lv[3] : lv[2]) : L('五個面向各兩題，滿分 100。結果只留在您的瀏覽器。', 'Two questions for each of five dimensions, scored out of 100. Results stay in your browser.')
+      const low = s.indexOf(Math.min(...s))
+      $('#r-advice').hidden = !full
+      $('#r-advice').innerHTML = full ? `<b>${L('建議的第一步', 'SUGGESTED FIRST STEP')}</b>${esc(ADVICE[low][en ? 1 : 0])} <a href="${ADVICE[low][2]}">${L('看服務內容', 'See the service')} →</a>` : ''
+    }
     const drawQ = () => {
-      const en = locale() === 'en'
-      $('#qs').innerHTML = QS.map((q, i) => `<div class="q"><fieldset><span class="tag dim">${DIMS[q[0]][en ? 1 : 0]}</span><legend>${i + 1}. ${esc(en ? q[2] : q[1])}</legend><div class="opts">${(en ? q[4] : q[3]).map((o, v) => `<label><input type="radio" name="q${i}" value="${v}" ${ans[i] === v ? 'checked' : ''}><span>${esc(o)}</span></label>`).join('')}</div></fieldset></div>`).join('')
-      drawR()
+      const en = isEn(), k = en ? 1 : 0, n = QS.length
+      const segs = `<div class="segs" aria-hidden="true">${QS.map((_, i) => `<i class="${ans[i] !== undefined ? 'done' : ''} ${i === cur ? 'cur' : ''}"></i>`).join('')}</div>`
+      if (cur >= n) {
+        const s = sums(), pct = Math.round((s.reduce((a, b) => a + b, 0) / 30) * 100), lv = level(pct)
+        wiz.innerHTML = `<div class="wiz-top"><span class="tag hot">${L('作答完成', 'COMPLETE')}</span><span>${n} / ${n}</span></div>${segs}
+          <div class="wiz-q"><h2>${L(`您的準備度為 ${pct} 分，屬於「${lv[0]}」`, `Your readiness score is ${pct}: ${lv[1]}`)}</h2>
+          <div class="cmp" style="margin:0 0 26px">${DIMS.map((d, i) => `<div><span>${d[k]}</span><i><u style="width:${(s[i] / 6) * 100}%;background:var(--grad)"></u></i><span>${s[i]} / 6</span></div>`).join('')}</div>
+          <div class="cta-row no-print"><a class="btn" href="contact.html">${L('與顧問討論結果', 'Discuss the result')}</a><button class="btn ghost" type="button" data-w="print">${L('列印結果', 'Print')}</button><button class="btn ghost" type="button" data-w="reset">${L('重新作答', 'Start over')}</button></div></div>`
+        return
+      }
+      const q = QS[cur]
+      wiz.innerHTML = `<div class="wiz-top"><span class="tag hot">${DIMS[q[0]][k]}</span><span>${L('第', 'Q')} ${cur + 1} / ${n}${L(' 題', '')}</span></div>${segs}
+        <div class="wiz-q"><h2>${esc(en ? q[2] : q[1])}</h2><div class="opts">${(en ? q[4] : q[3]).map((o, v) => `<button class="opt ${ans[cur] === v ? 'sel' : ''}" type="button" data-v="${v}"><i>${'ABCD'[v]}</i>${esc(o)}</button>`).join('')}</div></div>
+        <div class="wiz-nav"><button class="btn ghost sm" type="button" data-w="back" ${cur ? '' : 'disabled style="visibility:hidden"'}>${L('← 上一題', '← Back')}</button><small>${L('選擇最接近現況的答案，也可按鍵盤 1–4', 'Choose the closest answer, or press 1–4')}</small></div>`
     }
-    const drawR = () => {
-      const en = locale() === 'en', done = Object.keys(ans).length
-      const sums = DIMS.map((_, d) => QS.reduce((s, q, i) => s + (q[0] === d && ans[i] !== undefined ? ans[i] : 0), 0))
-      const total = sums.reduce((a, b) => a + b, 0), pct = Math.round((total / 30) * 100)
-      $('#g-val').style.strokeDasharray = C
-      $('#g-val').style.strokeDashoffset = C * (1 - pct / 100)
-      $('#g-num').textContent = done ? pct : '–'
-      $('#g-done').textContent = L(`已回答 ${done} / ${QS.length} 題`, `${done} of ${QS.length} answered`)
-      const full = done === QS.length
-      const lv = pct < 34 ? ['起步期', 'Getting started', '先把目標與流程看清楚，再談工具，會走得比較穩。', 'Clarify goals and processes before tools. It is the steadier path.'] : pct < 67 ? ['試行期', 'Piloting', '已有基礎，適合挑一個小題目試行，用數字驗證成效。', 'The basics are in place. Pick one small use case and verify it with numbers.'] : ['擴散期', 'Scaling', '條件成熟，可以把有效的做法擴大，並把治理制度補齊。', 'Conditions are mature. Scale what works and complete your governance.']
-      $('#r-title').textContent = full ? L(`目前階段：${lv[0]}`, `Current stage: ${lv[1]}`) : L('完成作答後顯示結果', 'Answer all questions to see your result')
-      $('#r-desc').textContent = full ? (en ? lv[3] : lv[2]) : L('每題選一個最接近現況的答案，結果只留在您的瀏覽器，不會傳送出去。', 'Choose the closest answer for each question. Results stay in your browser and are never sent anywhere.')
-      $('#r-dims').innerHTML = DIMS.map((d, i) => `<div><span>${d[en ? 1 : 0]}</span><i><u style="width:${(sums[i] / 6) * 100}%"></u></i><span>${sums[i]}/6</span></div>`).join('')
-      const low = sums.indexOf(Math.min(...sums))
-      $('#r-advice').innerHTML = full ? `<b>${L('建議的第一步', 'Suggested first step')}</b><br>${esc(ADVICE[low][en ? 1 : 0])} <a href="${ADVICE[low][2]}">${L('看服務內容', 'See the service')} →</a>` : L('五個面向各兩題，滿分 100。', 'Two questions for each of five dimensions, scored out of 100.')
-      $('#r-actions').hidden = !full
+    const pick = (v) => {
+      if (cur >= QS.length || v < 0 || v > 3) return
+      ans[cur] = v; $$('.opt', wiz).forEach((o, i) => o.classList.toggle('sel', i === v)); drawRes(true)
+      const at = cur
+      setTimeout(() => { if (cur === at) { cur++; drawQ() } }, reduce ? 0 : 340)
     }
-    quiz.addEventListener('change', (e) => { const m = /^q(\d+)$/.exec(e.target.name || ''); if (m) { ans[Number(m[1])] = Number(e.target.value); drawR() } })
-    $('#r-reset').addEventListener('click', () => { for (const k of Object.keys(ans)) delete ans[k]; drawQ(); $('#qs').scrollIntoView({ block: 'start' }) })
-    $('#r-print').addEventListener('click', () => window.print())
-    renderers.push(drawQ); drawQ()
+    wiz.addEventListener('click', (e) => {
+      const o = e.target.closest('.opt'), w = e.target.closest('[data-w]')
+      if (o) pick(Number(o.dataset.v))
+      if (w?.dataset.w === 'back') { cur = Math.max(0, cur - 1); drawQ() }
+      if (w?.dataset.w === 'print') window.print()
+      if (w?.dataset.w === 'reset') { for (const k of Object.keys(ans)) delete ans[k]; cur = 0; drawQ(); drawRes(true) }
+    })
+    document.addEventListener('keydown', (e) => {
+      if (/^[1-4]$/.test(e.key) && !e.metaKey && !e.ctrlKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') && wiz.getBoundingClientRect().top < innerHeight && wiz.getBoundingClientRect().bottom > 0) pick(Number(e.key) - 1)
+    })
+    renderers.push(() => { drawQ(); drawRes(false) })
   }
 
   // ---------- 工時試算 ----------
@@ -211,40 +410,84 @@
   if (calc) {
     const draw = () => {
       const h = Math.max(0, Number($('#c-hours').value) || 0), p = Math.max(0, Number($('#c-people').value) || 0), r = Number($('#c-rate').value)
-      const out = h * p * (r / 100) * 52 / 12
+      const all = h * p * 52 / 12, out = all * (r / 100)
       $('#c-rate-out').textContent = r + '%'
       $('#c-out').textContent = fmt(out, 0)
       $('#c-days').textContent = L(`約等於每月 ${fmt(out / 8, 1)} 個工作天`, `About ${fmt(out / 8, 1)} working days a month`)
+      $('#c-now').textContent = fmt(all, 0) + ' h'; $('#c-after').textContent = fmt(all - out, 0) + ' h'
+      $('#c-bar').style.width = 100 - r + '%'
     }
-    calc.addEventListener('input', draw); renderers.push(draw); draw()
+    calc.addEventListener('input', draw); renderers.push(draw)
   }
 
-  // ---------- 洽詢需求單 ----------
+  // ---------- 洽詢需求單：即時摘要 ----------
   const form = $('#inquiry')
   if (form) {
-    const HINT = { diag: ['例如：想知道公司適不適合導入 AI、該從哪個部門開始。', 'e.g. We want to know whether AI suits us and which team should start.'], plan: ['例如：想改善報價流程，目前從詢價到報價平均要三天。', 'e.g. We want to improve quoting; it takes three days from enquiry to quote.'], train: ['例如：業務與客服共 20 人，希望學會用 AI 寫提案與回覆客戶。', 'e.g. 20 sales and service staff should learn to draft proposals and replies with AI.'], other: ['請簡單描述您的狀況與想討論的事。', 'Briefly describe your situation and what you would like to discuss.'] }
-    const KIND = { diag: ['AI 轉型健檢', 'AI readiness review'], plan: ['流程盤點與導入', 'Process mapping & rollout'], train: ['培訓與工作坊', 'Training & workshops'], other: ['其他合作', 'Other'] }
-    const hint = () => { const k = form.kind.value || 'diag'; form.need.placeholder = L(...HINT[k]) }
-    form.addEventListener('change', (e) => { if (e.target.name === 'kind') hint() })
-    form.addEventListener('submit', (e) => {
-      e.preventDefault()
+    const HINT = { diag: ['例如：想知道公司適不適合導入 AI、該從哪個部門開始。', 'e.g. We want to know whether AI suits us and which team should start.'], erp: ['例如：進銷存與會計各用一套系統，資料要人工重複輸入。', 'e.g. Stock and accounting run on separate systems, so data is typed twice.'], ai: ['例如：想改善報價流程，目前從詢價到報價平均要三天。', 'e.g. We want to improve quoting; it takes three days from enquiry to quote.'], train: ['例如：業務與客服共 20 人，希望學會用 AI 寫提案與回覆客戶。', 'e.g. 20 sales and service staff should learn to draft proposals and replies with AI.'] }
+    const KIND = { diag: ['轉型健檢', 'Readiness review'], erp: ['ERP 與系統整合', 'ERP & integration'], ai: ['AI 應用導入', 'AI adoption'], train: ['培訓與治理', 'Training & governance'] }
+    const rows = () => { const k = isEn() ? 1 : 0, f = form; return [[L('洽詢項目', 'Topic'), KIND[f.kind.value][k]], [L('公司名稱', 'Company'), f.company.value], [L('產業', 'Industry'), f.industry.value], [L('員工人數', 'Headcount'), f.size.value], [L('聯絡人', 'Contact'), f.person.value], [L('電話', 'Phone'), f.phone.value], [L('電子郵件', 'Email'), f.email.value], [L('需求說明', 'Needs'), f.need.value]] }
+    const draw = () => {
+      form.need.placeholder = L(...HINT[form.kind.value])
+      $('#sheet-dl').innerHTML = rows().map((r) => { const v = String(r[1]).trim(); return `<dt>${r[0]}</dt><dd class="${v ? '' : 'nil'}">${v ? esc(v) : '—'}</dd>` }).join('')
+    }
+    const valid = () => {
       const f = form, err = $('#f-err')
-      if (!f.company.value.trim() || !f.person.value.trim() || !f.need.value.trim()) { err.textContent = L('請填寫公司名稱、聯絡人與需求說明。', 'Please fill in company, contact person and your needs.'); return }
-      if (!f.agree.checked) { err.textContent = L('請先勾選同意事項。', 'Please tick the consent box first.'); return }
-      err.textContent = ''
-      const k = locale() === 'en' ? 1 : 0
-      const rows = [[L('洽詢類別', 'Type'), KIND[f.kind.value][k]], [L('公司名稱', 'Company'), f.company.value], [L('產業', 'Industry'), f.industry.value], [L('員工人數', 'Headcount'), f.size.value], [L('聯絡人', 'Contact'), f.person.value], [L('電話', 'Phone'), f.phone.value], [L('電子郵件', 'Email'), f.email.value], [L('需求說明', 'Needs'), f.need.value]]
-      $('#summary').textContent = `${L('理高緒管理顧問｜AI 轉型洽詢需求單', 'Ligaoxu Management Consulting | AI transformation enquiry')}\n${new Date().toLocaleDateString(locale() === 'en' ? 'en-GB' : 'zh-TW')}\n\n` + rows.filter((r) => String(r[1]).trim()).map((r) => `${r[0]}：${String(r[1]).trim()}`).join('\n')
-      $('#done').hidden = false
-      $('#done').scrollIntoView({ block: 'center' })
-    })
+      if (!f.company.value.trim() || !f.person.value.trim() || !f.need.value.trim()) { err.textContent = L('請先填寫公司名稱、聯絡人與需求說明。', 'Please fill in company, contact person and your needs first.'); return false }
+      if (!f.agree.checked) { err.textContent = L('請先勾選同意事項。', 'Please tick the consent box first.'); return false }
+      err.textContent = ''; return true
+    }
+    form.addEventListener('input', draw); form.addEventListener('change', draw)
+    form.addEventListener('submit', (e) => e.preventDefault())
     $('#copy').addEventListener('click', async (e) => {
-      try { await navigator.clipboard.writeText($('#summary').textContent); e.target.textContent = L('已複製', 'Copied') } catch { e.target.textContent = L('請手動選取文字複製', 'Please select and copy manually') }
+      if (!valid()) return
+      const text = `${L('理高緒管理顧問｜洽詢需求單', 'Ligaoxu Management Consulting | Enquiry sheet')}\n${new Date().toLocaleDateString(isEn() ? 'en-GB' : 'zh-TW')}\n\n` + rows().filter((r) => String(r[1]).trim()).map((r) => `${r[0]}：${String(r[1]).trim()}`).join('\n')
+      const lab = $('span', e.currentTarget)
+      try { await navigator.clipboard.writeText(text); lab.textContent = L('已複製', 'Copied') } catch { lab.textContent = L('請手動選取複製', 'Please copy manually') }
+      setTimeout(() => { lab.textContent = L('複製摘要', 'Copy summary') }, 2200)
     })
-    $('#print').addEventListener('click', () => window.print())
-    renderers.push(hint)
+    $('#print').addEventListener('click', () => { if (valid()) window.print() })
+    renderers.push(draw)
   }
 
-  applyTheme(root.dataset.theme || 'light')
+  // ---------- 快速導覽 ----------
+  const pal = $('#palette'), palQ = $('#pal-q'), palList = $('#pal-list')
+  const PAL = [
+    ['index.html', '首頁', 'Home', 'home', 0], ['services.html', '服務項目', 'Services', 'service', 0],
+    ['services.html#s3', 'ERP 與系統整合', 'ERP & system integration', 'erp 系統 進銷存 整合', 1], ['services.html#s4', 'AI 應用導入', 'AI adoption', 'ai 人工智慧 導入', 1],
+    ['index.html#demo', '互動展示：ERP 儀表板與 AI 助理', 'Live demo: ERP dashboard & AI assistant', 'demo 展示 儀表板', 1],
+    ['process.html', '導入流程', 'How we work', 'process 階段', 0], ['process.html#faq', '常見問題', 'FAQ', 'faq 問題', 1],
+    ['scenarios.html', '應用情境', 'Use cases', 'case 情境 產業', 0], ['assessment.html', '準備度自評', 'Readiness self-check', '自評 測驗 quiz', 0],
+    ['assessment.html#calc-sec', '工時試算', 'Time estimate', '試算 calculator 工時', 1], ['about.html', '關於我們', 'About', 'about 公司', 0], ['contact.html', '聯絡洽詢', 'Contact', 'contact 聯絡 洽詢', 0],
+    ['@theme', '切換明亮／暗黑', 'Toggle light / dark', 'theme 主題 dark light 明亮 暗黑', 2], ['@lang', '切換為 English', '切換為中文', 'language 語言 english 中文', 2],
+  ]
+  let palSel = 0, palHits = []
+  const drawPal = () => {
+    const q = palQ.value.trim().toLowerCase(), k = isEn() ? 2 : 1, T = [L('頁面', 'PAGE'), L('區塊', 'SECTION'), L('指令', 'ACTION')]
+    palHits = PAL.filter((p) => !q || (p[1] + p[2] + p[3]).toLowerCase().includes(q))
+    palSel = clamp(palSel, 0, Math.max(0, palHits.length - 1))
+    palList.innerHTML = palHits.length ? palHits.map((p, i) => `<button class="pal-item" type="button" role="option" aria-selected="${i === palSel}" data-i="${i}"><b>${esc(p[k])}</b><small>${T[p[4]]}</small></button>`).join('') : `<div class="pal-empty">${L('找不到符合的項目', 'No matching item')}</div>`
+    $('[aria-selected="true"]', palList)?.scrollIntoView({ block: 'nearest' })
+  }
+  const runPal = (p) => { if (!p) return; pal.close(); if (p[0] === '@theme') toggleTheme(); else if (p[0] === '@lang') toggleLang(); else location.href = p[0] }
+  function openPal() { if (!pal?.showModal || pal.open) return; palQ.value = ''; palSel = 0; drawPal(); pal.showModal(); palQ.focus() }
+  if (pal) {
+    palQ.addEventListener('input', () => { palSel = 0; drawPal() })
+    palQ.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel + (e.key === 'ArrowDown' ? 1 : -1) + palHits.length) % Math.max(1, palHits.length); drawPal() }
+      if (e.key === 'Enter') { e.preventDefault(); runPal(palHits[palSel]) }
+    })
+    palList.addEventListener('click', (e) => { const b = e.target.closest('.pal-item'); if (b) runPal(palHits[Number(b.dataset.i)]) })
+    palList.addEventListener('pointermove', (e) => { const b = e.target.closest('.pal-item'); if (b && Number(b.dataset.i) !== palSel) { palSel = Number(b.dataset.i); $$('.pal-item', palList).forEach((x, i) => x.setAttribute('aria-selected', String(i === palSel))) } })
+    pal.addEventListener('click', (e) => { if (e.target === pal) pal.close() })
+    if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $$('.kbd-btn kbd').forEach((k) => { k.textContent = 'Ctrl K' })
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggleMenu(false)
+    const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')
+    if ((e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && !typing)) { e.preventDefault(); openPal() }
+  })
+
+  applyTheme(root.dataset.theme || 'dark')
   applyLocale(locale())
+  onScroll()
 })()
