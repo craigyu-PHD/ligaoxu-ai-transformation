@@ -652,3 +652,25 @@ html[data-locale="en"] .hero h1 { font-size: clamp(34px, 4.5vw, 64px); }
 .sheet .err { margin-top: 10px; }
 .card .link { font-size: 15px; }
 .split .link { font-size: 16px; }
+
+/* v2.1 細修 */
+html { scrollbar-color: var(--line2) transparent; scrollbar-width: thin; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(560px circle at var(--hx, 72%) var(--hy, 34%), color-mix(in srgb, var(--g1) 9%, transparent), transparent 70%); }
+.nx-core { width: auto; height: auto; margin: 0; transform: translate(-50%, -50%); background: none; box-shadow: none; color: var(--ink); pointer-events: none; }
+.nx-core::before, .nx-core::after { display: none; }
+.nx-core b { font: 700 clamp(26px, 3.2vw, 42px) / 1 var(--display); letter-spacing: .08em; padding-left: .08em; }
+[data-theme="dark"] .nx-core b { text-shadow: 0 0 24px var(--g1), 0 0 4px color-mix(in srgb, var(--g1) 60%, transparent); }
+.nx-core small { color: var(--brand); letter-spacing: .34em; padding-left: .34em; margin-top: 6px; }
+.nx-node { border-radius: 10px; }
+.nx-node::after { content: ""; position: absolute; right: -1px; top: -1px; width: 7px; height: 7px; border-top: 1.5px solid var(--g1); border-right: 1.5px solid var(--g1); border-radius: 0 10px 0 0; opacity: 0; transition: opacity .3s; }
+.nx-node.on::after, .nx-node:hover::after { opacity: 1; }
+.nx-info { border-radius: 12px; }
+.nx-info::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); flex: none; animation: pulse 1.6s infinite; }
+.page-hero .ghost { position: absolute; right: 0; top: 50%; transform: translateY(-46%); font: 700 clamp(150px, 20vw, 290px) / 1 var(--display); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px var(--line2); opacity: .75; pointer-events: none; user-select: none; }
+.page-hero .ghost::after { content: ""; position: absolute; left: 0; right: 0; bottom: .12em; height: 2px; background: var(--grad); transform-origin: left; animation: growX 1.2s .3s var(--ease) both; }
+@keyframes growX { from { transform: scaleX(0); } }
+.page-hero .wrap > :not(.ghost) { position: relative; z-index: 1; }
+@media (max-width: 900px) { .page-hero .ghost { display: none; } }
+.bars div b { font: 500 11px var(--mono); color: var(--brand); opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.bars div:hover b { opacity: 1; transform: none; }
+.years li > div { min-width: 0; }

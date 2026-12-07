@@ -131,6 +131,9 @@
     })
   }
 
+  const hero = $('.hero')
+  if (hero && matchMedia('(hover: hover) and (pointer: fine)').matches) hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--hx', e.clientX - r.left + 'px'); hero.style.setProperty('--hy', e.clientY - r.top + 'px') }, { passive: true })
+
   // ---------- 首頁：輪替標語 ----------
   const rot = $$('.rot > span')
   if (rot.length) {
@@ -144,65 +147,124 @@
     }, 2800)
   }
 
-  // ---------- 首頁：企業神經網路 ----------
+  // ---------- 首頁：資料中樞（立體粒子球體、電路走線、儀表環） ----------
   const nx = $('#nexus')
   if (nx) {
-    const cv = $('canvas', nx), ctx = cv.getContext('2d'), core = $('.nx-core', nx), info = $('.nx-info', nx), infoB = $('b', info), infoP = $('p', info)
-    const pts = $$('.nx-node', nx).map((el, i) => ({ el, fx: Number(el.dataset.x), fy: Number(el.dataset.y), bx: 0, by: 0, x: 0, y: 0, w: 0, h: 0, ph: i * 1.3 }))
-    const dots = Array.from({ length: 40 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.4, s: Math.random() * 0.012 + 0.004 }))
-    let W = 0, H = 0, cx = 0, cy = 0, cr = 56, col = {}, act = 0, hold = false, run = false, seen = false, swapAt = 0
-    const readCol = () => { const cs = getComputedStyle(root); col = { g1: cs.getPropertyValue('--g1').trim(), g2: cs.getPropertyValue('--g2').trim(), g3: cs.getPropertyValue('--g3').trim(), ln: cs.getPropertyValue('--line2').trim() } }
+    const cv = $('canvas', nx), ctx = cv.getContext('2d'), info = $('.nx-info', nx), infoB = $('b', info), infoP = $('p', info)
+    const pts = $$('.nx-node', nx).map((el) => ({ el, fx: Number(el.dataset.x), fy: Number(el.dataset.y), x: 0, y: 0, w: 0, h: 0, path: [], len: 0, dir: [0, 0, 1] }))
+    const N = 360, sp = [], edges = []
+    for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.399963; sp.push([Math.cos(a) * r, y, Math.sin(a) * r]) }
+    const seenE = new Set()
+    sp.forEach((p, i) => {
+      sp.map((q, j) => [(p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2, j]).sort((a, b) => a[0] - b[0]).slice(1, 4).forEach(([, j]) => {
+        const k = i < j ? i + '-' + j : j + '-' + i
+        if (!seenE.has(k)) { seenE.add(k); edges.push([i, j]) }
+      })
+    })
+    const proj = new Float32Array(N * 4)
+    let W = 0, H = 0, cx = 0, cy = 0, R = 90, col = {}, dark = true, act = 0, actAt = -1e9, hold = false, run = false, seen = false, swapAt = 0
+    const readCol = () => { const cs = getComputedStyle(root), v = (n) => cs.getPropertyValue(n).trim(); col = { g1: v('--g1'), g2: v('--g2'), g3: v('--g3'), ln: v('--line2'), bg: v('--bg') }; dark = root.dataset.theme !== 'light' }
     const layout = () => {
       const r = nx.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1)
-      W = r.width; H = r.height; cx = W * 0.5; cy = H * 0.46; cr = core.offsetWidth / 2
+      W = r.width; H = r.height; cx = W * 0.5; cy = H * 0.46; R = Math.min(W, H) * 0.2
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      for (const p of pts) { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; p.bx = clamp(p.fx * W, p.w / 2 + 2, W - p.w / 2 - 2); p.by = p.fy * H }
+      for (const p of pts) {
+        p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; p.x = clamp(p.fx * W, p.w / 2 + 2, W - p.w / 2 - 2); p.y = p.fy * H
+        p.el.style.transform = `translate(${(p.x - p.w / 2).toFixed(1)}px, ${(p.y - p.h / 2).toFixed(1)}px)`
+        const dx = p.x - cx, dy = p.y - cy, a = Math.atan2(dy, dx), E = [cx + Math.cos(a) * R * 1.24, cy + Math.sin(a) * R * 1.24], sx = Math.sign(dx) || 1, sy = Math.sign(dy) || 1
+        let S, elbow = null
+        if (Math.abs(dx) >= Math.abs(dy)) { S = [p.x - sx * (p.w / 2 + 3), p.y]; const ex = E[0] + sx * Math.abs(S[1] - E[1]); if (sx * (S[0] - ex) > 6) elbow = [ex, S[1]] }
+        else { S = [p.x, p.y - sy * (p.h / 2 + 3)]; const ey = E[1] + sy * Math.abs(S[0] - E[0]); if (sy * (S[1] - ey) > 6) elbow = [S[0], ey] }
+        p.path = elbow ? [S, elbow, E] : [S, E]
+        p.len = p.path.reduce((s, q, i) => (i ? s + Math.hypot(q[0] - p.path[i - 1][0], q[1] - p.path[i - 1][1]) : 0), 0)
+        const m = Math.hypot(dx, dy, 0.45 * Math.hypot(dx, dy)) || 1
+        p.dir = [dx / m, dy / m, (0.45 * Math.hypot(dx, dy)) / m]
+      }
       if (!run) frame(0, true)
     }
-    const quad = (p, c, t) => { const u = 1 - t; return [u * u * cx + 2 * u * t * c[0] + t * t * p.x, u * u * cy + 2 * u * t * c[1] + t * t * p.y] }
+    const trace = (path) => { ctx.beginPath(); path.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))) }
     function frame(t, once) {
       if (!once && !run) return
       ctx.clearRect(0, 0, W, H)
-      ctx.fillStyle = col.ln
-      for (const d of dots) { const yy = ((d.y - (t / 1000) * d.s) % 1 + 1) % 1; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(d.x * W, yy * H, d.r, 0, 7); ctx.fill() }
-      pts.forEach((p) => {
-        p.x = p.bx + (reduce ? 0 : Math.sin(t / 1900 + p.ph) * 5); p.y = p.by + (reduce ? 0 : Math.cos(t / 2300 + p.ph * 1.7) * 5)
-        p.el.style.transform = `translate(${(p.x - p.w / 2).toFixed(1)}px, ${(p.y - p.h / 2).toFixed(1)}px)`
-      })
-      ctx.globalAlpha = 0.16; ctx.strokeStyle = col.g2; ctx.lineWidth = 1; ctx.setLineDash([3, 7]); ctx.beginPath()
-      pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y))); ctx.closePath(); ctx.stroke(); ctx.setLineDash([])
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+      // 角落定位框
+      ctx.globalAlpha = 0.5; ctx.strokeStyle = col.ln; ctx.lineWidth = 1
+      ;[[8, 8, 1, 1], [W - 8, 8, -1, 1], [8, H - 8, 1, -1], [W - 8, H - 8, -1, -1]].forEach(([x, y, a, b]) => { ctx.beginPath(); ctx.moveTo(x + a * 16, y); ctx.lineTo(x, y); ctx.lineTo(x, y + b * 16); ctx.stroke() })
+      ctx.globalAlpha = dark ? 0.6 : 0.75; ctx.fillStyle = col.g2; ctx.font = '500 10px ui-monospace, SFMono-Regular, Menlo, monospace'; ctx.textBaseline = 'top'
+      if (W > 420) {
+        ctx.textAlign = 'left'; ctx.fillText('LGX / DATA CORE', 18, 16)
+        ctx.textAlign = 'right'; ctx.fillText('NODE ' + String(act + 1).padStart(2, '0') + ' / ' + String(pts.length).padStart(2, '0'), W - 18, 16)
+      }
+      // 核心光暈
+      const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 2.1)
+      glow.addColorStop(0, col.g2 + (dark ? '55' : '2e')); glow.addColorStop(0.5, col.g3 + (dark ? '1c' : '10')); glow.addColorStop(1, col.g2 + '00')
+      ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, R * 2.1, 0, 7); ctx.fill()
+      // 粒子球體
+      const rot = reduce ? 0.6 : t / 7000, cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(0.38), st = Math.sin(0.38), d = pts[act].dir
+      const age = reduce ? 9 : (t - actAt) / 900, front = 1 - age * 2
+      for (let i = 0; i < N; i++) {
+        const p = sp[i], x = p[0] * cr + p[2] * sr, z0 = -p[0] * sr + p[2] * cr, y = p[1] * ct - z0 * st, z = p[1] * st + z0 * ct, k = 1 / (1 - z * 0.26)
+        const dot = x * d[0] + y * d[1] + z * d[2]
+        let b = Math.max(0, dot) ** 3 * 0.7
+        if (age < 1.3) b += Math.exp(-((dot - front) ** 2) * 16) * 1.2
+        proj[i * 4] = cx + x * R * k; proj[i * 4 + 1] = cy + y * R * k; proj[i * 4 + 2] = (z + 1) / 2; proj[i * 4 + 3] = b
+      }
+      ctx.lineWidth = 0.8
+      for (const [i, j] of edges) {
+        const dz = (proj[i * 4 + 2] + proj[j * 4 + 2]) / 2, b = (proj[i * 4 + 3] + proj[j * 4 + 3]) / 2
+        ctx.globalAlpha = Math.min(1, (0.05 + 0.3 * dz * dz) * (1 + b * 1.6) * (dark ? 1 : 1.5))
+        ctx.strokeStyle = b > 0.35 ? col.g1 : col.g2
+        ctx.beginPath(); ctx.moveTo(proj[i * 4], proj[i * 4 + 1]); ctx.lineTo(proj[j * 4], proj[j * 4 + 1]); ctx.stroke()
+      }
+      for (let i = 0; i < N; i++) {
+        const dz = proj[i * 4 + 2], b = proj[i * 4 + 3]
+        ctx.globalAlpha = Math.min(1, (0.22 + 0.78 * dz) * (dark ? 1 : 0.9) + b * 0.4)
+        ctx.fillStyle = b > 0.3 ? col.g1 : i % 5 === 0 ? col.g3 : col.g2
+        if (b > 0.5 && dark) { ctx.shadowColor = col.g1; ctx.shadowBlur = 8 }
+        ctx.beginPath(); ctx.arc(proj[i * 4], proj[i * 4 + 1], (0.6 + 1.3 * dz) * (1 + b * 0.7), 0, 7); ctx.fill(); ctx.shadowBlur = 0
+      }
+      // 文字底
+      const disc = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.62)
+      disc.addColorStop(0, col.bg + 'e6'); disc.addColorStop(0.6, col.bg + '99'); disc.addColorStop(1, col.bg + '00')
+      ctx.globalAlpha = 1; ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, 7); ctx.fill()
+      // 儀表環
+      const ra = reduce ? 0 : t / 24000
+      ctx.strokeStyle = col.g2; ctx.lineWidth = 1
+      for (let i = 0; i < 72; i++) {
+        const a = ra + (i / 72) * Math.PI * 2, r1 = R * 1.24, r2 = r1 + (i % 6 === 0 ? 8 : 4)
+        ctx.globalAlpha = i % 6 === 0 ? 0.85 : 0.38
+        ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); ctx.stroke()
+      }
+      const rb = reduce ? 1 : -t / 5200
+      ;[[0, 1.1, col.g1], [2.2, 0.5, col.g3], [3.6, 1.5, col.g2]].forEach(([o, l, c]) => { ctx.strokeStyle = c; ctx.globalAlpha = 0.75; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx, cy, R * 1.4, rb + o, rb + o + l); ctx.stroke() })
+      // 電路走線與資料封包
       pts.forEach((p, i) => {
-        const on = i === act, dx = p.x - cx, dy = p.y - cy, s = (i % 2 ? 1 : -1) * 0.16
-        const c = [cx + dx / 2 - dy * s, cy + dy / 2 + dx * s]
-        const g = ctx.createLinearGradient(cx, cy, p.x, p.y); g.addColorStop(0, col.g1); g.addColorStop(1, col.g3)
-        ctx.strokeStyle = g; ctx.globalAlpha = on ? 0.95 : 0.3; ctx.lineWidth = on ? 2 : 1
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo(c[0], c[1], p.x, p.y); ctx.stroke()
-        const n = on ? 3 : 1
-        for (let k = 0; k < n; k++) {
-          let tt = ((t / (on ? 1500 : 2600) + i * 0.37 + k / n) % 1 + 1) % 1
-          if (i % 2 === 0) tt = 1 - tt
-          const [px, py] = quad(p, c, tt)
-          ctx.globalAlpha = on ? 1 : 0.75; ctx.fillStyle = on ? col.g1 : col.g2; ctx.shadowColor = col.g1; ctx.shadowBlur = on ? 16 : 8
-          ctx.beginPath(); ctx.arc(px, py, on ? 3.2 : 2.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0
-        }
-      })
-      ctx.lineWidth = 1.5; ctx.lineCap = 'round'
-      ;[[cr + 30, 1, col.g1], [cr + 50, -0.7, col.g3]].forEach(([r, d, c]) => {
-        const a = (t / 2600) * d
-        ctx.strokeStyle = c; ctx.globalAlpha = 0.6
-        ctx.beginPath(); ctx.arc(cx, cy, r, a, a + 1.3); ctx.stroke()
-        ctx.beginPath(); ctx.arc(cx, cy, r, a + Math.PI, a + Math.PI + 0.7); ctx.stroke()
+        const on = i === act, S = p.path[0], E = p.path[p.path.length - 1]
+        ctx.setLineDash([]); ctx.shadowBlur = 0
+        ctx.globalAlpha = on ? 0.95 : dark ? 0.42 : 0.55; ctx.strokeStyle = on ? col.g1 : col.g2; ctx.lineWidth = on ? 1.6 : 1
+        trace(p.path); ctx.stroke()
+        ctx.globalAlpha = on ? 1 : 0.8; ctx.fillStyle = on ? col.g1 : col.g2; ctx.fillRect(S[0] - 2.5, S[1] - 2.5, 5, 5)
+        ctx.beginPath(); ctx.arc(E[0], E[1], 3, 0, 7); ctx.fillStyle = col.bg; ctx.globalAlpha = 1; ctx.fill(); ctx.globalAlpha = on ? 1 : 0.8; ctx.stroke()
+        if (reduce) return
+        const dash = on ? 22 : 12, total = p.len + dash
+        ctx.strokeStyle = on ? col.g1 : col.g2; ctx.lineWidth = on ? 2.6 : 1.8; ctx.globalAlpha = 1
+        if (dark) { ctx.shadowColor = col.g1; ctx.shadowBlur = on ? 14 : 8 }
+        ctx.setLineDash([dash, total])
+        ctx.lineDashOffset = dash - ((t / (on ? 5 : 11) + i * 67) % total)
+        trace(p.path); ctx.stroke()
+        if (on) { ctx.strokeStyle = col.g3; ctx.lineDashOffset = dash - ((t / 7 + 40) % total); trace(p.path.slice().reverse()); ctx.stroke() }
+        ctx.setLineDash([]); ctx.shadowBlur = 0
       })
       ctx.globalAlpha = 1
       if (!once) {
-        if (!hold && t - swapAt > 3200) { swapAt = t; setAct((act + 1) % pts.length) }
+        if (!hold && t - swapAt > 3400) { swapAt = t; setAct((act + 1) % pts.length) }
         requestAnimationFrame(frame)
       }
     }
     const fill = () => { const el = pts[act].el; infoB.textContent = el.textContent.trim(); infoP.textContent = isEn() ? el.dataset.tipEn : el.dataset.tip }
     function setAct(i) {
       if (i === act && infoP.textContent) return
-      act = i
+      act = i; actAt = performance.now()
       pts.forEach((p, k) => p.el.classList.toggle('on', k === i))
       info.classList.add('swap')
       setTimeout(() => { fill(); info.classList.remove('swap') }, reduce ? 0 : 200)
@@ -253,7 +315,7 @@
     const drawMod = () => {
       const m = MODS[mod], k = isEn() ? 1 : 0, v = (a) => (Array.isArray(a) ? a[k] : a)
       main.innerHTML = `<div class="kpis">${m.kpi.map((x) => `<div class="kpi"><span>${x[k]}</span><b><span data-n="${x[2]}" data-d="${x[3]}">0</span>${v(x[4])}</b><em class="${x[6] ? 'warn' : ''}">${v(x[5])}</em></div>`).join('')}</div>
-        <div class="panel2"><div class="box"><h6>${m.bars[k]}<small>${L('範例資料', 'SAMPLE DATA')}</small></h6><div class="bars">${m.bars[3].map((v, i) => `<div><i style="--h:${v};--i:${i}"></i><span>${m.bars[2][i]}</span></div>`).join('')}</div></div>
+        <div class="panel2"><div class="box"><h6>${m.bars[k]}<small>${L('範例資料', 'SAMPLE DATA')}</small></h6><div class="bars">${m.bars[3].map((v, i) => `<div><b>${v}</b><i style="--h:${v};--i:${i}"></i><span>${m.bars[2][i]}</span></div>`).join('')}</div></div>
         <div class="box"><h6>${m.rows[k]}</h6><ul class="rows">${m.rows[2].map((r, i) => `<li style="--i:${i}"><span>${r[k]}</span><small class="${r[4] ? 'warn' : ''}">${r[2 + k]}</small></li>`).join('')}</ul></div></div>
         <div class="ai-hint">${ic('sparkles')}<span><b>${L('AI 提醒', 'AI insight')}</b>　${m.hint[k]}</span></div>`
       $$('[data-n]', main).forEach((el) => { const to = Number(el.dataset.n), d = Number(el.dataset.d); tween(900, (p) => { el.textContent = fmt(to * p, d) }) })
@@ -290,8 +352,14 @@
         $('#demo-erp').hidden = t.dataset.tab !== 'erp'; $('#demo-ai').hidden = t.dataset.tab !== 'ai'
         if (t.dataset.tab === 'ai' && !greeted) greet(); if (t.dataset.tab === 'erp') drawMod()
       }
-      if (m) { mod = m.dataset.mod; $$('[data-mod]', demo).forEach((x) => x.setAttribute('aria-selected', String(x === m))); drawMod() }
+      if (m) { auto = false; pickMod(m.dataset.mod) }
+      if (t) auto = false
     })
+    const pickMod = (k) => { mod = k; $$('[data-mod]', demo).forEach((x) => x.setAttribute('aria-selected', String(x.dataset.mod === k))); drawMod() }
+    let auto = !reduce, demoSeen = false
+    new IntersectionObserver((es) => { demoSeen = es[0].isIntersecting }, { threshold: 0.4 }).observe(demo)
+    demo.addEventListener('pointerenter', () => { auto = false })
+    setInterval(() => { if (auto && demoSeen && !document.hidden && !$('#demo-erp').hidden) { const ks = Object.keys(MODS); pickMod(ks[(ks.indexOf(mod) + 1) % ks.length]) } }, 5200)
     renderers.push(() => { drawMod(); drawAsks(); if (greeted && !busy) greet() })
   }
 
