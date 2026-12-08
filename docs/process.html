@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=4dccb612">
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content">跳到主要內容</span></a>
@@ -42,12 +42,10 @@
 </div>
 <main id="main">
 <section class="page-hero">
-  <div class="aurora" aria-hidden="true"></div>
+  <canvas class="fx ph-fx" data-fx="path" aria-hidden="true"></canvas>
   <div class="gridbg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="crumb"><a href="index.html">HOME</a><span>/</span><span>PROCESS</span></div>
-    <video class="ph-video" data-auto muted loop playsinline preload="none" poster="assets/img/ribbons.jpg" aria-hidden="true"><source src="assets/video/ribbons.mp4" type="video/mp4"></video>
-    <span class="ghost" aria-hidden="true">02</span>
     <h1><span data-en="Five stages,&lt;br&gt;a visible result at each">五個階段，<br>每一步都看得到成果</span></h1>
     <p class="lead"><span data-en="Every stage ends with a clear deliverable, and you can pause after any stage before deciding to continue.">每個階段結束都有明確的產出，也可以在任何一個階段停下來檢視，再決定要不要往下走。</span></p>
   </div>
@@ -69,11 +67,11 @@
       <h2><span data-en="Business first, technology second">先談經營，再談技術</span></h2>
     </div>
     <ul class="princ">
-      <li class="reveal"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="6" cy="19" r="3" /> <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /> <circle cx="18" cy="5" r="3" /> </svg><b><span data-en="Start small">先小後大</span></b><span><span data-en="Prove one visible use case before scaling.">先做一個看得到結果的小題目，有效才擴大。</span></span></li>
-      <li class="reveal" style="--d:1"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13 17V9" /> <path d="M18 17V5" /> <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M8 17v-3" /> </svg><b><span data-en="Let numbers decide">用數字說話</span></b><span><span data-en="Agree on the success metric before the pilot.">試行前先約定怎麼判斷有沒有效。</span></span></li>
-      <li class="reveal" style="--d:2"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /> </svg><b><span data-en="People in charge">由人把關</span></b><span><span data-en="AI output is reviewed by the responsible person before use.">AI 產出的內容，由負責的同仁覆核後才使用。</span></span></li>
-      <li class="reveal" style="--d:3"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 17 2 2a1 1 0 1 0 3-3" /> <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /> <path d="m21 3 1 11h-2" /> <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /> <path d="M3 4h8" /> </svg><b><span data-en="No product ties">不綁產品</span></b><span><span data-en="We resell no system or tool and recommend only what fits.">不代理特定系統或工具，只推薦適合您的方案。</span></span></li>
-      <li class="reveal" style="--d:4"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><b><span data-en="Leave capability behind">把能力留下</span></b><span><span data-en="Documents, handbooks and champions stay with you.">文件、手冊與種子人員都留在公司裡。</span></span></li>
+      <li class="reveal"><b><span data-en="Start small">先小後大</span></b><span><span data-en="Prove one visible use case before scaling.">先做一個看得到結果的小題目，有效才擴大。</span></span></li>
+      <li class="reveal" style="--d:1"><b><span data-en="Let numbers decide">用數字說話</span></b><span><span data-en="Agree on the success metric before the pilot.">試行前先約定怎麼判斷有沒有效。</span></span></li>
+      <li class="reveal" style="--d:2"><b><span data-en="People in charge">由人把關</span></b><span><span data-en="AI output is reviewed by the responsible person before use.">AI 產出的內容，由負責的同仁覆核後才使用。</span></span></li>
+      <li class="reveal" style="--d:3"><b><span data-en="No product ties">不綁產品</span></b><span><span data-en="We resell no system or tool and recommend only what fits.">不代理特定系統或工具，只推薦適合您的方案。</span></span></li>
+      <li class="reveal" style="--d:4"><b><span data-en="Leave capability behind">把能力留下</span></b><span><span data-en="Documents, handbooks and champions stay with you.">文件、手冊與種子人員都留在公司裡。</span></span></li>
     </ul>
   </div>
 </section>
@@ -98,7 +96,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="band reveal">
-      <span class="bg"><img src="assets/img/process-flow.jpg" alt="" loading="lazy"></span>
+      <span class="bg"><canvas class="fx" data-fx="flow" aria-hidden="true"></canvas></span>
       <div><h2><span data-en="Which stage should your company start from?">想知道公司適合從哪個階段開始？</span></h2><p><span data-en="Complete the self-check and bring the result to our conversation.">完成自評後，帶著結果與我們討論，會更有效率。</span></p></div>
       <a class="btn" href="assessment.html"><span data-en="Start the self-check">開始自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
@@ -122,8 +120,10 @@
   <div class="pal-list" id="pal-list" role="listbox"></div>
   <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd><span data-en="Select">選擇</span></span><span><kbd>Enter</kbd><span data-en="Go">前往</span></span></div>
 </dialog>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/showcase.js"></script>
+<script src="assets/js/data.js?v=4e2e789d"></script>
+<script src="assets/js/site.js?v=2a9d1b3d"></script>
+<script src="assets/js/showcase.js?v=5b0cdc6b"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/","fx-scenes":"./assets/js/fx-scenes.js?v=e75927e6"}}</script>
+<script type="module" src="assets/js/fx.js?v=0b8a1074"></script>
 </body>
 </html>

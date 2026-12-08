@@ -1,4 +1,4 @@
-// 理高緒管理顧問｜首頁展示：營運中心自動演示、導入階段、產業動態畫面、影片。所有數字皆為範例資料。
+// 理高緒管理顧問｜首頁展示：營運中心自動演示、導入階段。所有數字皆為範例資料。
 (() => {
   const U = window.LGXU
   if (!U) return
@@ -6,13 +6,6 @@
   const D = window.LGX || {}
   const k = () => (isEn() ? 1 : 0)
   const C = { c: 'var(--g1)', b: 'var(--g2)', v: 'var(--g3)', h: 'var(--hot)', o: 'var(--ok)' }
-
-  // ---------- 影片：進入畫面才播放 ----------
-  const vids = $$('video[data-auto]')
-  if (vids.length && 'IntersectionObserver' in window) {
-    const vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause() }), { threshold: 0.15 })
-    vids.forEach((v) => { v.muted = true; vio.observe(v) })
-  }
 
   // ---------- 圖表元件 ----------
   const pts = (vals, w, h, pad = 6) => { const mx = Math.max(...vals), mn = Math.min(...vals), r = mx - mn || 1; return vals.map((v, i) => [(i / (vals.length - 1)) * w, h - pad - ((v - mn) / r) * (h - pad * 2)]) }
@@ -36,7 +29,18 @@
     return `<div class="donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="46"/>${parts.map((p, i) => { const v = (p[0] / tot) * 100, s = `<circle class="seg" cx="60" cy="60" r="46" pathLength="100" style="stroke:${p[1]};stroke-dasharray:${(v - 1.2).toFixed(2)} 100;stroke-dashoffset:${(-acc).toFixed(2)};--i:${i}"/>`; acc += v; return s }).join('')}</svg><div class="dc"><b>${center}</b><small>${sub}</small></div>
       <ul>${parts.map((p) => `<li><i style="background:${p[1]}"></i>${p[2]}<b>${p[0]}</b></li>`).join('')}</ul></div>`
   }
-  const gauge = (val, label, col, suffix = '%') => `<div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path class="trk" d="M10 62 A50 50 0 0 1 110 62"/><path class="seg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" style="stroke:${col};stroke-dasharray:${val} 100"/></svg><b><span data-n="${val}" data-d="${val % 1 ? 1 : 0}">0</span>${suffix}</b><small>${label}</small></div>`
+  const gauge = (val, label, col, suffix = '%') => `<div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path class="trk" d="M10 62 A50 50 0 0 1 110 62"/><path class="seg" d="M10 62 A50 50 0 0 1 110 62" pathLength="100" style="stroke:${col};stroke-dasharray:${val} 100"/>${Array.from({ length: 11 }, (_, i) => { const a = Math.PI - (i / 10) * Math.PI; return `<line class="tk" x1="${(60 + Math.cos(a) * 40).toFixed(1)}" y1="${(62 - Math.sin(a) * 40).toFixed(1)}" x2="${(60 + Math.cos(a) * 36).toFixed(1)}" y2="${(62 - Math.sin(a) * 36).toFixed(1)}"/>` }).join('')}<line class="needle" x1="60" y1="62" x2="60" y2="24" style="--r:${(-90 + val * 1.8).toFixed(1)}deg"/><circle class="hub" cx="60" cy="62" r="4"/></svg><b><span data-n="${val}" data-d="${val % 1 ? 1 : 0}">0</span>${suffix}</b><small>${label}</small></div>`
+  const rbar = (items, center, sub) => `<div class="rbar"><div class="rb-v"><svg viewBox="0 0 120 120" aria-hidden="true">${items.map((x, i) => { const r = 54 - i * 7; return `<circle class="trk" cx="60" cy="60" r="${r}" pathLength="100"/><circle class="seg" cx="60" cy="60" r="${r}" pathLength="100" style="stroke:${x[2]};--v:${(x[1] * 0.75).toFixed(1)};--i:${i}"/>` }).join('')}</svg><div class="dc"><b>${center}</b><small>${sub}</small></div></div><ul>${items.map((x) => `<li><i style="background:${x[2]}"></i>${x[0]}<b>${x[1]}</b></li>`).join('')}</ul></div>`
+  const polar = (items, center) => {
+    const mx = Math.max(...items.map((x) => x[0])), n = items.length
+    const seg = (x, i) => { const r = 14 + 40 * Math.sqrt(x[0] / mx), a0 = -Math.PI / 2 + (i / n) * 2 * Math.PI + 0.03, a1 = -Math.PI / 2 + ((i + 1) / n) * 2 * Math.PI - 0.03; const p = (a) => `${(60 + Math.cos(a) * r).toFixed(1)} ${(60 + Math.sin(a) * r).toFixed(1)}`; return `<path class="pa" d="M60 60 L${p(a0)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${p(a1)} Z" style="fill:${x[1]};--i:${i}"/>` }
+    return `<div class="donut polar"><svg viewBox="0 0 120 120" aria-hidden="true">${[18, 34, 50].map((r) => `<circle class="pg" cx="60" cy="60" r="${r}"/>`).join('')}${items.map(seg).join('')}<circle class="pc" cx="60" cy="60" r="12"/></svg><div class="dc"><b>${center}</b></div><ul>${items.map((x) => `<li><i style="background:${x[1]}"></i>${x[2]}<b>${x[0]}%</b></li>`).join('')}</ul></div>`
+  }
+  const radar = (axes, a, b) => {
+    const n = axes.length, pt = (v, i) => { const t = -Math.PI / 2 + (i / n) * 2 * Math.PI; return [60 + Math.cos(t) * 44 * v, 60 + Math.sin(t) * 44 * v] }
+    const poly = (vals) => vals.map((v, i) => pt(v / 100, i).map((q) => q.toFixed(1)).join(' ')).join(' ')
+    return `<div class="radar"><svg viewBox="0 0 120 120" aria-hidden="true">${[0.25, 0.5, 0.75, 1].map((k) => `<polygon class="rg" points="${poly(axes.map(() => k * 100))}"/>`).join('')}${axes.map((_, i) => { const q = pt(1, i); return `<line class="rg" x1="60" y1="60" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}"/>` }).join('')}<polygon class="rb" points="${poly(b)}"/><polygon class="ra" points="${poly(a)}"/>${a.map((v, i) => { const q = pt(v / 100, i); return `<circle class="rd" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.4" style="--i:${i}"/>` }).join('')}</svg>${axes.map((t, i) => { const q = pt(1.24, i); return `<span style="left:${(q[0] / 1.2).toFixed(1)}%;top:${(q[1] / 1.2).toFixed(1)}%">${t}</span>` }).join('')}</div>`
+  }
   const heat = (rows, cols, seed) => { let s = seed, out = ''; for (let r = 0; r < rows.length; r++) { out += `<span class="hl">${rows[r]}</span>`; for (let c = 0; c < cols; c++) { s = (s * 9301 + 49297) % 233280; const o = 0.12 + 0.88 * Math.pow(s / 233280, 1.4); out += `<i style="--o:${o.toFixed(2)};--i:${r * cols + c}"></i>` } } return `<div class="heat" style="--cols:${cols}">${out}</div>` }
   const count = (el) => $$('[data-n]', el).forEach((n) => { const to = Number(n.dataset.n), d = Number(n.dataset.d || 0); tween(1000, (p) => { n.textContent = fmt(to * p, d) }) })
   const kpis = (list) => `<div class="okpis">${list.map((x, i) => `<div class="okpi" style="--i:${i}"><span>${x[k()]}</span><b>${x[6] || ''}<span data-n="${x[2]}" data-d="${x[3]}">0</span>${x[4] || ''}</b><em class="${x[7] ? 'warn' : ''}">${Array.isArray(x[5]) ? x[5][k()] : x[5]}</em>${spark(x[8], x[7] ? C.h : i % 2 ? C.v : C.c)}</div>`).join('')}</div>`
@@ -73,7 +77,8 @@
         el.innerHTML = `<div class="ogrid g-31">${box(L('本週機台排程', 'Machine schedule · this week'), `<div class="gantt"><div class="gh"><span></span>${days.map((d) => `<span>${d}</span>`).join('')}</div>${jobs.map((r, ri) => `<div class="gr"><b>${r[0]}</b><div class="gt">${r[1].map((j, ji) => `<i class="${j[4] ? 'warn' : ''}" style="left:${j[0]}%;width:${j[1]}%;--c:${j[3]};--i:${ri * 2 + ji}">${j[2]}</i>`).join('')}</div></div>`).join('')}<div class="now"><span>${L('現在', 'NOW')}</span></div></div>`)}
           <div class="ostack">${box(L('今日產線指標', 'Line metrics today'), `<div class="gauges">${gauge(78, 'OEE', C.b)}${gauge(98.2, L('良率', 'Yield'), C.o)}${gauge(82, L('稼動率', 'Utilisation'), C.v)}</div>`)}
           <div class="oai"><span class="ai-dot"></span><p><b>${L('AI 排程建議', 'AI scheduling note')}</b>${L('M3 的保養與 SO-1287 相鄰，若 SO-1287 提前半天開工，可多留一天緩衝。', 'Service on M3 sits next to SO-1287. Starting SO-1287 half a day earlier keeps one day of buffer.')}</p><button type="button" class="obtn" tabindex="-1">${L('套用建議', 'Apply')}</button></div></div></div>
-          ${box(L('各站在製數量', 'Work in progress by station'), `<div class="wip">${[[L('備料', 'Prep'), 42], [L('加工', 'Machining'), 88], [L('表面處理', 'Finishing'), 36], [L('組裝', 'Assembly'), 64], [L('檢驗', 'Inspection'), 28], [L('包裝', 'Packing'), 51]].map((s, i) => `<div style="--i:${i}"><span>${s[0]}</span><i style="--w:${s[1]}%"></i><b>${s[1]}</b></div>`).join('')}</div>`)}`
+          <div class="ogrid g-11">${box(L('各站產能負載', 'Load by station'), rbar([[L('加工', 'Machining'), 88, C.c], [L('組裝', 'Assembly'), 64, C.b], [L('包裝', 'Packing'), 51, C.v], [L('備料', 'Prep'), 42, C.o], [L('表面處理', 'Finishing'), 36, C.h]], '56%', L('平均負載', 'avg. load')))}
+            ${box(L('今日每小時產出｜實際與計畫', 'Hourly output today · actual vs plan'), area([38, 52, 61, 58, 66, 72, 69, 78], [50, 55, 60, 62, 64, 66, 68, 70], ['08', '10', '12', '14', '16']) + `<div class="lg"><span><i style="background:var(--g2)"></i>${L('實際', 'Actual')}</span><span><i class="dash"></i>${L('計畫', 'Plan')}</span></div>`)}</div>`
         T(() => { const b = $('.obtn', el); if (b) { b.classList.add('done'); b.textContent = L('已套用', 'Applied') } }, 5200)
       } },
       { id: 'inventory', n: ['庫存預測', 'Inventory'], i: 'boxes', dur: 9000, draw(el) {
@@ -89,8 +94,10 @@
         const cf = [[64, 52], [72, 60], [58, 63], [80, 61], [76, 58], [91, 66]], mo = ['6', '7', '8', '9', '10', '11'].map((m) => (isEn() ? 'M' + m : m + ' 月'))
         el.innerHTML = kpis([['應收帳款', 'Receivables', 3.86, 2, 'M', ['本月', 'this month'], 'NT$ ', 0, [3.2, 3.4, 3.1, 3.6, 3.9, 3.86]], ['平均收款天數', 'Days to collect', 41, 0, '', '-3', '', 0, [48, 47, 45, 44, 43, 41]], ['逾期帳款', 'Overdue', 2, 0, '', ['筆', 'items'], '', 1, [5, 4, 4, 3, 3, 2]], ['毛利率', 'Gross margin', 27.4, 1, '%', '+0.6', '', 0, [25, 25.6, 26, 26.4, 26.8, 27.4]]])
           + `<div class="ogrid g-21">${box(L('現金流入與流出｜近 6 個月', 'Cash in and out · 6 months'), `<div class="cf">${cf.map((c, i) => `<div style="--i:${i}"><div><i class="in" style="--h:${c[0]}"></i><i class="out" style="--h:${c[1]}"></i></div><span>${mo[i]}</span></div>`).join('')}</div><div class="lg"><span><i style="background:var(--g1)"></i>${L('流入', 'In')}</span><span><i style="background:var(--g3)"></i>${L('流出', 'Out')}</span></div>`)}
-            ${box(L('應收帳齡', 'Receivables ageing'), donut([[62, C.c, L('未到期', 'Not due')], [22, C.b, L('1–30 天', '1–30 days')], [11, C.v, L('31–60 天', '31–60 days')], [5, C.h, L('60 天以上', '60+ days')]], '3.86M', 'NT$'))}</div>
-          ${box(L('帳款追蹤', 'Receivables follow-up'), `<table class="otab"><thead><tr><th>${L('客戶', 'Client')}</th><th>${L('金額', 'Amount')}</th><th>${L('到期', 'Due')}</th><th>${L('AI 處理', 'AI action')}</th></tr></thead><tbody>${[[L('客戶 B', 'Client B'), 'NT$ 420,000', L('逾期 12 天', '12 days overdue'), L('提醒信已擬好', 'Reminder drafted'), 1], [L('客戶 E', 'Client E'), 'NT$ 186,000', L('逾期 5 天', '5 days overdue'), L('提醒信已擬好', 'Reminder drafted'), 1], [L('客戶 A', 'Client A'), 'NT$ 760,000', L('本週到期', 'Due this week'), L('已排提醒', 'Reminder scheduled')], [L('客戶 D', 'Client D'), 'NT$ 255,000', L('已入帳', 'Received'), L('已沖帳', 'Reconciled')]].map((r, i) => `<tr style="--i:${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><small class="${r[4] ? 'warn' : ''}">${r[3]}</small></td></tr>`).join('')}</tbody></table>`)}`
+            ${box(L('應收帳齡', 'Receivables ageing'), polar([[62, C.c, L('未到期', 'Not due')], [22, C.b, L('1–30 天', '1–30 days')], [11, C.v, L('31–60 天', '31–60 days')], [5, C.h, L('60 天以上', '60+ days')]], 'NT$'))}</div>
+          <div class="ogrid g-21">
+          ${box(L('帳款追蹤', 'Receivables follow-up'), `<table class="otab"><thead><tr><th>${L('客戶', 'Client')}</th><th>${L('金額', 'Amount')}</th><th>${L('到期', 'Due')}</th><th>${L('AI 處理', 'AI action')}</th></tr></thead><tbody>${[[L('客戶 B', 'Client B'), 'NT$ 420,000', L('逾期 12 天', '12 days overdue'), L('提醒信已擬好', 'Reminder drafted'), 1], [L('客戶 E', 'Client E'), 'NT$ 186,000', L('逾期 5 天', '5 days overdue'), L('提醒信已擬好', 'Reminder drafted'), 1], [L('客戶 A', 'Client A'), 'NT$ 760,000', L('本週到期', 'Due this week'), L('已排提醒', 'Reminder scheduled')], [L('客戶 D', 'Client D'), 'NT$ 255,000', L('已入帳', 'Received'), L('已沖帳', 'Reconciled')]].map((r, i) => `<tr style="--i:${i}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td><small class="${r[4] ? 'warn' : ''}">${r[3]}</small></td></tr>`).join('')}</tbody></table>`)}
+            ${box(L('財務體質｜今年與去年', 'Financial health · this year vs last'), radar([L('獲利', 'Profit'), L('現金', 'Cash'), L('收款', 'Collection'), L('周轉', 'Turnover'), L('負債', 'Leverage')], [82, 74, 68, 77, 86], [70, 62, 55, 66, 80]) + `<div class="lg"><span><i style="background:var(--g1)"></i>${L('今年', 'This year')}</span><span><i style="background:var(--g3)"></i>${L('去年', 'Last year')}</span></div>`)}</div>`
       } },
       { id: 'assistant', n: ['AI 助理', 'AI assistant'], i: 'chat', dur: 0, draw(el, tk) {
         const QA = [
@@ -181,107 +188,26 @@
     if (reduce) { started = true; show(0) }
   }
 
-  // ---------- 導入五階段 ----------
-  const st = $('#stages')
-  if (st && D.STAGES) {
-    const ART = [
-      '<svg viewBox="0 0 220 150"><g class="a-rows"><rect x="16" y="20" width="188" height="30" rx="8"/><rect x="16" y="60" width="188" height="30" rx="8"/><rect x="16" y="100" width="188" height="30" rx="8"/></g><g class="a-bars"><rect x="58" y="31" width="120" height="8" rx="4"/><rect x="58" y="71" width="92" height="8" rx="4"/><rect x="58" y="111" width="64" height="8" rx="4"/></g><g class="a-chk"><path d="M28 35l5 5 9-10"/><path d="M28 75l5 5 9-10"/><path d="M28 115l5 5 9-10"/></g></svg>',
-      '<svg viewBox="0 0 220 150"><g class="a-link"><path pathLength="1" d="M52 35h40v40h36M128 75h36V35M128 75v40h40"/></g><g class="a-node"><rect x="14" y="22" width="40" height="26" rx="7"/><rect x="90" y="62" width="40" height="26" rx="7"/><rect x="164" y="22" width="40" height="26" rx="7"/><rect x="164" y="102" width="40" height="26" rx="7"/><rect x="14" y="102" width="40" height="26" rx="7" class="dim"/></g><circle class="a-run" r="4"><animateMotion dur="3.2s" repeatCount="indefinite" path="M52 35h40v40h36h36V35"/></circle></svg>',
-      '<svg viewBox="0 0 220 150"><g class="a-grid"><path d="M16 126h188M16 90h188M16 54h188"/></g><g class="a-col"><rect x="30" y="58" width="26" height="68" rx="5" class="dim"/><rect x="68" y="76" width="26" height="50" rx="5"/><rect x="118" y="46" width="26" height="80" rx="5" class="dim"/><rect x="156" y="88" width="26" height="38" rx="5"/></g><path class="a-trend" pathLength="1" d="M24 112C70 104 96 70 130 58S180 30 200 22"/><circle class="a-dot" cx="200" cy="22" r="5"/></svg>',
-      '<svg viewBox="0 0 220 150"><g class="a-rows"><rect x="16" y="18" width="188" height="24" rx="7"/><rect x="16" y="50" width="188" height="24" rx="7"/><rect x="16" y="82" width="188" height="24" rx="7"/><rect x="16" y="114" width="188" height="24" rx="7"/></g><g class="a-av"><circle cx="32" cy="30" r="7"/><circle cx="32" cy="62" r="7"/><circle cx="32" cy="94" r="7"/><circle cx="32" cy="126" r="7"/></g><g class="a-prog"><rect x="50" y="26" width="140" height="8" rx="4"/><rect x="50" y="58" width="112" height="8" rx="4"/><rect x="50" y="90" width="84" height="8" rx="4"/><rect x="50" y="122" width="52" height="8" rx="4"/></g></svg>',
-      '<svg viewBox="0 0 220 150"><circle class="a-ring" cx="110" cy="75" r="54"/><circle class="a-arc" cx="110" cy="75" r="54" pathLength="100"/><g class="a-orb"><circle cx="110" cy="21" r="6"/><circle cx="164" cy="75" r="6"/><circle cx="110" cy="129" r="6"/><circle cx="56" cy="75" r="6"/></g><path class="a-shield" d="M110 46l24 9v18c0 16-10 26-24 32-14-6-24-16-24-32V55z"/><path class="a-tick" d="M99 75l8 8 15-17"/></svg>',
-    ]
+  // ---------- 導入五階段：一張動畫說一個階段 ----------
+  const st = $('#stages'), sl = $('#stg-list')
+  if (st && sl && D.STAGES) {
+    const FX = ['target', 'mapping', 'pilot', 'scale', 'loop'], cv = $('.stg-vis canvas', st), no = $('#stg-no')
     let cur = 0, hold = false, seen = false, tm = 0
+    const short = (d) => d.split(/(?<=[。.])\s*/)[0]
     const draw = () => {
-      st.innerHTML = D.STAGES.map((s, i) => { const x = s[isEn() ? 'en' : 'zh']; return `<div class="stage${i === cur ? ' on' : ''}" data-i="${i}" role="button" tabindex="0" aria-expanded="${i === cur}" style="--i:${i}"><span class="sbar"></span><div class="s-head"><small>STAGE ${String(i + 1).padStart(2, '0')}</small><h3>${x[0]}</h3></div><div class="s-body"><p>${x[1]}</p><div class="s-out"><div><h4>${L('本階段產出', 'Deliverables')}</h4><ul>${x[2].map((o) => `<li>${o}</li>`).join('')}</ul></div><div class="s-art" aria-hidden="true">${ART[i]}</div></div></div></div>` }).join('')
+      sl.innerHTML = D.STAGES.map((s, i) => { const x = s[isEn() ? 'en' : 'zh']; return `<button type="button" class="stg-tab${i === cur ? ' on' : ''}" data-i="${i}" aria-expanded="${i === cur}"><span class="sb" aria-hidden="true"></span><small>${L('階段', 'STAGE')} ${i + 1}</small><b>${esc(x[0])}</b><span class="sx"><span class="sxi"><span class="sd">${esc(short(x[1]))}</span><span class="chips">${x[2].map((o) => `<span class="tag">${esc(o)}</span>`).join('')}</span></span></span></button>` }).join('')
     }
-    const pick = (i) => { cur = (i + D.STAGES.length) % D.STAGES.length; $$('.stage', st).forEach((el, n) => { el.classList.toggle('on', n === cur); el.setAttribute('aria-expanded', String(n === cur)) }); clearTimeout(tm); if (!hold && !reduce) tm = setTimeout(tick, 5600) }
     const tick = () => { if (seen && !document.hidden && !hold) pick(cur + 1); else tm = setTimeout(tick, 900) }
-    st.addEventListener('click', (e) => { const s = e.target.closest('.stage'); if (s) { hold = true; st.classList.add('hold'); pick(Number(s.dataset.i)) } })
-    st.addEventListener('keydown', (e) => { const s = e.target.closest('.stage'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); hold = true; st.classList.add('hold'); pick(Number(s.dataset.i)) } })
-    st.addEventListener('pointerover', (e) => { const s = e.target.closest('.stage'); if (s && matchMedia('(hover: hover)').matches && Number(s.dataset.i) !== cur) pick(Number(s.dataset.i)) })
-    new IntersectionObserver((es) => { seen = es[0].isIntersecting; st.classList.toggle('seen', seen) }, { threshold: 0.3 }).observe(st)
-    renderers.push(draw); draw(); pick(0)
-  }
-
-  // ---------- 產業動態畫面 ----------
-  const cvs = $$('canvas[data-scene]')
-  if (cvs.length) {
-    const COL = { c: '#22d3ee', b: '#4f8cff', v: '#9b7bff', o: '#34d399', h: '#ffb020', l: 'rgba(148,178,230,.22)' }
-    const rnd = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) }
-    const rr = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, r) : c.rect(x, y, w, h) }
-    const bg = (c, w, h, a, b) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,150,210,.07)'; c.lineWidth = 1; for (let x = 0; x < w; x += 28) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke() } for (let y = 0; y < h; y += 28) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke() } }
-    const SC = {
-      mfg(c, w, h, t) {
-        bg(c, w, h, '#06101f', '#0a0a1c')
-        const H = h * 0.62
-        for (let r = 0; r < 3; r++) {
-          const y = H * (0.24 + r * 0.3), sp = 34 + r * 12, gx = w * (0.38 + r * 0.14)
-          c.strokeStyle = COL.l; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, y + 15); c.lineTo(w, y + 15); c.stroke()
-          c.setLineDash([3, 9]); c.lineDashOffset = -t * sp; c.beginPath(); c.moveTo(0, y + 20); c.lineTo(w, y + 20); c.stroke(); c.setLineDash([])
-          for (let i = 0; i < 6; i++) {
-            const span = w + 60, x = ((i * span) / 6 + t * sp + r * 40) % span - 30, done = x > gx, bad = (Math.floor((i * span / 6 + t * sp + r * 40) / span) * 7 + i + r) % 9 === 0
-            const col = !done ? COL.b : bad ? COL.h : COL.o
-            c.fillStyle = col + '2e'; c.strokeStyle = col; c.lineWidth = 1.5; rr(c, x - 11, y - 9, 22, 22, 5); c.fill(); c.stroke()
-            if (done && bad) { const p = (t * 1.6 + i) % 1; c.globalAlpha = 1 - p; c.beginPath(); c.arc(x, y + 2, 14 + p * 14, 0, 7); c.stroke(); c.globalAlpha = 1 }
-          }
-          const hit = 1 - Math.min(1, ((t * sp + r * 40) % ((w + 60) / 6)) / 26)
-          c.strokeStyle = COL.c; c.lineWidth = 2; c.globalAlpha = 0.5 + hit * 0.5; c.shadowColor = COL.c; c.shadowBlur = 14 * hit
-          c.beginPath(); c.moveTo(gx - 16, y + 16); c.lineTo(gx - 16, y - 20); c.lineTo(gx + 16, y - 20); c.lineTo(gx + 16, y + 16); c.stroke()
-          c.fillStyle = COL.c; c.fillRect(gx - 16, y - 22 + (t * 46 % 36), 32, 2); c.shadowBlur = 0; c.globalAlpha = 1
-        }
-        const ax = w * 0.16, ay = H * 0.98, a1 = -1.2 + Math.sin(t * 1.3) * 0.35, a2 = a1 + 1.3 + Math.sin(t * 1.9) * 0.4, l = Math.min(w, h) * 0.2
-        const ex = ax + Math.cos(a1) * l, ey = ay + Math.sin(a1) * l, fx = ex + Math.cos(a2) * l * 0.8, fy = ey + Math.sin(a2) * l * 0.8
-        c.strokeStyle = COL.v; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, ay); c.lineTo(ex, ey); c.lineTo(fx, fy); c.stroke()
-        c.fillStyle = '#0a0f1f'; c.strokeStyle = COL.c; c.lineWidth = 2;[[ax, ay, 7], [ex, ey, 5], [fx, fy, 4]].forEach(([x, y, r]) => { c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.stroke() })
-      },
-      log(c, w, h, t) {
-        bg(c, w, h, '#061322', '#0b0a1e')
-        const H = h * 0.66, hubs = Array.from({ length: 7 }, (_, i) => [w * (0.12 + rnd(i + 1) * 0.76), H * (0.1 + rnd(i + 9) * 0.82)])
-        const links = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0], [1, 4], [2, 5], [0, 3]]
-        links.forEach(([a, b], i) => {
-          const A = hubs[a], B = hubs[b], mx = (A[0] + B[0]) / 2 + (rnd(i + 20) - 0.5) * 70, my = (A[1] + B[1]) / 2 - 30 - rnd(i + 30) * 40
-          c.strokeStyle = COL.l; c.lineWidth = 1; c.setLineDash([2, 5]); c.beginPath(); c.moveTo(A[0], A[1]); c.quadraticCurveTo(mx, my, B[0], B[1]); c.stroke(); c.setLineDash([])
-          const p = (t * (0.12 + rnd(i + 40) * 0.1) + rnd(i + 50)) % 1, col = [COL.c, COL.b, COL.v][i % 3]
-          for (let s = 0; s < 14; s++) { const q = p - s * 0.012; if (q < 0) break; const u = 1 - q, x = u * u * A[0] + 2 * u * q * mx + q * q * B[0], y = u * u * A[1] + 2 * u * q * my + q * q * B[1]; c.globalAlpha = (1 - s / 14) * 0.9; c.fillStyle = col; c.beginPath(); c.arc(x, y, s ? 1.6 : 3.4, 0, 7); c.fill() }
-          c.globalAlpha = 1
-        })
-        hubs.forEach((p, i) => { const pu = (t * 0.6 + rnd(i + 60)) % 1; c.strokeStyle = COL.c; c.lineWidth = 1.2; c.globalAlpha = 1 - pu; c.beginPath(); c.arc(p[0], p[1], 6 + pu * 18, 0, 7); c.stroke(); c.globalAlpha = 1; c.fillStyle = '#081425'; c.strokeStyle = i % 3 ? COL.b : COL.o; c.lineWidth = 2; rr(c, p[0] - 6, p[1] - 6, 12, 12, 3); c.fill(); c.stroke() })
-      },
-      ret(c, w, h, t) {
-        bg(c, w, h, '#0a0f24', '#120a22')
-        const H = h * 0.64, cols = 4, rows = 3, gw = w * 0.84, s = Math.min(gw / cols, (H * 0.56) / rows), ox = (w - s * cols) / 2, oy = H * 0.4
-        const N = 46; c.beginPath()
-        for (let i = 0; i < N; i++) { const v = 0.5 + 0.28 * Math.sin(i * 0.5 + t * 1.2) + 0.16 * Math.sin(i * 1.3 - t * 0.8) + i / N * 0.25, x = w * 0.08 + (i / (N - 1)) * w * 0.84, y = H * 0.34 - v * H * 0.24; i ? c.lineTo(x, y) : c.moveTo(x, y) }
-        c.strokeStyle = COL.c; c.lineWidth = 2; c.shadowColor = COL.c; c.shadowBlur = 10; c.stroke(); c.shadowBlur = 0
-        for (let i = 0; i < cols * rows; i++) {
-          const x = ox + (i % cols) * s, y = oy + Math.floor(i / cols) * s, ph = (t * 0.45 + rnd(i + 3) * 5) % 2.4, pop = ph < 1 ? 1 - ph : 0, col = [COL.b, COL.v, COL.c][i % 3]
-          c.fillStyle = col + (pop > 0 ? '55' : '14'); c.strokeStyle = col; c.globalAlpha = 0.45 + pop * 0.55; c.lineWidth = 1.4; rr(c, x + 5, y + 5, s - 10, s - 10, 8); c.fill(); c.stroke()
-          if (pop > 0) { c.globalAlpha = pop; c.fillStyle = COL.o; c.font = '700 13px ui-monospace, Menlo, monospace'; c.textAlign = 'center'; c.fillText('+1', x + s / 2, y + s / 2 - (1 - pop) * 26) }
-          c.globalAlpha = 1
-        }
-      },
-      pro(c, w, h, t) {
-        bg(c, w, h, '#07122a', '#0d0a20')
-        const H = h * 0.66, pw = w * 0.5, ph = H * 0.8, px = w * 0.1, py = H * 0.1, scan = (t * 0.28) % 1.25
-        for (let d = 2; d >= 0; d--) { c.fillStyle = `rgba(14,24,48,${0.9 - d * 0.2})`; c.strokeStyle = 'rgba(140,170,230,.35)'; c.lineWidth = 1.2; rr(c, px + d * 9, py - d * 7, pw, ph, 8); c.fill(); c.stroke() }
-        for (let i = 0; i < 9; i++) {
-          const y = py + 22 + i * (ph - 40) / 9, lw = pw * (0.5 + rnd(i + 2) * 0.38), passed = scan > (y - py) / ph, hl = i % 3 === 1
-          c.fillStyle = passed && hl ? COL.c : 'rgba(150,175,225,.3)'; c.globalAlpha = passed ? 1 : 0.6; rr(c, px + 14, y, lw, 5, 2.5); c.fill(); c.globalAlpha = 1
-          if (passed && hl) { const tx = w * 0.7, ty = py + 10 + (i / 9) * ph; c.strokeStyle = COL.c + '88'; c.lineWidth = 1; c.beginPath(); c.moveTo(px + 14 + lw, y + 2.5); c.lineTo(tx - 6, ty + 9); c.stroke(); c.fillStyle = COL.c + '22'; c.strokeStyle = COL.c; rr(c, tx, ty, w * 0.22, 18, 9); c.fill(); c.stroke(); c.fillStyle = COL.c; rr(c, tx + 8, ty + 7, w * 0.12, 4, 2); c.fill() }
-        }
-        if (scan < 1) { const y = py + scan * ph; const g = c.createLinearGradient(0, y - 26, 0, y); g.addColorStop(0, 'rgba(34,211,238,0)'); g.addColorStop(1, 'rgba(34,211,238,.28)'); c.fillStyle = g; c.fillRect(px, y - 26, pw, 26); c.fillStyle = COL.c; c.shadowColor = COL.c; c.shadowBlur = 12; c.fillRect(px - 4, y, pw + 8, 2); c.shadowBlur = 0 }
-      },
+    function pick(i) {
+      cur = (i + D.STAGES.length) % D.STAGES.length
+      $$('.stg-tab', sl).forEach((el, n) => { el.classList.toggle('on', n === cur); el.setAttribute('aria-expanded', String(n === cur)) })
+      if (no) no.textContent = String(cur + 1).padStart(2, '0')
+      if (window.LGXFX) window.LGXFX.swap(cv, FX[cur]); else cv.dataset.fx = FX[cur]
+      st.classList.remove('run'); void st.offsetWidth; st.classList.add('run')
+      clearTimeout(tm); if (!hold && !reduce) tm = setTimeout(tick, 6400)
     }
-    const live = new Set()
-    const fit = (cv) => { const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cv._w = r.width; cv._h = r.height; cv._d = d }
-    const paint = (cv, t) => { const c = cv.getContext('2d'); c.setTransform(cv._d, 0, 0, cv._d, 0, 0); SC[cv.dataset.scene]?.(c, cv._w, cv._h, t) }
-    let run = false
-    const loop = (ms) => { if (!live.size || document.hidden) { run = false; return } live.forEach((cv) => paint(cv, ms / 1000)); requestAnimationFrame(loop) }
-    const kick = () => { if (!run && live.size && !document.hidden && !reduce) { run = true; requestAnimationFrame(loop) } }
-    const cio = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target))); kick() })
-    cvs.forEach((cv) => { fit(cv); paint(cv, 3.3); cio.observe(cv) })
-    document.addEventListener('visibilitychange', kick)
-    if ('ResizeObserver' in window) { const ro = new ResizeObserver((es) => es.forEach((e) => { fit(e.target); paint(e.target, 3.3) })); cvs.forEach((cv) => ro.observe(cv)) }
+    sl.addEventListener('click', (e) => { const b = e.target.closest('.stg-tab'); if (b) { hold = true; st.classList.add('hold'); pick(Number(b.dataset.i)) } })
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting }, { threshold: 0.3 }).observe(st)
+    renderers.push(() => { draw(); pick(cur) }); draw(); pick(0)
   }
 })()

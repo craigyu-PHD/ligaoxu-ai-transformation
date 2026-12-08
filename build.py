@@ -6,6 +6,7 @@
 - 圖示寫成 {{i:名稱}}，會把 src/icons/名稱.svg（Lucide，ISC 授權）直接嵌進頁面。
 只用 Python 標準函式庫。
 """
+import hashlib
 import html
 import re
 from pathlib import Path
@@ -124,9 +125,19 @@ def layout(name: str, body: str) -> str:
 <script src="assets/js/data.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/showcase.js"></script>
+<script type="importmap">{{"imports":{{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/","fx-scenes":"./assets/js/fx-scenes.js"}}}}</script>
+<script type="module" src="assets/js/fx.js"></script>
 </body>
 </html>
 """
+
+
+def bust(page: str) -> str:
+    """樣式與程式加上內容雜湊，改版後瀏覽器不會沿用舊檔。"""
+    def rep(m):
+        f = OUT / m.group(1)
+        return f'{m.group(1)}?v={hashlib.sha1(f.read_bytes()).hexdigest()[:8]}"' if f.exists() else m.group(0)
+    return re.sub(r'(assets/(?:css|js)/[\w-]+\.(?:css|js))"', rep, page)
 
 
 def main() -> None:
@@ -135,7 +146,7 @@ def main() -> None:
         left = re.findall(r"\[\[|\]\]|\{\{", i18n(body))
         if left:
             raise SystemExit(f"{name}.html 有未成對的標記：{left[:3]}")
-        (OUT / f"{name}.html").write_text(layout(name, body), encoding="utf-8")
+        (OUT / f"{name}.html").write_text(bust(layout(name, body)), encoding="utf-8")
         print("已產生", f"docs/{name}.html")
     fav = LOGO
     for k, v in {"var(--g1)": "#22d3ee", "var(--g2)": "#3b82f6", "var(--g3)": "#8b5cf6", "var(--ink)": "#8fa3bf", "var(--bg)": "#0b1220", "var(--hot)": "#ffb020"}.items():

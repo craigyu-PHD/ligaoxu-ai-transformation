@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=4dccb612">
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content">跳到主要內容</span></a>
@@ -41,43 +41,119 @@
   </div></div>
 </div>
 <main id="main">
-<section class="hero">
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="gridbg" aria-hidden="true"></div>
+<section class="hero hx" id="hx" aria-roledescription="carousel" aria-label="理高緒服務重點輪播" data-en-label="Highlights carousel">
+  <canvas class="hx-gl" aria-hidden="true"></canvas>
+  <div class="hx-labels" aria-hidden="true">
+    <span class="hx-lab" data-tip="自動讀取訂單信件與報價單，整理成系統可以直接使用的資料。" data-tip-en="Reads order emails and quotations and turns them into data your system can use."><span data-en="Orders">訂單</span></span>
+    <span class="hx-lab" data-tip="依歷史出貨量預估安全庫存，快缺貨之前先提醒。" data-tip-en="Estimates safety stock from past shipments and warns before items run short."><span data-en="Inventory">庫存</span></span>
+    <span class="hx-lab" data-tip="把排程、機台與工單資料串起來，交期一有變動就看得到。" data-tip-en="Links schedules, machines and work orders so delivery changes are visible at once."><span data-en="Production">生產</span></span>
+    <span class="hx-lab" data-tip="比對歷次報價與交期，協助判斷向誰買、何時下單。" data-tip-en="Compares past quotes and lead times to help decide who to buy from and when."><span data-en="Purchasing">採購</span></span>
+    <span class="hx-lab" data-tip="發票與單據自動辨識、對帳，月結不必再逐筆人工核對。" data-tip-en="Recognises and reconciles invoices so month-end no longer means checking line by line."><span data-en="Finance">財務</span></span>
+    <span class="hx-lab" data-tip="常見問題由 AI 先擬好回覆，同仁確認後再送出。" data-tip-en="AI drafts replies to common questions; your staff confirm before sending."><span data-en="Service">客服</span></span>
+    <span class="hx-lab" data-tip="新人查規章、問流程，有內部知識助理可以隨時發問。" data-tip-en="New staff ask an internal knowledge assistant about rules and procedures."><span data-en="HR">人資</span></span>
+    <span class="hx-lab" data-tip="拜訪紀錄自動整理成客戶摘要，該跟進的事不漏接。" data-tip-en="Visit notes become customer summaries so no follow-up is missed."><span data-en="Sales">業務</span></span>
+  </div>
   <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <span class="pill"><b>ERP × AI</b><span data-en="Transformation advisers for SMEs">中小企業的轉型顧問</span></span>
-        <h1>
-          <span class="line"><span data-en="Make ERP and AI">讓 ERP 與 AI</span></span>
-          <span class="line"><span data-en="your company&#x27;s">成為中小企業的</span></span>
-          <span class="line"><span class="rot"><span data-en="daily strength">日常戰力</span><span data-en="steady backbone">營運底氣</span><span data-en="growth engine">成長引擎</span></span></span>
-        </h1>
-        <p class="lead"><span data-en="Ligaoxu Management Consulting starts from your business numbers. We help you put ERP in order and put AI to work: understand processes and data first, choose the right tools next, and deliver visible results step by step.">理高緒管理顧問從經營數字出發，協助企業把 ERP 整理好、把 AI 用起來。先看清流程與資料，再選對工具，一步一步做出看得見的成果。</span></p>
-        <div class="cta-row">
-          <a class="btn" href="assessment.html"><span data-en="3-minute readiness check">三分鐘自評準備度</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
-          <a class="btn ghost" href="#demo"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /> </svg><span data-en="See the live demo">看互動展示</span></a>
-        </div>
-        <div class="hero-meta">
-          <span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span data-en="No product ties">不綁特定產品</span></span>
-          <span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span data-en="Pilot first, then scale">先試行，再擴大</span></span>
-          <span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span data-en="People stay in charge">由人把關每一步</span></span>
-        </div>
+    <div class="hx-main">
+      <div class="hx-slides">
+        <article class="hx-slide on" data-f="core" aria-roledescription="slide" aria-label="1 / 10">
+          <span class="hx-k"><b>ERP × AI</b><span data-en="Transformation advisers for SMEs">中小企業的轉型顧問</span></span>
+          <h1>
+            <span class="line"><span data-en="Make ERP and AI">讓 ERP 與 AI</span></span>
+            <span class="line"><span data-en="your company&#x27;s">成為中小企業的</span></span>
+            <span class="line"><span class="rot"><span data-en="daily strength">日常戰力</span><span data-en="steady backbone">營運底氣</span><span data-en="growth engine">成長引擎</span></span></span>
+          </h1>
+          <p class="lead"><span data-en="Ligaoxu Management Consulting starts from your business numbers. We help you put ERP in order and put AI to work: understand processes and data first, choose the right tools next, and deliver visible results step by step.">理高緒管理顧問從經營數字出發，協助企業把 ERP 整理好、把 AI 用起來。先看清流程與資料，再選對工具，一步一步做出看得見的成果。</span></p>
+          <div class="cta-row">
+            <a class="btn" href="assessment.html"><span data-en="3-minute readiness check">三分鐘自評準備度</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+            <a class="btn ghost" href="#demo"><span data-en="Watch the demo">看自動演示</span></a>
+          </div>
+          <ul class="hx-meta"><li><span data-en="No product ties">不綁特定產品</span></li><li><span data-en="Pilot first, then scale">先試行，再擴大</span></li><li><span data-en="People stay in charge">由人把關每一步</span></li></ul>
+        </article>
+        <article class="hx-slide" data-f="scan" aria-roledescription="slide" aria-label="2 / 10">
+          <span class="hx-k"><b>02</b><span data-en="READINESS REVIEW">轉型健檢</span></span>
+          <h2 class="hx-t"><span data-en="See where you stand&lt;br&gt;before deciding what comes first">先看清現況，<br>再決定先做什麼</span></h2>
+          <p class="lead"><span data-en="We review strategy, process, data, people and governance, find the most time-consuming and error-prone steps, and rank what to improve first.">從策略、流程、資料、人才與治理五個面向檢視公司，找出最花時間、最常出錯的環節，排出改善的優先順序。</span></p>
+          <ul class="hx-out"><li><span data-en="Review report">健檢報告</span></li><li><span data-en="Priority list">優先題目清單</span></li><li><span data-en="Suggested route">建議路線</span></li></ul>
+          <a class="link" href="services.html#s1"><span data-en="About the readiness review">了解轉型健檢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="plan" aria-roledescription="slide" aria-label="3 / 10">
+          <span class="hx-k"><b>03</b><span data-en="MAPPING &amp; ROADMAP">流程盤點與轉型藍圖</span></span>
+          <h2 class="hx-t"><span data-en="Lay out the processes,&lt;br&gt;then set a phased route">把流程攤開，<br>排出分階段的路線</span></h2>
+          <p class="lead"><span data-en="Decide what the system handles, what AI assists and what people must judge, then sequence the rollout.">分清楚哪些交給系統、哪些讓 AI 協助、哪些必須由人判斷，再排定導入順序。</span></p>
+          <ul class="hx-out"><li><span data-en="Process maps">作業流程圖</span></li><li><span data-en="Data inventory">資料盤點表</span></li><li><span data-en="Phased roadmap">分階段藍圖</span></li></ul>
+          <a class="link" href="services.html#s2"><span data-en="About process mapping">了解流程盤點</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="erp" aria-roledescription="slide" aria-label="4 / 10">
+          <span class="hx-k"><b>04</b><span data-en="ERP &amp; INTEGRATION">ERP 與系統整合</span></span>
+          <h2 class="hx-t"><span data-en="ERP is the foundation&lt;br&gt;of operating data">ERP 是營運資料的地基</span></h2>
+          <p class="lead"><span data-en="Orders, stock, production and accounts on one foundation, so data connects. We stand on your side through assessment, selection, implementation and acceptance.">訂單、庫存、生產、帳務放在同一個地基上，資料才能彼此相通。我們站在企業這一邊，協助評估、選型、導入與驗收。</span></p>
+          <ul class="hx-out"><li><span data-en="System assessment">系統現況評估</span></li><li><span data-en="Requirements">需求規格書</span></li><li><span data-en="Option comparison">方案比較表</span></li><li><span data-en="Acceptance checklist">驗收清單</span></li></ul>
+          <a class="link" href="services.html#s3"><span data-en="About ERP &amp; integration">了解 ERP 與系統整合</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="knot" aria-roledescription="slide" aria-label="5 / 10">
+          <span class="hx-k"><b>05</b><span data-en="AI ADOPTION">AI 應用導入</span></span>
+          <h2 class="hx-t"><span data-en="Pilot small,&lt;br&gt;prove it with numbers">先小規模試行，<br>用數字確認有效</span></h2>
+          <p class="lead"><span data-en="Start with one small, visible use case. Agree on the success metric before the pilot, and scale only if it works.">挑一個範圍小、看得到結果的題目。試行前約定用什麼數字判斷有沒有效，有效才擴大。</span></p>
+          <ul class="hx-out"><li><span data-en="Pilot plan">試行計畫</span></li><li><span data-en="Working pilot">可操作的試行版本</span></li><li><span data-en="Review report">成效檢討報告</span></li></ul>
+          <a class="link" href="services.html#s4"><span data-en="About AI adoption">了解 AI 應用導入</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="helix" aria-roledescription="slide" aria-label="6 / 10">
+          <span class="hx-k"><b>06</b><span data-en="TRAINING &amp; WORKSHOPS">人才培訓與工作坊</span></span>
+          <h2 class="hx-t"><span data-en="Keep the capability&lt;br&gt;in-house">把能力<br>留在公司裡</span></h2>
+          <p class="lead"><span data-en="Hands-on courses for leaders, managers and staff, built on your real work, plus internal champions.">以貴公司的實際工作為教材，依經營層、主管與同仁的職務設計實作課程，並培養內部種子人員。</span></p>
+          <ul class="hx-out"><li><span data-en="Course material">課程教材</span></li><li><span data-en="Handbook">作業手冊</span></li><li><span data-en="Champions">種子人員名單</span></li></ul>
+          <a class="link" href="services.html#s5"><span data-en="About training">了解培訓與工作坊</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="shield" aria-roledescription="slide" aria-label="7 / 10">
+          <span class="hx-k"><b>07</b><span data-en="GOVERNANCE &amp; RISK">AI 治理與風險控管</span></span>
+          <h2 class="hx-t"><span data-en="Confidence&lt;br&gt;makes it last">用得安心，<br>才用得長久</span></h2>
+          <p class="lead"><span data-en="Your own usage policy: what must never go into external tools, who reviews the output, and a regular review routine.">訂出公司自己的使用規範：哪些資料不能輸入外部工具、產出由誰覆核，並建立定期檢視的機制。</span></p>
+          <ul class="hx-out"><li><span data-en="Usage policy">AI 使用規範</span></li><li><span data-en="Data classification">資料分級表</span></li><li><span data-en="Review routine">檢視機制</span></li></ul>
+          <a class="link" href="services.html#s6"><span data-en="About governance">了解治理與風險控管</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="ops" aria-roledescription="slide" aria-label="8 / 10">
+          <span class="hx-k"><b>08</b><span data-en="OPERATIONS CENTRE">營運中心示意</span></span>
+          <h2 class="hx-t"><span data-en="Once the data connects,&lt;br&gt;operations become visible">資料接上之後，<br>營運就看得見</span></h2>
+          <p class="lead"><span data-en="Seven screens play on their own: overview, production, inventory, cash flow, the AI assistant, document AI and automation.">七個系統畫面自動演示：營運總覽、生產排程、庫存預測、財務現金流、AI 助理、單據辨識與流程自動化。</span></p>
+          <ul class="hx-out"><li><span data-en="Sample data">範例資料</span></li><li><span data-en="Auto demo">自動演示</span></li></ul>
+          <a class="link" href="#demo"><span data-en="Watch the operations demo">看營運中心演示</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="stages" aria-roledescription="slide" aria-label="9 / 10">
+          <span class="hx-k"><b>09</b><span data-en="HOW WE WORK">導入流程</span></span>
+          <h2 class="hx-t"><span data-en="Five stages,&lt;br&gt;each with a deliverable">五個階段，<br>每一步都有產出</span></h2>
+          <p class="lead"><span data-en="Align, map, pilot, roll out, govern. You can pause after any stage before deciding to continue.">對齊目標、盤點流程與資料、選題試行、導入與培訓、治理與持續改善。任何一個階段都可以停下來檢視，再決定要不要往下走。</span></p>
+          <a class="link" href="process.html"><span data-en="See the five stages">看五個階段</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
+        </article>
+        <article class="hx-slide" data-f="radar" aria-roledescription="slide" aria-label="10 / 10">
+          <span class="hx-k"><b>10</b><span data-en="SELF-CHECK">準備度自評</span></span>
+          <h2 class="hx-t"><span data-en="Three minutes&lt;br&gt;to see how ready you are">三分鐘，<br>看清楚準備到哪裡</span></h2>
+          <p class="lead"><span data-en="Ten questions, instant results across strategy, process, data, people and governance, plus a suggested first step. Answers stay in your browser.">十個問題，立刻看到策略、流程、資料、人才與治理五個面向的結果與建議的第一步。作答內容只留在您的瀏覽器。</span></p>
+          <div class="cta-row"><a class="btn" href="assessment.html"><span data-en="Start the self-check">開始自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a></div>
+        </article>
       </div>
-
-      <div class="nexus" id="nexus" role="group" aria-label="企業各部門資料與 AI 的連結示意">
-        <canvas aria-hidden="true"></canvas>
-        <div class="nx-core" aria-hidden="true"><b>AI</b><small>CORE</small></div>
-        <button class="nx-node" type="button" data-x=".17" data-y=".13" data-tip="自動讀取訂單信件與報價單，整理成系統可以直接使用的資料。" data-tip-en="Reads order emails and quotations and turns them into data your system can use."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /> </svg><span data-en="Orders">訂單</span></button>
-        <button class="nx-node" type="button" data-x=".5" data-y=".06" data-tip="依歷史出貨量預估安全庫存，快缺貨之前先提醒。" data-tip-en="Estimates safety stock from past shipments and warns before items run short."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z" /> <path d="M6 18h12" /> <path d="M6 14h12" /> <rect width="12" height="12" x="6" y="10" /> </svg><span data-en="Inventory">庫存</span></button>
-        <button class="nx-node" type="button" data-x=".83" data-y=".13" data-tip="把排程、機台與工單資料串起來，交期一有變動就看得到。" data-tip-en="Links schedules, machines and work orders so delivery changes are visible at once."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /> <path d="M17 18h1" /> <path d="M12 18h1" /> <path d="M7 18h1" /> </svg><span data-en="Production">生產</span></button>
-        <button class="nx-node" type="button" data-x=".92" data-y=".42" data-tip="比對歷次報價與交期，協助判斷向誰買、何時下單。" data-tip-en="Compares past quotes and lead times to help decide who to buy from and when."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" /> <path d="m7.5 4.27 9 5.15" /> </svg><span data-en="Purchasing">採購</span></button>
-        <button class="nx-node" type="button" data-x=".82" data-y=".71" data-tip="發票與單據自動辨識、對帳，月結不必再逐筆人工核對。" data-tip-en="Recognises and reconciles invoices so month-end no longer means checking line by line."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /> </svg><span data-en="Finance">財務</span></button>
-        <button class="nx-node" type="button" data-x=".5" data-y=".76" data-tip="常見問題由 AI 先擬好回覆，同仁確認後再送出。" data-tip-en="AI drafts replies to common questions; your staff confirm before sending."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /> </svg><span data-en="Service">客服</span></button>
-        <button class="nx-node" type="button" data-x=".18" data-y=".71" data-tip="新人查規章、問流程，有內部知識助理可以隨時發問。" data-tip-en="New staff ask an internal knowledge assistant about rules and procedures."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> </svg><span data-en="HR">人資</span></button>
-        <button class="nx-node" type="button" data-x=".08" data-y=".42" data-tip="拜訪紀錄自動整理成客戶摘要，該跟進的事不漏接。" data-tip-en="Visit notes become customer summaries so no follow-up is missed."><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m3 11 18-5v12L3 14v-3z" /> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" /> </svg><span data-en="Sales">業務</span></button>
-        <div class="nx-info" aria-live="polite"><b></b><p></p></div>
+      <p class="hx-feed" aria-hidden="true"></p>
+    </div>
+    <div class="hx-ctrl" role="group" aria-label="輪播控制" data-en-label="Carousel controls">
+      <div class="hx-btns">
+        <button type="button" class="hx-b" data-hx="prev" aria-label="上一則" data-en-label="Previous"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+        <span class="hx-num"><b>01</b><i>/ 10</i></span>
+        <button type="button" class="hx-b" data-hx="next" aria-label="下一則" data-en-label="Next"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m9 18 6-6-6-6" /> </svg></button>
+        <button type="button" class="hx-b hx-pp" data-hx="pause" aria-pressed="false" aria-label="暫停輪播"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></svg><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></button>
       </div>
+      <ol class="hx-dots">
+        <li><button type="button" data-hx="go" data-i="0"><span>01</span><span data-en="Overview">總覽</span></button></li>
+        <li><button type="button" data-hx="go" data-i="1"><span>02</span><span data-en="Review">健檢</span></button></li>
+        <li><button type="button" data-hx="go" data-i="2"><span>03</span><span data-en="Roadmap">藍圖</span></button></li>
+        <li><button type="button" data-hx="go" data-i="3"><span>04</span>ERP</button></li>
+        <li><button type="button" data-hx="go" data-i="4"><span>05</span><span data-en="AI">AI 導入</span></button></li>
+        <li><button type="button" data-hx="go" data-i="5"><span>06</span><span data-en="Training">培訓</span></button></li>
+        <li><button type="button" data-hx="go" data-i="6"><span>07</span><span data-en="Governance">治理</span></button></li>
+        <li><button type="button" data-hx="go" data-i="7"><span>08</span><span data-en="Ops centre">營運中心</span></button></li>
+        <li><button type="button" data-hx="go" data-i="8"><span>09</span><span data-en="Stages">五階段</span></button></li>
+        <li><button type="button" data-hx="go" data-i="9"><span>10</span><span data-en="Self-check">自評</span></button></li>
+      </ol>
+      <div class="hx-bar" aria-hidden="true"><i></i></div>
     </div>
 
     <div class="statbar reveal">
@@ -90,20 +166,22 @@
 </section>
 
 <section class="lined">
-  <div class="wrap pains">
-    <div class="sec-head reveal">
-      <span class="eyebrow"><b>01</b><span data-en="WHERE IT STALLS">常見的卡關</span></span>
-      <h2><span data-en="Ready to upgrade,&lt;br&gt;but stuck?">想升級，<br>卻不知道卡在哪裡？</span></h2>
-      <p><span data-en="For most SMEs the obstacle is rarely technology. It is one of these six things, and we have an answer for each.">多數中小企業遇到的不是技術問題，而是這六件事。每一件，我們都有對應的做法。</span></p>
+  <div class="wrap">
+    <div class="sec-head row reveal">
+      <div>
+        <span class="eyebrow"><b>01</b><span data-en="WHERE IT STALLS">常見的卡關</span></span>
+        <h2><span data-en="Ready to upgrade, but stuck?">想升級，卻不知道卡在哪裡？</span></h2>
+      </div>
+      <p class="aside"><span data-en="For most SMEs the obstacle is rarely technology. It is one of these six things, and we have an answer for each.">多數中小企業遇到的不是技術問題，而是這六件事。每一件，我們都有對應的做法。</span></p>
     </div>
-    <ul class="pain-list reveal">
-      <li><a href="services.html#s1"><span class="pn">01</span><div><h3><span data-en="No idea where to start">不知道從哪裡開始</span></h3><p><span data-en="Everyone talks about AI, yet no one can say what your company should do first.">大家都在談 AI，但公司該先做哪一件事，沒有人說得清楚。</span></p></div><span class="go"><span data-en="Readiness review">轉型健檢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-      <li><a href="services.html#s2"><span class="pn">02</span><div><h3><span data-en="Data is scattered">資料散在各處</span></h3><p><span data-en="Orders in inboxes, stock in spreadsheets, customer details on a salesperson&#x27;s phone.">訂單在信箱、庫存在試算表、客戶資料在業務的手機裡。</span></p></div><span class="go"><span data-en="Process mapping">流程盤點</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-      <li><a href="services.html#s3"><span class="pn">03</span><div><h3><span data-en="Systems do not talk">系統各做各的</span></h3><p><span data-en="The ERP was bought but never really used, and the same data is typed into several systems.">ERP 買了卻用不起來，同一筆資料要在不同系統重複輸入。</span></p></div><span class="go"><span data-en="ERP &amp; integration">ERP 與系統整合</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-      <li><a href="services.html#s4"><span class="pn">04</span><div><h3><span data-en="Know-how lives in a few heads">經驗都在少數人腦中</span></h3><p><span data-en="When a veteran is away, quoting, scheduling and judgement calls stop.">老師傅一請假，報價、排程、判斷就跟著停擺。</span></p></div><span class="go"><span data-en="AI adoption">AI 應用導入</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-      <li><a href="services.html#s5"><span class="pn">05</span><div><h3><span data-en="Staff are unsure how to use it">同仁不敢用、不會用</span></h3><p><span data-en="The tools are there, but only a few people use them.">工具買了，卻只有少數人在用，多數人照舊。</span></p></div><span class="go"><span data-en="Training">培訓與工作坊</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-      <li><a href="services.html#s6"><span class="pn">06</span><div><h3><span data-en="Worried about data leaks">擔心資料外流</span></h3><p><span data-en="No one is sure what may be given to AI, and no one is responsible for checking.">不確定哪些資料可以交給 AI，也沒有人負責把關。</span></p></div><span class="go"><span data-en="Governance">治理與風險控管</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a></li>
-    </ul>
+    <div class="pains6">
+      <a class="pain reveal" href="services.html#s1"><span class="pv"><canvas class="fx" data-fx="pStart" aria-hidden="true"></canvas></span><span class="pn">01</span><h3><span data-en="No idea where to start">不知道從哪裡開始</span></h3><p><span data-en="Everyone talks about AI, yet no one can say what your company should do first.">大家都在談 AI，但公司該先做哪一件事，沒有人說得清楚。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="Readiness review">轉型健檢</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="pain reveal" style="--d:1" href="services.html#s2"><span class="pv"><canvas class="fx" data-fx="pScatter" aria-hidden="true"></canvas></span><span class="pn">02</span><h3><span data-en="Data is scattered">資料散在各處</span></h3><p><span data-en="Orders in inboxes, stock in spreadsheets, customer details on a salesperson&#x27;s phone.">訂單在信箱、庫存在試算表、客戶資料在業務的手機裡。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="Process mapping">流程盤點</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="pain reveal" style="--d:2" href="services.html#s3"><span class="pv"><canvas class="fx" data-fx="pSilo" aria-hidden="true"></canvas></span><span class="pn">03</span><h3><span data-en="Systems do not talk">系統各做各的</span></h3><p><span data-en="The ERP was bought but never really used, and the same data is typed into several systems.">ERP 買了卻用不起來，同一筆資料要在不同系統重複輸入。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="ERP &amp; integration">ERP 與系統整合</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="pain reveal" href="services.html#s4"><span class="pv"><canvas class="fx" data-fx="pKey" aria-hidden="true"></canvas></span><span class="pn">04</span><h3><span data-en="Know-how lives in a few heads">經驗都在少數人腦中</span></h3><p><span data-en="When a veteran is away, quoting, scheduling and judgement calls stop.">老師傅一請假，報價、排程、判斷就跟著停擺。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="AI adoption">AI 應用導入</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="pain reveal" style="--d:1" href="services.html#s5"><span class="pv"><canvas class="fx" data-fx="pAdopt" aria-hidden="true"></canvas></span><span class="pn">05</span><h3><span data-en="Staff are unsure how to use it">同仁不敢用、不會用</span></h3><p><span data-en="The tools are there, but only a few people use them.">工具買了，卻只有少數人在用，多數人照舊。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="Training">培訓與工作坊</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="pain reveal" style="--d:2" href="services.html#s6"><span class="pv"><canvas class="fx" data-fx="pLeak" aria-hidden="true"></canvas></span><span class="pn">06</span><h3><span data-en="Worried about data leaks">擔心資料外流</span></h3><p><span data-en="No one is sure what may be given to AI, and no one is responsible for checking.">不確定哪些資料可以交給 AI，也沒有人負責把關。</span></p><span class="go"><em><span data-en="ANSWER">解法</span></em><span data-en="Governance">治理與風險控管</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+    </div>
   </div>
 </section>
 
@@ -117,12 +195,12 @@
       <a class="link" href="services.html"><span data-en="See all services">看完整服務內容</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
     <div class="bento">
-      <a class="b-card spot reveal" href="services.html#s1"><span class="no">01</span><img class="g3d" src="assets/img/g-diagnosis.webp" alt="" width="360" height="360" loading="lazy"><h3><span data-en="Readiness review">轉型健檢</span></h3><p><span data-en="See where you stand and what is worth doing first.">先看清楚公司現況，找出最值得先做的題目。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
-      <a class="b-card wide w4 reveal" style="--d:1" href="services.html#s3"><span class="bg"><img src="assets/img/sc-erp.webp" alt="" loading="lazy"></span><span class="no">03 ／ <span data-en="THE FOUNDATION">營運地基</span></span><h3><span data-en="ERP &amp; system integration">ERP 與系統整合</span></h3><p><span data-en="Orders, stock, production and accounts on one foundation, so data connects. We help you assess, select, implement and accept.">訂單、庫存、生產、帳務放在同一個地基上，資料才能彼此相通。我們協助評估、選型、導入與驗收。</span></p><div class="chips"><span class="tag"><span data-en="Assessment">現況評估</span></span><span class="tag"><span data-en="Selection">方案比較</span></span><span class="tag"><span data-en="Integration">資料串接</span></span></div></a>
-      <a class="b-card wide w4 reveal" href="services.html#s4"><span class="bg"><video data-auto muted loop playsinline preload="none" poster="assets/img/knot.jpg" aria-hidden="true"><source src="assets/video/knot.mp4" type="video/mp4"></video></span><span class="no">04 ／ <span data-en="THE INTELLIGENCE">智慧應用</span></span><h3><span data-en="AI adoption">AI 應用導入</span></h3><p><span data-en="Pilot one small, visible use case, confirm it with numbers, then scale to other teams.">挑一個範圍小、看得到結果的題目先試行，用數字確認有效，再擴大到其他部門。</span></p><div class="chips"><span class="tag"><span data-en="Pilot">小規模試行</span></span><span class="tag"><span data-en="Metrics">成效指標</span></span><span class="tag"><span data-en="Scale">逐步擴大</span></span></div></a>
-      <a class="b-card spot reveal" style="--d:1" href="services.html#s2"><span class="no">02</span><img class="g3d" src="assets/img/g-blueprint.webp" alt="" width="360" height="360" loading="lazy"><h3><span data-en="Process mapping &amp; roadmap">流程盤點與轉型藍圖</span></h3><p><span data-en="Lay out processes and data, then set a phased route.">把作業流程與資料攤開來看，排出分階段的路線。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
-      <a class="b-card spot w3 reveal" href="services.html#s5"><span class="no">05</span><img class="g3d" src="assets/img/g-training.webp" alt="" width="360" height="360" loading="lazy"><h3><span data-en="Training &amp; workshops">人才培訓與工作坊</span></h3><p><span data-en="Hands-on courses by role, using real work as material, so capability stays in-house.">以實際工作為教材，依職務設計實作課程，把能力留在公司裡。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
-      <a class="b-card spot w3 reveal" style="--d:1" href="services.html#s6"><span class="no">06</span><img class="g3d" src="assets/img/g-governance.webp" alt="" width="360" height="360" loading="lazy"><h3><span data-en="AI governance &amp; risk">AI 治理與風險控管</span></h3><p><span data-en="Your own usage policy: what must never be entered and who reviews the output.">訂出公司自己的使用規範：哪些資料不能輸入、產出由誰覆核。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
+      <a class="b-card spot reveal" href="services.html#s1"><span class="bv"><canvas class="fx" data-fx="diagnosis" aria-hidden="true"></canvas></span><span class="no">01</span><h3><span data-en="Readiness review">轉型健檢</span></h3><p><span data-en="See where you stand and what is worth doing first.">先看清楚公司現況，找出最值得先做的題目。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
+      <a class="b-card wide w4 reveal" style="--d:1" href="services.html#s3"><span class="bv"><canvas class="fx" data-fx="erp" aria-hidden="true"></canvas></span><span class="no">03 ／ <span data-en="THE FOUNDATION">營運地基</span></span><h3><span data-en="ERP &amp; system integration">ERP 與系統整合</span></h3><p><span data-en="Orders, stock, production and accounts on one foundation, so data connects. We help you assess, select, implement and accept.">訂單、庫存、生產、帳務放在同一個地基上，資料才能彼此相通。我們協助評估、選型、導入與驗收。</span></p><div class="chips"><span class="tag"><span data-en="Assessment">現況評估</span></span><span class="tag"><span data-en="Selection">方案比較</span></span><span class="tag"><span data-en="Integration">資料串接</span></span></div></a>
+      <a class="b-card wide w4 reveal" href="services.html#s4"><span class="bv"><canvas class="fx" data-fx="ai" aria-hidden="true"></canvas></span><span class="no">04 ／ <span data-en="THE INTELLIGENCE">智慧應用</span></span><h3><span data-en="AI adoption">AI 應用導入</span></h3><p><span data-en="Pilot one small, visible use case, confirm it with numbers, then scale to other teams.">挑一個範圍小、看得到結果的題目先試行，用數字確認有效，再擴大到其他部門。</span></p><div class="chips"><span class="tag"><span data-en="Pilot">小規模試行</span></span><span class="tag"><span data-en="Metrics">成效指標</span></span><span class="tag"><span data-en="Scale">逐步擴大</span></span></div></a>
+      <a class="b-card spot reveal" style="--d:1" href="services.html#s2"><span class="bv"><canvas class="fx" data-fx="blueprint" aria-hidden="true"></canvas></span><span class="no">02</span><h3><span data-en="Process mapping &amp; roadmap">流程盤點與轉型藍圖</span></h3><p><span data-en="Lay out processes and data, then set a phased route.">把作業流程與資料攤開來看，排出分階段的路線。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
+      <a class="b-card spot w3 reveal" href="services.html#s5"><span class="bv"><canvas class="fx" data-fx="training" aria-hidden="true"></canvas></span><span class="no">05</span><h3><span data-en="Training &amp; workshops">人才培訓與工作坊</span></h3><p><span data-en="Hands-on courses by role, using real work as material, so capability stays in-house.">以實際工作為教材，依職務設計實作課程，把能力留在公司裡。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
+      <a class="b-card spot w3 reveal" style="--d:1" href="services.html#s6"><span class="bv"><canvas class="fx" data-fx="governance" aria-hidden="true"></canvas></span><span class="no">06</span><h3><span data-en="AI governance &amp; risk">AI 治理與風險控管</span></h3><p><span data-en="Your own usage policy: what must never be entered and who reviews the output.">訂出公司自己的使用規範：哪些資料不能輸入、產出由誰覆核。</span></p><span class="more"><span data-en="Learn more">了解更多</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></span></a>
     </div>
   </div>
 </section>
@@ -159,7 +237,10 @@
       </div>
       <a class="link" href="process.html"><span data-en="See each stage">看每個階段的細節</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
-    <div class="stages reveal" id="stages"></div>
+    <div class="stg reveal" id="stages">
+      <div class="stg-vis"><canvas class="fx" data-fx="target" aria-hidden="true"></canvas><span class="stg-no" id="stg-no" aria-hidden="true">01</span></div>
+      <div class="stg-list" id="stg-list"></div>
+    </div>
   </div>
 </section>
 
@@ -173,10 +254,10 @@
       <a class="link" href="scenarios.html"><span data-en="See all use cases">看全部應用情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
     <div class="inds">
-      <a class="ind reveal" href="scenarios.html?ind=mfg"><canvas data-scene="mfg" aria-hidden="true"></canvas><h3><span data-en="Manufacturing">製造業</span></h3><ul><li><span data-en="Daily production digest">生產日報與異常摘要</span></li><li><span data-en="Work instructions">作業標準書整理</span></li><li><span data-en="Quotation drafts">報價單初稿</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
-      <a class="ind reveal" style="--d:1" href="scenarios.html?ind=log"><canvas data-scene="log" aria-hidden="true"></canvas><h3><span data-en="Wholesale &amp; logistics">批發與物流</span></h3><ul><li><span data-en="Replenishment alerts">庫存與補貨提醒</span></li><li><span data-en="Shipping checks">出貨單據核對</span></li><li><span data-en="Receivables follow-up">應收帳款追蹤</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
-      <a class="ind reveal" style="--d:2" href="scenarios.html?ind=ret"><canvas data-scene="ret" aria-hidden="true"></canvas><h3><span data-en="Retail &amp; food">零售與餐飲</span></h3><ul><li><span data-en="Suggested replies">常見問題自動回覆</span></li><li><span data-en="Marketing copy">行銷文案與貼文</span></li><li><span data-en="Store digest">門市營運摘要</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
-      <a class="ind reveal" style="--d:3" href="scenarios.html?ind=pro"><canvas data-scene="pro" aria-hidden="true"></canvas><h3><span data-en="Professional services">專業服務</span></h3><ul><li><span data-en="Document review">文件審閱與比對</span></li><li><span data-en="Meeting notes">會議紀錄與待辦</span></li><li><span data-en="Proposal drafts">提案初稿</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="ind reveal" href="scenarios.html?ind=mfg"><span class="iv"><canvas class="fx" data-fx="mfg" aria-hidden="true"></canvas></span><h3><span data-en="Manufacturing">製造業</span></h3><ul><li><span data-en="Daily production digest">生產日報與異常摘要</span></li><li><span data-en="Work instructions">作業標準書整理</span></li><li><span data-en="Quotation drafts">報價單初稿</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="ind reveal" style="--d:1" href="scenarios.html?ind=log"><span class="iv"><canvas class="fx" data-fx="log" aria-hidden="true"></canvas></span><h3><span data-en="Wholesale &amp; logistics">批發與物流</span></h3><ul><li><span data-en="Replenishment alerts">庫存與補貨提醒</span></li><li><span data-en="Shipping checks">出貨單據核對</span></li><li><span data-en="Receivables follow-up">應收帳款追蹤</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="ind reveal" style="--d:2" href="scenarios.html?ind=ret"><span class="iv"><canvas class="fx" data-fx="ret" aria-hidden="true"></canvas></span><h3><span data-en="Retail &amp; food">零售與餐飲</span></h3><ul><li><span data-en="Suggested replies">常見問題自動回覆</span></li><li><span data-en="Marketing copy">行銷文案與貼文</span></li><li><span data-en="Store digest">門市營運摘要</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
+      <a class="ind reveal" style="--d:3" href="scenarios.html?ind=pro"><span class="iv"><canvas class="fx" data-fx="pro" aria-hidden="true"></canvas></span><h3><span data-en="Professional services">專業服務</span></h3><ul><li><span data-en="Document review">文件審閱與比對</span></li><li><span data-en="Meeting notes">會議紀錄與待辦</span></li><li><span data-en="Proposal drafts">提案初稿</span></li></ul><span class="more"><span data-en="View">看情境</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></span></a>
     </div>
   </div>
 </section>
@@ -184,7 +265,7 @@
 <section class="alt">
   <div class="wrap">
     <div class="band reveal">
-      <span class="bg"><video data-auto muted loop playsinline preload="none" poster="assets/img/ribbons.jpg" aria-hidden="true"><source src="assets/video/ribbons.mp4" type="video/mp4"></video></span>
+      <span class="bg"><canvas class="fx" data-fx="tunnel" aria-hidden="true"></canvas></span>
       <div><h2><span data-en="Take three minutes to see how ready you are">先花三分鐘，看看公司準備到哪裡</span></h2><p><span data-en="Ten questions, instant results across five dimensions and a suggested first step. Your answers stay in your browser.">十個問題，立刻看到五個面向的結果與建議的第一步。作答內容只留在您的瀏覽器。</span></p></div>
       <a class="btn" href="assessment.html"><span data-en="Start the self-check">開始自評</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg></a>
     </div>
@@ -209,8 +290,10 @@
   <div class="pal-list" id="pal-list" role="listbox"></div>
   <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd><span data-en="Select">選擇</span></span><span><kbd>Enter</kbd><span data-en="Go">前往</span></span></div>
 </dialog>
-<script src="assets/js/data.js"></script>
-<script src="assets/js/site.js"></script>
-<script src="assets/js/showcase.js"></script>
+<script src="assets/js/data.js?v=4e2e789d"></script>
+<script src="assets/js/site.js?v=2a9d1b3d"></script>
+<script src="assets/js/showcase.js?v=5b0cdc6b"></script>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/","fx-scenes":"./assets/js/fx-scenes.js?v=e75927e6"}}</script>
+<script type="module" src="assets/js/fx.js?v=0b8a1074"></script>
 </body>
 </html>
